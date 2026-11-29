@@ -1,10 +1,11 @@
 .section {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   padding-block: clamp(4.5rem, 8vw, 9rem);
   background:
     linear-gradient(180deg, #150c1d, transparent 24%),
-    repeating-linear-gradient(105deg, transparent 0 6px, #f2bd8b05 6px 7px),
+    repeating-linear-gradient(101deg, #0000 0 3px, #412a232e 4px, #0000 7px 11px),
     radial-gradient(ellipse at 76% 57%, #382219, #180f12 62%, #100d10);
   color: #fff0e1;
 }
@@ -32,21 +33,57 @@
 }
 
 .lamp {
-  inset: 0.25rem auto auto clamp(1rem, 7vw, 8rem);
-  width: clamp(5rem, 17vw, 17rem);
-  aspect-ratio: 3.5;
-  border-radius: 80% 70% 45% 45%;
-  background: linear-gradient(165deg, #332529, #120e13 68%, #a25d2f);
-  box-shadow: 0 0.4rem 1.5rem #e3913e35;
+  inset: 0 auto auto clamp(-1.6rem, -1vw, -0.25rem);
+  width: clamp(10rem, 30vw, 31rem);
+  aspect-ratio: 3.2;
+}
+
+.lampMount,
+.lampArm,
+.lampShade {
+  position: absolute;
+}
+
+.lampMount {
+  inset: -15% auto auto 0;
+  width: 19%;
+  aspect-ratio: 1;
+  border: 1px solid #71645a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 34%, #807269 0 5%, #3b3533 7% 26%, #1d1918 30% 53%, #514744 57%, #171314 69%);
+  box-shadow: 0.25rem 0.45rem 0.7rem #060409a8;
+}
+
+.lampArm {
+  inset: 18% auto auto 10%;
+  width: 43%;
+  height: 22%;
+  border-block: 1px solid #655649;
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, #62544b, #292323 32% 46%, #121014 47% 66%, #4e3c34 68%, #211a1b);
+  box-shadow: 0 0.45rem 0.6rem #0b06099c;
+  transform: rotate(13deg);
+  transform-origin: left;
+}
+
+.lampShade {
+  inset: 9% 2% auto auto;
+  width: 66%;
+  aspect-ratio: 3.4;
+  border-radius: 56% 64% 43% 43% / 78% 88% 34% 34%;
+  background: radial-gradient(ellipse at 31% 8%, #716052, #352b2a 33%, #171214 69%, #30211a 86%);
+  box-shadow: 0 0.7rem 1.3rem #10070972;
   transform: rotate(-12deg);
 }
 
-.lamp::after {
+.lampShade::after {
   position: absolute;
-  inset: auto 3% 0;
-  height: 40%;
+  inset: auto 2% 0;
+  height: 41%;
+  border: 1px solid #ac744c;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #ffe7ad, #f1ae61 52%, #824019 95%);
+  background: radial-gradient(ellipse at 53% 35%, #fff2ce 2%, #ffce87 31%, #c17c45 66%, #583320 96%);
+  box-shadow: 0 0.2rem 0.9rem #e7a45655;
   content: "";
 }
 
@@ -101,15 +138,27 @@
   padding: 5% 9% 5% 2%;
 }
 
+.paper {
+  position: absolute;
+  inset: 18% 5% 7% 21%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 11px, #614b3938 11px 12px),
+    linear-gradient(130deg, #b6a185, #796854);
+  box-shadow: 0 0.35rem 0.7rem #100a0b9c;
+  transform: rotate(-10deg);
+}
+
 .map {
   position: absolute;
   inset: 3% 2% 5% 28%;
-  border: 1px solid #a7836a;
+  border: 1px solid #a7836a90;
   background:
     radial-gradient(ellipse at 81% 52%, transparent 0 7%, #a24952 7.4% 8.2%, transparent 8.7%),
     repeating-linear-gradient(82deg, transparent 0 13%, #b6a08b30 13% 13.7%),
     repeating-linear-gradient(-7deg, transparent 0 16%, #b6a08b38 16% 16.5%),
-    linear-gradient(135deg, #463e3c, #2c292f);
+    linear-gradient(68deg, transparent 55%, #ddd0b328 55.4% 55.8%, #17141846 56%, transparent 57%),
+    linear-gradient(135deg, #524743, #292930);
+  border-radius: 0.12rem 0.28rem 0.18rem 0.06rem;
   box-shadow: 0 0.8rem 1.6rem #0d080a8c;
   transform: rotate(5deg);
 }
@@ -128,8 +177,13 @@
   position: relative;
   margin: 0;
   padding: 5% 5% 6%;
-  background: linear-gradient(150deg, #f3d9b0, #d4ad85);
-  box-shadow: 0 1.2rem 2.5rem #090608a8;
+  border: 1px solid #987656;
+  border-radius: 0.2rem 0.12rem 0.25rem 0.08rem;
+  background:
+    repeating-linear-gradient(107deg, #0000 0 2px, #875d3212 2px 3px, #0000 3px 6px),
+    radial-gradient(ellipse at 30% 12%, #f6dfbe, transparent 65%),
+    linear-gradient(145deg, #e1bd93, #bf9771);
+  box-shadow: 0.2rem 0.45rem 0.65rem #10090a92, 0 1rem 1.75rem #10090a66;
   transform: rotate(-5deg);
 }
 
@@ -138,43 +192,38 @@
   z-index: 1;
   inset: -4% 32% auto;
   height: 9%;
-  background: repeating-linear-gradient(95deg, #d5ac747a 0 6px, #caa16a8c 6px 7px);
+  background:
+    repeating-linear-gradient(98deg, transparent 0 4px, #6d4c333d 4px 5px),
+    linear-gradient(175deg, #e2bd829e, #b0834fa8);
+  clip-path: polygon(0 8%, 100% 0, 97% 19%, 100% 39%, 96% 56%, 99% 78%, 97% 96%, 0 100%, 3% 78%, 0 60%, 2% 43%);
   transform: rotate(2deg);
   content: "";
 }
 
 .scene {
   position: relative;
-  isolation: isolate;
-  display: grid;
   aspect-ratio: 1.32;
   overflow: hidden;
-  background: linear-gradient(180deg, #252539, #544058 30%, #9c5f62 58%, #cc8b71 73%, #4a424b 74%);
+  background: #28232a;
 }
 
-.scene::after {
-  position: absolute;
-  z-index: -1;
-  inset: 55% 0 0;
-  background: linear-gradient(180deg, #3d2e32, #261c25);
-  clip-path: polygon(0 64%, 22% 49%, 39% 51%, 57% 29%, 72% 40%, 100% 58%, 100% 100%, 0 100%);
-  content: "";
+.scene img {
+  object-fit: cover;
+  object-position: center;
 }
 
-.lighthouse {
-  position: absolute;
-  inset: auto auto 27% 56%;
-  width: 16%;
-  height: 53%;
-  background:
-    linear-gradient(180deg, #28232c 0 14%, #ffce84 14% 22%, #6c463d 22% 28%, transparent 28%),
-    linear-gradient(90deg, #3d3037, #a17c6d 55%, #49363b);
-  clip-path: polygon(50% 0, 88% 13%, 85% 28%, 73% 32%, 92% 100%, 10% 100%, 29% 32%, 15% 28%, 12% 13%);
+.reference {
+  margin-top: 0.55em;
+  color: #59422f;
+  font-family: monospace;
+  font-size: clamp(0.62rem, 1vw, 0.86rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .stamp {
   width: fit-content;
-  margin: 6% auto 0;
+  margin: 3% auto 0;
   padding: 0.35em 0.6em;
   border: 2px solid currentColor;
   border-radius: 0.16em;
@@ -186,6 +235,7 @@
   text-align: center;
   text-transform: uppercase;
   transform: rotate(-2deg);
+  mix-blend-mode: multiply;
 }
 
 .note {
@@ -195,7 +245,12 @@
   width: 23%;
   aspect-ratio: 1.05;
   place-items: center;
-  background: linear-gradient(125deg, #e4bc8b, #be905e);
+  border-radius: 0.1rem 0.18rem 0.45rem 0.06rem;
+  background:
+    repeating-linear-gradient(95deg, transparent 0 2px, #96643516 2px 3px),
+    linear-gradient(145deg, #e6c69b 10%, #c59c6e 90%, #e2bd89);
+  font-family: Georgia, serif;
+  font-style: italic;
   box-shadow: 0.2rem 0.55rem 0.8rem #180d1280;
   color: #36251f;
   font-size: clamp(1.7rem, 5vw, 4.5rem);

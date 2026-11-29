@@ -1,10 +1,16 @@
+import Image from "next/image";
+import lighthousePhoto from "../../../public/images/case-file/lighthouse-evidence.webp";
 import styles from "./CaseFileSection.module.css";
 
 export function CaseFileSection() {
   return (
     <section className={styles.section} aria-labelledby="case-file-title">
       <div className={styles.light} aria-hidden="true" />
-      <div className={styles.lamp} aria-hidden="true" />
+      <div className={styles.lamp} aria-hidden="true">
+        <span className={styles.lampMount} />
+        <span className={styles.lampArm} />
+        <span className={styles.lampShade} />
+      </div>
 
       <div className={styles.layout}>
         <div className={styles.copy}>
@@ -18,17 +24,20 @@ export function CaseFileSection() {
         </div>
 
         <div className={styles.evidence}>
+          <div className={styles.paper} aria-hidden="true" />
           <div className={styles.map} aria-hidden="true">
             <span>Leonida</span>
           </div>
           <figure className={styles.photograph}>
-            <div
-              className={styles.scene}
-              role="img"
-              aria-label="Ilustração provisória de um farol na costa ao anoitecer"
-            >
-              <span className={styles.lighthouse} />
+            <div className={styles.scene}>
+              <Image
+                src={lighthousePhoto}
+                alt="Registro visual provisório de um farol na costa ao anoitecer"
+                fill
+                sizes="(min-width: 1440px) 630px, (min-width: 768px) 45vw, 85vw"
+              />
             </div>
+            <p className={styles.reference}>Registro visual provisório</p>
             <figcaption className={styles.stamp}>Em investigação</figcaption>
           </figure>
           <div className={styles.note} aria-hidden="true">?</div>
