@@ -1,0 +1,125 @@
+.section {
+  padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(3rem, 5vw, 5rem);
+  background:
+    radial-gradient(ellipse at 78% 24%, #41173670, transparent 57%),
+    repeating-linear-gradient(125deg, transparent 0 5px, #fff1f503 5px 6px),
+    linear-gradient(180deg, #100b1b, #231027 38%, #150c1d);
+}
+
+.container {
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+}
+
+.heading {
+  margin-bottom: clamp(1.4rem, 2.3vw, 2.5rem);
+}
+
+.title {
+  color: #fff8f5;
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(1.9rem, 4.5vw, 4.8rem);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.title span {
+  color: #ff539e;
+}
+
+.heading p {
+  max-width: 66ch;
+  margin-top: 0.75rem;
+  color: #eadde8;
+  font-size: clamp(0.95rem, 1.2vw, 1.25rem);
+  line-height: 1.45;
+}
+
+.areas {
+  display: grid;
+  gap: clamp(0.75rem, 1.2vw, 1.3rem);
+}
+
+.area {
+  display: flex;
+  min-width: 0;
+  min-height: clamp(11rem, 19vw, 20rem);
+  flex-direction: column;
+  justify-content: end;
+  padding: clamp(0.95rem, 1.6vw, 1.75rem);
+  border: 1px solid #955276;
+  border-radius: clamp(0.75rem, 1.4vw, 1.45rem);
+  background:
+    linear-gradient(0deg, #140d20, transparent 78%),
+    radial-gradient(ellipse at 70% 15%, var(--area-tone), #211224 82%);
+}
+
+.characters {
+  --area-tone: #66274f;
+  min-height: clamp(17rem, 32vw, 29rem);
+  border-color: #e766a3;
+  padding: clamp(1.15rem, 2vw, 2.25rem);
+}
+
+.places { --area-tone: #51365f; }
+.missions { --area-tone: #3d395b; }
+.discoveries { --area-tone: #543239; }
+.vehicles { --area-tone: #543553; }
+
+.category {
+  color: #ffadd1;
+  font-size: clamp(0.76rem, 1vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.headline {
+  max-width: 27ch;
+  margin-top: 0.4rem;
+  color: #fff8f5;
+  font-size: clamp(1.2rem, 1.85vw, 2rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.characters .headline {
+  max-width: 21ch;
+  font-size: clamp(1.65rem, 2.9vw, 3.1rem);
+  font-weight: 900;
+}
+
+.context {
+  max-width: 42ch;
+  margin-top: 0.5rem;
+  color: #eadde8;
+  font-size: clamp(0.9rem, 1.1vw, 1.15rem);
+  line-height: 1.35;
+}
+
+@media (min-width: 42rem) {
+  .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .characters {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .areas {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.96fr) minmax(0, 1.04fr);
+  }
+
+  .characters {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+}

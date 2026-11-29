@@ -1,3 +1,4 @@
+import { ExploreUniverseSection } from "../components/home/ExploreUniverseSection";
 import { HeroSection } from "../components/home/HeroSection";
 import { LeonidaNowSection } from "../components/home/LeonidaNowSection";
 import { Header } from "../components/layout/Header";
@@ -9,6 +10,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <LeonidaNowSection />
+        <ExploreUniverseSection />
       </main>
     </div>
   );
