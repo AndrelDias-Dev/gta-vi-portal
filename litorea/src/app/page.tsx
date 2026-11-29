@@ -1,4 +1,5 @@
 import { HeroSection } from "../components/home/HeroSection";
+import { LeonidaNowSection } from "../components/home/LeonidaNowSection";
 import { Header } from "../components/layout/Header";
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
+        <LeonidaNowSection />
       </main>
     </div>
   );
