@@ -1,5 +1,5 @@
 import Image from "next/image";
-import lighthousePhoto from "../../../public/images/case-file/lighthouse-evidence.webp";
+import lighthouseArtwork from "../../../public/images/case-file/lighthouse-evidence.webp";
 import styles from "./CaseFileSection.module.css";
 
 export function CaseFileSection() {
@@ -31,8 +31,8 @@ export function CaseFileSection() {
           <figure className={styles.photograph}>
             <div className={styles.scene}>
               <Image
-                src={lighthousePhoto}
-                alt="Registro visual provisório de um farol na costa ao anoitecer"
+                src={lighthouseArtwork}
+                alt="Arte provisória de um farol na costa de Leonida, sob um céu rosa e violeta"
                 fill
                 sizes="(min-width: 1440px) 630px, (min-width: 768px) 45vw, 85vw"
               />
