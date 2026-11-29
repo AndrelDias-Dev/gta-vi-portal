@@ -1,12 +1,22 @@
+@property --case-lamp-power {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .section {
+  --lamp-size: clamp(10rem, 48vw, 12rem);
+  --lamp-x: 50%;
+  --lamp-lift: calc(var(--lamp-size) * 0.23);
+  --lamp-mouth: calc(var(--lamp-size) * 0.93 - var(--lamp-lift));
+
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(4.5rem, 8vw, 9rem);
+  padding-block: calc(var(--lamp-mouth) + 6rem) clamp(4.5rem, 8vw, 9rem);
   background:
-    linear-gradient(180deg, #150c1d, transparent 24%),
-    repeating-linear-gradient(101deg, #0000 0 3px, #412a232e 4px, #0000 7px 11px),
-    radial-gradient(ellipse at 76% 57%, #382219, #180f12 62%, #100d10);
+    repeating-linear-gradient(101deg, #0000 0 3px, #412a2322 4px, #0000 7px 11px),
+    radial-gradient(ellipse at 68% 42%, #1d1218, #0d090f 64%, #0b080d);
   color: #fff0e1;
 }
 
@@ -18,73 +28,188 @@
   max-width: 100rem;
   margin-inline: auto;
   padding-inline: var(--home-gutter);
+  opacity: 0.23;
+  transition: opacity 240ms ease-out;
 }
 
 .light,
-.lamp {
+.lamp,
+.emitter {
   position: absolute;
-  z-index: -1;
   pointer-events: none;
 }
 
 .light {
+  z-index: -1;
   inset: 0;
-  background: radial-gradient(ellipse at 22% 0%, #d88b3d35, transparent 53%);
+  opacity: var(--case-lamp-power);
+  background: radial-gradient(
+    ellipse 48% 62% at var(--lamp-x) var(--lamp-mouth),
+    #f6a95030,
+    #aa592326 42%,
+    transparent 100%
+  );
+}
+
+.light::after {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 128deg at var(--lamp-x) var(--lamp-mouth),
+    transparent,
+    #e8984317 12deg,
+    #ffb45e42 34deg,
+    #ffb45e48 53deg,
+    #db78301b 87deg,
+    transparent 104deg
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 88% at var(--lamp-x) var(--lamp-mouth),
+    #000 18%,
+    #0009 66%,
+    transparent
+  );
+  content: "";
 }
 
 .lamp {
-  inset: 0 auto auto clamp(-1.6rem, -1vw, -0.25rem);
-  width: clamp(10rem, 30vw, 31rem);
-  aspect-ratio: 3.2;
+  z-index: 2;
+  inset: calc(-1 * var(--lamp-lift)) auto auto var(--lamp-x);
+  width: var(--lamp-size);
+  transform: translateX(-50%);
 }
 
-.lampMount,
-.lampArm,
-.lampShade {
+.lamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lamp::after {
   position: absolute;
-}
-
-.lampMount {
-  inset: -15% auto auto 0;
-  width: 19%;
-  aspect-ratio: 1;
-  border: 1px solid #71645a;
+  inset: 87% 8% auto;
+  height: 8%;
   border-radius: 50%;
-  background: radial-gradient(circle at 45% 34%, #807269 0 5%, #3b3533 7% 26%, #1d1918 30% 53%, #514744 57%, #171314 69%);
-  box-shadow: 0.25rem 0.45rem 0.7rem #060409a8;
-}
-
-.lampArm {
-  inset: 18% auto auto 10%;
-  width: 43%;
-  height: 22%;
-  border-block: 1px solid #655649;
-  border-radius: 0.2rem;
-  background: linear-gradient(180deg, #62544b, #292323 32% 46%, #121014 47% 66%, #4e3c34 68%, #211a1b);
-  box-shadow: 0 0.45rem 0.6rem #0b06099c;
-  transform: rotate(13deg);
-  transform-origin: left;
-}
-
-.lampShade {
-  inset: 9% 2% auto auto;
-  width: 66%;
-  aspect-ratio: 3.4;
-  border-radius: 56% 64% 43% 43% / 78% 88% 34% 34%;
-  background: radial-gradient(ellipse at 31% 8%, #716052, #352b2a 33%, #171214 69%, #30211a 86%);
-  box-shadow: 0 0.7rem 1.3rem #10070972;
-  transform: rotate(-12deg);
-}
-
-.lampShade::after {
-  position: absolute;
-  inset: auto 2% 0;
-  height: 41%;
-  border: 1px solid #ac744c;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 53% 35%, #fff2ce 2%, #ffce87 31%, #c17c45 66%, #583320 96%);
-  box-shadow: 0 0.2rem 0.9rem #e7a45655;
+  background: radial-gradient(ellipse, #170d13 22%, #352025c9 56%, transparent 76%);
+  opacity: calc(1 - var(--case-lamp-power));
   content: "";
+}
+
+.emitter {
+  z-index: 3;
+  inset: var(--lamp-mouth) auto auto var(--lamp-x);
+  width: calc(var(--lamp-size) * 0.72);
+  height: clamp(1rem, 4vw, 2.25rem);
+  background: radial-gradient(ellipse, #ffd89388, #ffa14927 58%, transparent 75%);
+  opacity: var(--case-lamp-power);
+  transform: translate(-50%, -48%);
+}
+
+.pull {
+  position: absolute;
+  z-index: 4;
+  inset: calc(var(--lamp-mouth) - 0.2rem) auto auto var(--lamp-x);
+  min-width: 8.5rem;
+  min-height: 4.5rem;
+  padding: 0 0.4rem 0.4rem;
+  color: #e9caa9;
+  cursor: grab;
+  touch-action: none;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+.pull:active {
+  cursor: grabbing;
+}
+
+.pull[aria-disabled="true"] {
+  cursor: default;
+}
+
+.pull:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid #ffd298;
+  outline-offset: 3px;
+}
+
+.pullMotion {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+}
+
+.cord {
+  position: relative;
+  display: block;
+  width: 2px;
+  height: clamp(2rem, 4vw, 3.1rem);
+  margin-bottom: 0.25rem;
+  background: linear-gradient(90deg, #785032, #f1d2a0);
+  box-shadow: 1px 1px 2px #080509;
+}
+
+.cord::after {
+  position: absolute;
+  inset: 100% auto auto 50%;
+  width: 0.58rem;
+  height: 0.75rem;
+  border: 1px solid #956540;
+  border-radius: 0.2rem 0.2rem 45% 45%;
+  background: linear-gradient(105deg, #593625, #d5a36a 48%, #63412c);
+  box-shadow: 0.1rem 0.12rem 0.25rem #0a0608;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.pullHint {
+  margin-top: 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-shadow: 0 1px 4px #09060a;
+  text-transform: uppercase;
+}
+
+.section[data-light="starting"] .pullMotion {
+  animation: pullOnce 200ms ease-out both;
+}
+
+.section[data-light="starting"] {
+  animation: lampIgnition var(--ignition-duration) linear both;
+}
+
+.section[data-light="on"] {
+  --case-lamp-power: 1;
+}
+
+.section[data-light="on"] .layout {
+  opacity: 1;
+}
+
+@keyframes pullOnce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(0.8rem); }
+}
+
+@keyframes lampIgnition {
+  0%, 20% { --case-lamp-power: 0; }
+  25%, 32% { --case-lamp-power: 0.77; }
+  34%, 38% { --case-lamp-power: 0.12; }
+  40%, 54% { --case-lamp-power: 0.88; }
+  56%, 63% { --case-lamp-power: 0.28; }
+  67%, 100% { --case-lamp-power: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section[data-light="starting"],
+  .section[data-light="starting"] .pullMotion {
+    animation: none;
+  }
+
+  .layout {
+    transition-duration: 120ms;
+  }
 }
 
 .copy {
@@ -136,6 +261,22 @@
   width: min(100%, 37rem);
   margin-inline: auto;
   padding: 5% 9% 5% 2%;
+}
+
+.evidence::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 49% 49% at 40% 40%,
+    #ffc38366,
+    #f4954f24 45%,
+    transparent 80%
+  );
+  mix-blend-mode: soft-light;
+  opacity: var(--case-lamp-power);
+  pointer-events: none;
+  content: "";
 }
 
 .paper {
@@ -273,6 +414,11 @@
 }
 
 @media (min-width: 48rem) {
+  .section {
+    --lamp-size: clamp(13rem, 22vw, 19rem);
+    --lamp-x: clamp(54%, 63vw, 67%);
+  }
+
   .layout {
     grid-template-areas: "copy evidence" "action evidence";
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
