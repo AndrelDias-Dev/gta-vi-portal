@@ -3,6 +3,7 @@ import { ExploreUniverseSection } from "../components/home/ExploreUniverseSectio
 import { FeaturedCharactersSection } from "../components/home/FeaturedCharactersSection";
 import { HeroSection } from "../components/home/HeroSection";
 import { LeonidaNowSection } from "../components/home/LeonidaNowSection";
+import { LeonidaTerritoriesSection } from "../components/home/LeonidaTerritoriesSection";
 import { Header } from "../components/layout/Header";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <ExploreUniverseSection />
         <CaseFileSection />
         <FeaturedCharactersSection />
+        <LeonidaTerritoriesSection />
       </main>
     </div>
   );

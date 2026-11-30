@@ -1,0 +1,193 @@
+.section {
+  background:
+    linear-gradient(180deg, #170d1d, transparent 24%),
+    radial-gradient(ellipse at 60% 62%, #293151, transparent 62%),
+    linear-gradient(125deg, #231226, #101b2b 75%);
+  color: #fff8f5;
+}
+
+.container {
+  display: grid;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding: clamp(2.75rem, 6vw, 6rem) var(--home-gutter) clamp(3.25rem, 6vw, 6rem);
+}
+
+.heading {
+  z-index: 1;
+  max-width: 34rem;
+}
+
+.heading h2 {
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(2rem, 4.25vw, 4.5rem);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.heading h2 span {
+  display: block;
+  color: #ff688e;
+  font-size: 1.28em;
+}
+
+@supports (background-clip: text) {
+  .heading h2 span {
+    width: fit-content;
+    background: linear-gradient(100deg, #ff599c, #ff9252);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.heading p {
+  max-width: 36ch;
+  margin-top: 0.85rem;
+  color: #f0e4ed;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.map {
+  position: relative;
+  min-width: 0;
+  margin-block: 1.1rem 0;
+}
+
+.camera {
+  position: relative;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.9rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.label {
+  width: fit-content;
+  align-self: center;
+  padding: 0.35rem 0.72rem;
+  border: 1px solid #a86482;
+  border-radius: 1.4rem;
+  background: #23182a;
+  color: #fff0f4;
+  font-size: clamp(0.76rem, 1.25vw, 1.2rem);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.caption {
+  margin-top: 0.85rem;
+  color: #d9c0d1;
+  font-size: 0.77rem;
+  text-align: center;
+}
+
+.actions {
+  margin-top: clamp(1.3rem, 3vw, 2.25rem);
+}
+
+.cta {
+  min-height: 2.75rem;
+  padding: 0.65em clamp(1rem, 2.3vw, 2.5rem);
+  border-radius: 2rem;
+  background: linear-gradient(100deg, #ffa061, #fa75a4);
+  color: #271024;
+  font-size: clamp(0.95rem, 1.55vw, 1.5rem);
+  font-weight: 800;
+}
+
+@media (max-width: 47.99rem) {
+  .route path:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .container {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .heading {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+
+  .heading h2 {
+    font-size: clamp(1.8rem, 3.5vw, 4.5rem);
+  }
+
+  .map {
+    grid-area: 1 / 1 / 4 / -1;
+    margin: 0;
+  }
+
+  .camera {
+    width: min(67%, 58rem);
+    margin-inline: auto 12%;
+  }
+
+  .labels {
+    position: absolute;
+    inset: 0;
+    display: block;
+    max-width: none;
+  }
+
+  .label {
+    position: absolute;
+    white-space: nowrap;
+    transform: translateY(-50%);
+  }
+
+  /* Match each label edge to the endpoint of its line in the SVG viewBox. */
+  .wetlands {
+    inset: 36.43% calc(89.84% + 0.3rem) auto auto;
+  }
+
+  .ports {
+    inset: 67.68% calc(92.03% + 0.3rem) auto auto;
+  }
+
+  .viceCity {
+    inset: 28.39% auto auto calc(88.91% + 0.3rem);
+  }
+
+  .keys {
+    inset: 72.86% auto auto calc(92.03% + 0.3rem);
+  }
+
+  .actions {
+    z-index: 1;
+    grid-area: 3 / 1 / 4 / 6;
+    justify-self: start;
+  }
+}
+
+@media (forced-colors: active) {
+  .heading h2 span {
+    color: CanvasText;
+  }
+
+  .cta {
+    border: 1px solid ButtonText;
+  }
+}
