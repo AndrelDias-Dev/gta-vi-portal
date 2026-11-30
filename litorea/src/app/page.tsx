@@ -1,5 +1,6 @@
 import { CaseFileSection } from "../components/home/CaseFileSection";
 import { ExploreUniverseSection } from "../components/home/ExploreUniverseSection";
+import { FeaturedCharactersSection } from "../components/home/FeaturedCharactersSection";
 import { HeroSection } from "../components/home/HeroSection";
 import { LeonidaNowSection } from "../components/home/LeonidaNowSection";
 import { Header } from "../components/layout/Header";
@@ -13,6 +14,7 @@ export default function Home() {
         <LeonidaNowSection />
         <ExploreUniverseSection />
         <CaseFileSection />
+        <FeaturedCharactersSection />
       </main>
     </div>
   );
