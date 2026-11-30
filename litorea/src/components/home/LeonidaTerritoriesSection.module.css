@@ -59,15 +59,23 @@
 
 .camera {
   position: relative;
-  max-width: 48rem;
-  margin-inline: auto;
+  aspect-ratio: 4 / 3;
 }
 
-.artwork {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.camera img {
+  object-fit: cover;
+  object-position: right center;
+}
+
+@media (min-width: 48rem) {
+  .camera {
+    aspect-ratio: 1672 / 941;
+  }
+
+  .camera img {
+    object-fit: contain;
+    object-position: center;
+  }
 }
 
 .labels {
@@ -75,7 +83,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem 0.9rem;
   max-width: 32rem;
-  margin: 0 auto;
+  margin: 1rem auto 0;
 }
 
 .label {
@@ -94,13 +102,6 @@
   text-transform: uppercase;
 }
 
-.caption {
-  margin-top: 0.85rem;
-  color: #d9c0d1;
-  font-size: 0.77rem;
-  text-align: center;
-}
-
 .actions {
   margin-top: clamp(1.3rem, 3vw, 2.25rem);
 }
@@ -115,13 +116,7 @@
   font-weight: 800;
 }
 
-@media (max-width: 47.99rem) {
-  .route path:nth-child(2) {
-    display: none;
-  }
-}
-
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .container {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-rows: auto 1fr auto;
@@ -131,18 +126,15 @@
     grid-area: 1 / 1 / 2 / 6;
   }
 
-  .heading h2 {
-    font-size: clamp(1.8rem, 3.5vw, 4.5rem);
-  }
-
   .map {
     grid-area: 1 / 1 / 4 / -1;
     margin: 0;
   }
 
-  .camera {
-    width: min(67%, 58rem);
-    margin-inline: auto 12%;
+  .actions {
+    z-index: 1;
+    grid-area: 3 / 1 / 4 / 6;
+    justify-self: start;
   }
 
   .labels {
@@ -150,35 +142,29 @@
     inset: 0;
     display: block;
     max-width: none;
+    margin: 0;
   }
 
   .label {
     position: absolute;
-    white-space: nowrap;
     transform: translateY(-50%);
   }
 
-  /* Match each label edge to the endpoint of its line in the SVG viewBox. */
+  /* Anchor the HTML labels beside the markers baked into the artwork. */
   .wetlands {
-    inset: 36.43% calc(89.84% + 0.3rem) auto auto;
+    inset: 47.2% calc(43.7% + 0.8rem) auto auto;
   }
 
   .ports {
-    inset: 67.68% calc(92.03% + 0.3rem) auto auto;
+    inset: 65% calc(46.6% + 0.8rem) auto auto;
   }
 
   .viceCity {
-    inset: 28.39% auto auto calc(88.91% + 0.3rem);
+    inset: 38.5% auto auto calc(73.7% + 0.8rem);
   }
 
   .keys {
-    inset: 72.86% auto auto calc(92.03% + 0.3rem);
-  }
-
-  .actions {
-    z-index: 1;
-    grid-area: 3 / 1 / 4 / 6;
-    justify-self: start;
+    inset: 80.3% auto auto calc(71.2% + 0.8rem);
   }
 }
 
