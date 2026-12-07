@@ -133,10 +133,10 @@
   outline-offset: 3px;
 }
 
-.pullMotion {
+.pullContent {
   display: grid;
   justify-items: center;
-  gap: 0.65rem;
+  gap: 0.67rem;
 }
 
 .cord {
@@ -163,12 +163,30 @@
 }
 
 .pullHint {
-  margin-top: 0.2rem;
-  font-size: 0.65rem;
+  color: #ffe3bd;
+  font-size: 0.7rem;
   font-weight: 750;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.11em;
   text-shadow: 0 1px 4px #09060a;
   text-transform: uppercase;
+  transition: opacity 160ms ease-out;
+}
+
+.pullHint span {
+  animation: pullHintPulse 3.6s ease-in-out infinite paused;
+}
+
+.section[data-light="off"] .pullHint span {
+  animation-play-state: running;
+}
+
+.section:not([data-light="off"]) .pullHint {
+  opacity: 0;
+}
+
+@keyframes pullHintPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.86; }
 }
 
 .section[data-light="starting"] .pullMotion {
@@ -203,7 +221,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .section[data-light="starting"],
-  .section[data-light="starting"] .pullMotion {
+  .section[data-light="starting"] .pullMotion,
+  .section .pullHint span {
     animation: none;
   }
 

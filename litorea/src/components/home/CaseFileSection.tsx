@@ -62,7 +62,7 @@ export function CaseFileSection() {
       <button
         type="button"
         className={styles.pull}
-        aria-label={phase === "on" ? "Luz da investigação acesa" : "Acender luz da investigação"}
+        aria-label="Acender luz da investigação"
         aria-controls="case-file-investigation"
         aria-disabled={phase !== "off"}
         onClick={switchOn}
@@ -72,10 +72,12 @@ export function CaseFileSection() {
         onPointerCancel={endPull}
         onLostPointerCapture={endPull}
       >
-        <span className={styles.pullMotion} style={{ transform: `translateY(${pullOffset}px)` }}>
-          <span className={styles.cord} aria-hidden="true" />
+        <span className={styles.pullContent}>
+          <span className={styles.pullMotion} style={{ transform: `translateY(${pullOffset}px)` }}>
+            <span className={styles.cord} aria-hidden="true" />
+          </span>
           <span className={styles.pullHint} aria-hidden="true">
-            {phase === "on" ? "Luz acesa" : "Puxe para revelar"}
+            <span>Puxe para revelar</span>
           </span>
         </span>
       </button>
