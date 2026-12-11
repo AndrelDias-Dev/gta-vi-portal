@@ -45,12 +45,14 @@ export function LeonidaMap() {
     <section aria-labelledby="map-title">
       <h2 id="map-title">Territórios no mapa</h2>
       <figure className={styles.map}>
-        <Image src={map} alt="Ilustração de Leonida com litoral, pântanos e ilhas." sizes="(max-width: 768px) 100vw, 70rem" />
-        {mapPoints.map(({ slug, title, x, y }, index) => (
-          <Link key={slug} href={`/locais/${slug}`} aria-label={title} className={styles.marker} style={{ left: `${x}%`, top: `${y}%` }}>
-            {index + 1}
-          </Link>
-        ))}
+        <div className={styles.mapArt}>
+          <Image src={map} alt="Ilustração de Leonida com litoral, pântanos e ilhas." sizes="(max-width: 768px) 100vw, 70rem" />
+          {mapPoints.map(({ slug, title, x, y }, index) => (
+            <Link key={slug} href={`/locais/${slug}`} aria-label={title} title={title} className={styles.marker} style={{ left: `${x}%`, top: `${y}%` }}>
+              {index + 1}
+            </Link>
+          ))}
+        </div>
         <figcaption>Mapa ilustrativo. Os pontos indicam referências editoriais aproximadas.</figcaption>
       </figure>
       <h2>Lista de territórios</h2>

@@ -27,9 +27,10 @@
 .spoiler form { margin-top: 0.8rem; }
 
 .map {
-  position: relative;
   margin-block: 1rem 2rem;
 }
+
+.mapArt { position: relative; }
 
 .map img { width: 100%; height: auto; }
 

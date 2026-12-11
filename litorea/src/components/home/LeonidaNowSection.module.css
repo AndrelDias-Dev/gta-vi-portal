@@ -4,7 +4,7 @@
 }
 
 .container {
-  max-width: 110rem;
+  max-width: var(--home-stage-width);
   margin-inline: auto;
   padding-inline: var(--home-gutter);
 }
@@ -20,22 +20,17 @@
 
 .title {
   color: #fff8f5;
-  font-family: "Arial Narrow", Arial, sans-serif;
+  font-family: var(--l-display);
   font-size: clamp(1.9rem, 4.75vw, 5rem);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.055em;
-  line-height: 1;
+  line-height: var(--l-heading-line);
   text-transform: uppercase;
 }
 
-.mark,
 .accent {
   color: #ff539e;
-}
-
-.mark {
-  margin-inline-end: 0.22em;
 }
 
 .intro {
@@ -48,6 +43,8 @@
 
 .allNews,
 .read {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
   border-radius: 0.65rem;
   padding: 0.55rem clamp(0.85rem, 2vw, 2rem);

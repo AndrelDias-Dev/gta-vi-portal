@@ -96,3 +96,18 @@ body {
 @media (forced-colors: active) {
   .editorial-title::before { color: CanvasText; }
 }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .cinematic-media {
+      animation: scene-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+
+@keyframes scene-depth {
+  from { opacity: 0.82; }
+  to { opacity: 1; }
+}

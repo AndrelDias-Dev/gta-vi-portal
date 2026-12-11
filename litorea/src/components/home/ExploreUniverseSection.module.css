@@ -18,12 +18,12 @@
 
 .title {
   color: #fff8f5;
-  font-family: "Arial Narrow", Arial, sans-serif;
+  font-family: var(--l-display);
   font-size: clamp(1.9rem, 4.5vw, 4.8rem);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.055em;
-  line-height: 1;
+  line-height: var(--l-heading-line);
   text-transform: uppercase;
 }
 

@@ -11,9 +11,9 @@ const panels = [
 export function MissionsSection() {
   return (
     <section id="missoes-e-historias" className={styles.scene} aria-labelledby="missions-heading">
-      <Image src="/images/missions/scene.webp" className={styles.backdrop} alt="" fill sizes="100vw" quality={80} />
+      <Image src="/images/missions/scene.webp" className={`cinematic-media ${styles.backdrop}`} alt="" fill sizes="100vw" quality={80} />
       <div className={styles.inner}>
-        <h2 id="missions-heading" className={styles.title}>Missões e <span>histórias</span></h2>
+        <h2 id="missions-heading" className={`editorial-title ${styles.title}`}>Missões e <span>histórias</span></h2>
         <p className={styles.intro}>Acompanhe as missões principais, secundárias e os acontecimentos que movem Leonida.</p>
         <ul className={styles.panels} role="list">
           {panels.map((panel) => (
