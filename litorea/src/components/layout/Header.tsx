@@ -1,18 +1,22 @@
 import Link from "next/link";
 import styles from "./Header.module.css";
 
-type ActivePage = "home" | "discoveries" | "editorial";
+const sections = [
+  ["personagens", "Personagens"],
+  ["locais", "Locais"],
+  ["historias", "Histórias"],
+  ["descobertas", "Descobertas"],
+] as const;
 
-function NavigationItems({ activePage }: { activePage: ActivePage }) {
+function NavigationItems({ activePage }: { activePage: string }) {
   const isHome = activePage === "home";
 
   return (
     <>
       <li><Link href={isHome ? "#inicio" : "/"} aria-current={isHome ? "page" : undefined} className={isHome ? styles.current : undefined}>Início</Link></li>
-      <li><span>Personagens</span></li>
-      <li><span>Lugares</span></li>
-      <li><Link href="/descobertas/bugs" aria-current={activePage === "discoveries" ? "page" : undefined} className={activePage === "discoveries" ? styles.current : undefined}>Descobertas</Link></li>
-      <li><span>Análises</span></li>
+      {sections.map(([path, label]) => (
+        <li key={path}><Link href={`/${path}`} className={activePage === path ? styles.current : undefined}>{label}</Link></li>
+      ))}
     </>
   );
 }
@@ -25,9 +29,10 @@ export function Wordmark({ href = "/" }: { href?: string }) {
   );
 }
 
-export function Header({ activePage = "home" }: { activePage?: ActivePage }) {
+export function Header({ activePage = "home" }: { activePage?: string }) {
   return (
     <header className={styles.header}>
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <div className={styles.inner}>
         <div className={styles.identity}>
           <Wordmark href={activePage === "home" ? "#inicio" : "/"} />
@@ -37,19 +42,17 @@ export function Header({ activePage = "home" }: { activePage?: ActivePage }) {
           <ul><NavigationItems activePage={activePage} /></ul>
         </nav>
         <div className={styles.controls}>
-          <button type="button" disabled aria-label="Busca" className={styles.search}>
+          <Link href="/buscar" aria-label="Busca" className={styles.search}>
             <span aria-hidden="true" />
-          </button>
-          <button type="button" disabled className={styles.news}>
-            <span aria-hidden="true">✉︎</span> Novidades
-          </button>
+          </Link>
+          <Link href="/atualizacoes" className={styles.news}>Novidades</Link>
         </div>
         <details className={styles.menu}>
           <summary>Menu</summary>
           <nav aria-label="Navegação principal">
             <ul>
               <NavigationItems activePage={activePage} />
-              <li><span>Busca</span></li>
+              <li><Link href="/buscar">Busca</Link></li>
             </ul>
           </nav>
         </details>

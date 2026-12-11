@@ -60,6 +60,8 @@
 }
 
 .news {
+  display: inline-flex;
+  align-items: center;
   padding-inline: clamp(0.65rem, 1.2vw, 1.25rem);
   border: 1px solid transparent;
   border-radius: 0.8rem;

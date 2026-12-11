@@ -1,0 +1,57 @@
+.list {
+  display: grid;
+  gap: 0;
+  max-width: 54rem;
+}
+
+.list li {
+  padding: 0.65rem 0 1rem;
+  border-bottom: 1px solid var(--l-border);
+}
+
+.list li:last-child { border-bottom: 0; }
+.list a { font-size: clamp(1.1rem, 2.3vw, 1.4rem); font-weight: 750; }
+.status { font-weight: 750; }
+.status[data-status="Oficial"] { color: #b7e5d1; }
+.status[data-status="Em investigação"] { color: #ffcd9d; }
+.article p + p { margin-top: 1rem; }
+
+.spoiler {
+  max-width: 56rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--l-border);
+  border-radius: 0.65rem;
+  background: var(--l-surface);
+}
+
+.spoiler form { margin-top: 0.8rem; }
+
+.map {
+  position: relative;
+  margin-block: 1rem 2rem;
+}
+
+.map img { width: 100%; height: auto; }
+
+.map figcaption {
+  margin-top: 0.5rem;
+  color: var(--l-muted);
+}
+
+.map a.marker {
+  position: absolute;
+  display: none;
+  min-width: 2.75rem;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--l-accent);
+  border-radius: 50%;
+  background: var(--l-surface);
+  text-decoration: none;
+}
+
+.map a.marker:is(:hover, :focus-visible) { background: #602442; }
+
+@media (min-width: 42rem) {
+  .map a.marker { display: inline-flex; }
+}

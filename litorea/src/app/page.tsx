@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <div className={`${homeLayout.home} relative min-h-svh bg-[#1d1122] text-[#fff8f5] [--home-gutter:clamp(1rem,3.55vw,3.75rem)]`}>
       <Header />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <HeroSection />
         <LeonidaNowSection />
         <ExploreUniverseSection />

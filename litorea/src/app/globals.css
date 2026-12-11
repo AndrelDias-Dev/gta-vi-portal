@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1d1122;
+  --foreground: #fff8f5;
+  --l-surface: #2b1a30;
+  --l-muted: #e9d6e3;
+  --l-accent: #ff9fb7;
+  --l-border: #78536e;
+  --l-gutter: clamp(1rem, 3.55vw, 3.75rem);
+  --l-display: Arial, Helvetica, sans-serif;
+  --l-heading-line: 1.07;
+  --l-heading-spacing: -0.045em;
+  --l-motion-feedback: 180ms;
+  --l-motion-ambient: 5s;
+  --l-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -10,20 +21,78 @@
   --color-foreground: var(--foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: dark;
+  font-family: var(--l-display);
 }
 
-:where(a, summary, [tabindex]):focus-visible {
+:where(a, button, summary, input, select, [tabindex]):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+.editorial-title {
+  font-family: var(--l-display);
+  font-weight: 900;
+  letter-spacing: var(--l-heading-spacing);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.editorial-title::before {
+  margin-inline-end: 0.23em;
+  color: var(--l-accent);
+  content: "//" / "";
+}
+
+.editorial-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--l-accent);
+  border-radius: 0.62rem;
+  background: var(--l-surface);
+  color: var(--foreground);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.editorial-button:hover { background: #542443; }
+
+.editorial-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+}
+
+.editorial-search label { display: grid; min-width: 0; gap: 0.35rem; }
+.editorial-search label:first-child { flex: 1 1 16rem; }
+
+.editorial-search :is(input, select) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--l-border);
+  border-radius: 0.55rem;
+  background: var(--l-surface);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: var(--l-gutter);
+  z-index: 5;
+  padding: 0.75rem;
+  background: var(--l-surface);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+
+@media (forced-colors: active) {
+  .editorial-title::before { color: CanvasText; }
 }
