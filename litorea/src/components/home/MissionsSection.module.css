@@ -31,7 +31,7 @@
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.055em;
-  line-height: 0.95;
+  line-height: var(--l-heading-line);
   text-transform: uppercase;
 }
 

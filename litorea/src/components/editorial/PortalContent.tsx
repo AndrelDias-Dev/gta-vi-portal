@@ -1,0 +1,97 @@
+import Image from "next/image";
+import Link from "next/link";
+import map from "../../../public/images/territories/territories-map-artwork.png";
+import { areaValues, getPublicLink, listEntries, sources, type Entry } from "@/data/portal";
+import styles from "./PortalContent.module.css";
+
+type Listing = { path: string; title: string; summary: string };
+
+export function EditorialList({ items }: { items: readonly Listing[] }) {
+  return (
+    <ul className={styles.list}>
+      {items.map((item) => (
+        <li key={item.path}>
+          <Link href={item.path}>{item.title}</Link>
+          <p>{item.summary}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ContextLinks({ paths }: { paths: readonly string[] }) {
+  const items = paths.flatMap((path) => {
+    const target = getPublicLink(path);
+    return target ? [{ ...target, path }] : [];
+  });
+
+  return items.length > 0 && (
+    <nav aria-label="Continue explorando">
+      <h2>Continue explorando</h2>
+      <EditorialList items={items} />
+    </nav>
+  );
+}
+
+const mapPoints = [
+  { slug: "grassrivers", title: "Grassrivers", x: 56.3, y: 47.2 },
+  { slug: "port-gellhorn", title: "Port Gellhorn", x: 53.4, y: 65 },
+  { slug: "vice-city", title: "Vice City", x: 73.7, y: 38.5 },
+  { slug: "leonida-keys", title: "Leonida Keys", x: 71.2, y: 80.3 },
+];
+
+export function LeonidaMap() {
+  return (
+    <section aria-labelledby="map-title">
+      <h2 id="map-title">Territórios no mapa</h2>
+      <figure className={styles.map}>
+        <div className={styles.mapArt}>
+          <Image src={map} alt="Ilustração de Leonida com litoral, pântanos e ilhas." sizes="(max-width: 768px) 100vw, 70rem" />
+          {mapPoints.map(({ slug, title, x, y }, index) => (
+            <Link key={slug} href={`/locais/${slug}`} aria-label={title} title={title} className={styles.marker} style={{ left: `${x}%`, top: `${y}%` }}>
+              {index + 1}
+            </Link>
+          ))}
+        </div>
+        <figcaption>Mapa ilustrativo. Os pontos indicam referências editoriais aproximadas.</figcaption>
+      </figure>
+      <h2>Lista de territórios</h2>
+      <EditorialList items={listEntries("locais")} />
+    </section>
+  );
+}
+
+export function EntryContent({ entry, revealed }: { entry: Entry; revealed: boolean }) {
+  const source = entry.source && sources[entry.source];
+  return (
+    <>
+      <p className={styles.status} data-status={entry.status}>
+        {entry.status}{entry.date && <> · <time dateTime={entry.date}>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(entry.date))}</time></>}
+      </p>
+      <div className={styles.article}>
+        {entry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+      {entry.spoiler && (
+        <section className={styles.spoiler} id="contexto-narrativo" aria-labelledby="spoiler-title">
+          <h2 id="spoiler-title">Contexto narrativo</h2>
+          {revealed ? (
+            <><p>{entry.spoiler.text}</p><a href={`${entry.path}#contexto-narrativo`}>Ocultar contexto narrativo</a></>
+          ) : (
+            <>
+              <p>Contém spoiler de nível {entry.spoiler.level}.</p>
+              <form action={`${entry.path}#contexto-narrativo`} method="get">
+                <button name="revelar" value="1" className="editorial-button">Revelar spoiler</button>
+              </form>
+            </>
+          )}
+        </section>
+      )}
+      {source && <section><h2>Fonte</h2><a href={source.href}>{source.name}</a></section>}
+      {entry.related && <ContextLinks paths={entry.related} />}
+    </>
+  );
+}
+
+export function Archive() {
+  return <EditorialList items={areaValues.filter(({ path }) => path !== "/arquivo")} />;
+}

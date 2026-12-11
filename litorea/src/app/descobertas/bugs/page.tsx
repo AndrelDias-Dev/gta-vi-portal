@@ -1,36 +1,34 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Header } from "@/components/layout/Header";
+import { EditorialPage } from "@/components/layout/EditorialPage";
 import { bugCases } from "./cases";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Bugs e glitches de GTA VI | LITORÉA",
-  description: "Arquivo editorial de bugs e glitches de GTA VI, com evidências, fontes, plataformas afetadas e histórico de correções.",
-};
+type BugPageProps = { searchParams: Promise<{ evidencia?: string | string[] }> };
+
+export async function generateMetadata({ searchParams }: BugPageProps): Promise<Metadata> {
+  return {
+    title: "Bugs e glitches de GTA VI | LITORÉA",
+    description: "Arquivo editorial de bugs e glitches de GTA VI, com evidências, fontes, plataformas afetadas e histórico de correções.",
+    robots: (await searchParams).evidencia ? { index: false, follow: true } : undefined,
+  };
+}
 
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" });
 
-export default function BugsPage() {
+export default async function BugsPage({ searchParams }: BugPageProps) {
   const latestCases = [...bugCases].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const revealed = (await searchParams).evidencia;
 
   return (
-    <div className={styles.page}>
-      <Header activePage="discoveries" />
-      <main>
-        <section className={styles.cover} aria-labelledby="bugs-title">
-          <Image src="/images/discoveries/bugs-cover.webp" alt="" fill sizes="100vw" preload className={styles.artwork} />
-          <div className={`${styles.container} ${styles.intro}`}>
-            <nav aria-label="Caminho da página" className={styles.breadcrumb}>
-              <Link href="/">Início</Link><span aria-hidden="true">/</span><span aria-current="page">Descobertas</span>
-            </nav>
-            <h1 id="bugs-title" className={styles.title}>Bugs e <em>glitches</em></h1>
-            <p>O que acontece quando GTA VI sai do script? Confira relatos, capturas e vídeos com a origem de cada registro.</p>
-          </div>
-        </section>
-
-        <section className={`${styles.container} ${styles.archive}`} aria-labelledby="latest-title">
+    <EditorialPage
+      title="Bugs e correções"
+      intro="Consulte ocorrências e correções com o contexto e a fonte de cada registro."
+      section="descobertas"
+      parent={{ title: "Descobertas", href: "/descobertas" }}
+    >
+        <section aria-labelledby="latest-title">
           <h2 id="latest-title">Últimos registros</h2>
           {latestCases.length === 0 ? (
             <p className={styles.empty}>Ainda não há casos publicados. Os primeiros registros aparecerão aqui com capturas ou vídeos e suas fontes.</p>
@@ -51,13 +49,17 @@ export default function BugsPage() {
                       <div><dt>Versão afetada</dt><dd>{entry.affectedVersion}</dd></div>
                       <div><dt>Correção</dt><dd>{entry.fixedIn ?? "Sem correção registrada"}</dd></div>
                     </dl>
-                    <details className={styles.evidence}>
+                    <details className={styles.evidence} open={revealed === entry.slug || undefined}>
                       <summary>Ver evidências de {entry.title}</summary>
-                      {entry.evidence.map((item) => (
-                        <figure key={item.src}>
-                          {item.hasSpoilers ? (
-                            <a href={item.src}>Abrir evidência com spoilers ({item.kind === "video" ? "vídeo" : "captura"})</a>
-                          ) : item.kind === "video" ? (
+                      {entry.evidence.map((item, index) => (
+                        item.kind === "patch-note" ? (
+                          <div key={item.sourceUrl}><p>{item.description}</p><a href={item.sourceUrl}>{item.sourceName}</a></div>
+                        ) : item.hasSpoilers && revealed !== entry.slug ? (
+                          <form key={`spoiler-${index}`} action={`/descobertas/bugs#${entry.slug}`} method="get">
+                            <button className="editorial-button" name="evidencia" value={entry.slug}>Revelar evidência com spoilers</button>
+                          </form>
+                        ) : <figure key={item.src}>
+                          {item.kind === "video" ? (
                             <video controls preload="none" aria-label={item.description} src={item.src}>
                               <track kind="captions" src={item.captions} srcLang="pt-BR" label="Português" />
                             </video>
@@ -65,7 +67,7 @@ export default function BugsPage() {
                             <Image src={item.src} alt={item.description} width={item.width} height={item.height} sizes="(max-width: 768px) 100vw, 768px" />
                           )}
                           <figcaption>
-                            {!item.hasSpoilers && item.kind === "video" && <p>{item.description}</p>}
+                            {item.kind === "video" && <p>{item.description}</p>}
                             <a href={item.sourceUrl}>Fonte: {item.sourceName}</a>
                           </figcaption>
                         </figure>
@@ -77,11 +79,7 @@ export default function BugsPage() {
             </ol>
           )}
         </section>
-      </main>
-      <footer className={`${styles.container} ${styles.footer}`}>
-        <Link href="/">LITORÉA</Link>
-        <p>Portal editorial independente sobre GTA VI.</p>
-      </footer>
-    </div>
+        <Link href="/patches/lancamento">Consultar atualização de lançamento</Link>
+    </EditorialPage>
   );
 }

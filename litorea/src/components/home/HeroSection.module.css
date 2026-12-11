@@ -61,7 +61,7 @@
   font-size: clamp(1.9rem, 8.25vw, 4.25rem);
   font-weight: 900;
   letter-spacing: -0.045em;
-  line-height: 0.94;
+  line-height: 1;
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
@@ -227,7 +227,7 @@
 
   .title {
     font-size: clamp(2.55rem, 5.22vw, 5.65rem);
-    line-height: 0.87;
+    line-height: 0.98;
   }
 
   .eyebrow {
