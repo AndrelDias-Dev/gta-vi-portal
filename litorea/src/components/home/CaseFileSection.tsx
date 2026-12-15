@@ -2,16 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import pendantLamp from "../../../public/images/case-file/pendant-lamp.webp";
 import lighthouseArtwork from "../../../public/images/case-file/lighthouse-evidence.webp";
 import styles from "./CaseFileSection.module.css";
 
 export function CaseFileSection() {
   const [light, setLight] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setLight(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       className={styles.section}
       data-light={light ? "on" : "off"}
       aria-labelledby="case-file-title"
@@ -26,6 +41,7 @@ export function CaseFileSection() {
         type="button"
         className={styles.pull}
         aria-pressed={light}
+        aria-label={light ? "Apagar a luminária" : "Acender a luminária"}
         onClick={() => setLight(!light)}
       >
         <span className={styles.pullContent}>
@@ -35,7 +51,7 @@ export function CaseFileSection() {
       </button>
 
       <div className={styles.layout} id="case-file-investigation">
-        <div className={styles.copy}>
+        <div className={styles.copy} data-home-reveal="atmospheric">
           <p className={styles.eyebrow}>Case File <span>001</span></p>
           <h2 id="case-file-title" className={`editorial-title ${styles.title}`}>
             O mistério<br /> do <span>farol</span>

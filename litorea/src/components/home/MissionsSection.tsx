@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./MissionsSection.module.css";
+import motion from "../motion/AmbientMotion.module.css";
 
 const panels = [
   { title: "Missões principais", description: "A linha central da história.", href: "/missoes#principais", art: "main" },
@@ -10,10 +11,10 @@ const panels = [
 
 export function MissionsSection() {
   return (
-    <section id="missoes-e-historias" className={styles.scene} aria-labelledby="missions-heading">
-      <Image src="/images/missions/scene.webp" className={`cinematic-media ${styles.backdrop}`} alt="" fill sizes="100vw" quality={80} />
+    <section id="missoes-e-historias" className={`${styles.scene} ${motion.scene}`} data-ambient-scene aria-labelledby="missions-heading">
+      <Image src="/images/missions/scene.webp" className={`cinematic-media ${styles.backdrop} ${motion.artwork}`} alt="" fill sizes="100vw" quality={80} />
       <div className={styles.inner}>
-        <h2 id="missions-heading" className={`editorial-title ${styles.title}`}>Missões e <span>histórias</span></h2>
+        <h2 id="missions-heading" className={`editorial-title ${styles.title}`} data-home-reveal="atmospheric">Missões e <span>histórias</span></h2>
         <p className={styles.intro}>Acompanhe as missões principais, secundárias e os acontecimentos que movem Leonida.</p>
         <ul className={styles.panels} role="list">
           {panels.map((panel) => (

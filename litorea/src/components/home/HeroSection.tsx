@@ -1,22 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import heroArtwork from "../../../public/images/hero/hero-artwork.png";
+import charactersHighlight from "../../../public/images/hero/highlight-0.webp";
+import placesHighlight from "../../../public/images/hero/highlight-1.webp";
+import discoveriesHighlight from "../../../public/images/hero/highlight-2.webp";
+import storiesHighlight from "../../../public/images/hero/highlight-3.webp";
 import styles from "./HeroSection.module.css";
+import motion from "../motion/AmbientMotion.module.css";
 
-const highlights = [["Personagens", "/personagens"], ["Lugares", "/locais"], ["Descobertas", "/descobertas"], ["Histórias", "/historias"]];
+const highlights = [
+  { label: "Personagens", href: "/personagens", artwork: charactersHighlight },
+  { label: "Lugares", href: "/locais", artwork: placesHighlight },
+  { label: "Descobertas", href: "/descobertas", artwork: discoveriesHighlight },
+  { label: "Histórias", href: "/historias", artwork: storiesHighlight },
+];
 
 export function HeroSection() {
   return (
     <section id="inicio" aria-labelledby="hero-title" className={styles.hero}>
-      <div className={styles.stage}>
+      <div className={`${styles.stage} ${motion.scene}`} data-ambient-scene>
         <div className={styles.artwork}>
           <Image
             src={heroArtwork}
+            className={motion.artwork}
             alt="Lucia e Jason apoiados em um carro em Vice City ao pôr do sol."
             fill
             sizes="(min-width: 1760px) 1760px, 100vw"
             preload
           />
+          <span className={motion.light} aria-hidden="true" />
         </div>
         <div className={styles.content}>
           <p className={styles.eyebrow}>GTA VI <span aria-hidden="true">×</span> Vice City <span aria-hidden="true">×</span> Leonida</p>
@@ -45,7 +57,10 @@ export function HeroSection() {
       <div id="explore-universo" className={styles.highlights} tabIndex={-1}>
         <h2 className="sr-only">Explore o universo</h2>
         <ul>
-          {highlights.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+          {highlights.map(({ label, href, artwork }) => <li key={href}>
+            <Image className={styles.highlightVisual} src={artwork} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" />
+            <Link href={href}>{label}</Link>
+          </li>)}
         </ul>
       </div>
     </section>

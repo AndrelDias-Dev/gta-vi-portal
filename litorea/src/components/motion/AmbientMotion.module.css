@@ -1,0 +1,31 @@
+.scene { position: relative; }
+
+.light {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 40% 52% at 76% 38%, #ffaf6a26, transparent 75%);
+  mix-blend-mode: screen;
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .scene[data-ambient-active="true"] .artwork {
+    animation: ambient-drift 21s ease-in-out infinite alternate;
+  }
+
+  .scene[data-ambient-active="true"] .light {
+    animation: ambient-light 17s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-0.15%, 0, 0) scale(1.015); }
+  to { transform: translate3d(0.15%, -0.2%, 0) scale(1.022); }
+}
+
+@keyframes ambient-light {
+  from { opacity: 0.12; }
+  to { opacity: 0.25; }
+}

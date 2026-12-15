@@ -19,7 +19,7 @@
 .title {
   color: #fff8f5;
   font-family: var(--l-display);
-  font-size: clamp(1.9rem, 4.5vw, 4.8rem);
+  font-size: var(--home-section-title);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.055em;
@@ -45,6 +45,9 @@
 }
 
 .area {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   min-width: 0;
   min-height: clamp(11rem, 19vw, 20rem);
@@ -57,6 +60,18 @@
     linear-gradient(0deg, #140d20, transparent 78%),
     radial-gradient(ellipse at 70% 15%, var(--area-tone), #211224 82%);
 }
+
+.visual { z-index: 0; object-fit: cover; object-position: center; }
+
+.area::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, #160d23f2 0%, #160d2370 55%, transparent);
+  content: "";
+}
+
+.area :is(.category, .headline, .context) { position: relative; z-index: 2; }
 
 .characters {
   --area-tone: #66274f;

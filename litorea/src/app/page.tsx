@@ -7,6 +7,7 @@ import { LeonidaTerritoriesSection } from "../components/home/LeonidaTerritories
 import { MissionsSection } from "../components/home/MissionsSection";
 import { Header } from "../components/layout/Header";
 import { HomeFooter } from "../components/layout/HomeFooter";
+import { AmbientMotionController } from "../components/motion/AmbientMotionController";
 import homeLayout from "../components/home/HomeLayout.module.css";
 
 export default function Home() {
@@ -16,13 +17,21 @@ export default function Home() {
       <main id="conteudo" tabIndex={-1}>
         <HeroSection />
         <LeonidaNowSection />
-        <ExploreUniverseSection />
-        <CaseFileSection />
+        <div className={homeLayout.exploreStory}>
+          <div className={homeLayout.exploreStage}>
+            <ExploreUniverseSection />
+          </div>
+          <div className={homeLayout.exploreRelease} aria-hidden="true" />
+        </div>
+        <div className={homeLayout.nextScene}>
+          <CaseFileSection />
+        </div>
         <FeaturedCharactersSection />
         <LeonidaTerritoriesSection />
         <MissionsSection />
       </main>
       <HomeFooter />
+      <AmbientMotionController />
     </div>
   );
 }

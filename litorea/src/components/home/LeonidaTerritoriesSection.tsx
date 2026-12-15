@@ -14,7 +14,7 @@ export function LeonidaTerritoriesSection() {
   return (
     <section className={styles.section} aria-labelledby="leonida-territories-title">
       <div className={styles.container}>
-        <header className={styles.heading}>
+        <header className={styles.heading} data-home-reveal="spatial">
           <h2 id="leonida-territories-title" className="editorial-title">
             Territórios de <span>Leonida</span>
           </h2>
