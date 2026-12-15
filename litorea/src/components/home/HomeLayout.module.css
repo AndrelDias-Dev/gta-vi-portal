@@ -5,6 +5,19 @@
   --home-stage-bottom: clamp(1.25rem, 3vw, 3rem);
 }
 
+/* A short editorial pause: the investigation scene rises over exploration. */
+.exploreStory { position: relative; }
+.exploreStage { position: relative; }
+.exploreRelease { display: none; }
+.nextScene { position: relative; }
+
+@media (min-width: 80rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+  .exploreStory { z-index: 1; }
+  .exploreStage { position: sticky; top: 0; }
+  .exploreRelease { display: block; height: min(14svh, 9rem); background: #150c1d; }
+  .nextScene { z-index: 2; box-shadow: 0 -1.5rem 3.5rem #0b071044; }
+}
+
 @media (min-width: 56rem) {
   .home {
     --home-stage-copy-top: clamp(8.125rem, 10.9vw, 11.5rem);

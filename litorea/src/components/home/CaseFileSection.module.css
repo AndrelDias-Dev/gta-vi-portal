@@ -165,7 +165,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .section { transition: --case-lamp-power var(--l-motion-feedback) var(--l-ease-out); }
+  .section { transition: --case-lamp-power 650ms var(--l-ease-out); }
 }
 
 .copy {

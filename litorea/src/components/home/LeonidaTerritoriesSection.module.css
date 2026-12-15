@@ -8,24 +8,25 @@
 
 .container {
   display: grid;
-  max-width: var(--home-stage-width);
+  max-width: none;
   margin-inline: auto;
   padding: 0 var(--home-gutter) var(--home-stage-bottom);
 }
 
 .heading {
   z-index: 1;
-  max-width: 34rem;
+  max-width: 48rem;
   padding-top: var(--home-stage-copy-top);
 }
 
 .heading h2 {
   font-family: var(--l-display);
-  font-size: clamp(2rem, 4.25vw, 4.5rem);
+  font-size: var(--home-section-title);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.055em;
   line-height: var(--l-heading-line);
+  overflow-wrap: normal;
   text-transform: uppercase;
 }
 
@@ -126,7 +127,7 @@
   }
 
   .heading {
-    grid-area: 1 / 1 / 2 / 6;
+    grid-area: 1 / 1 / 2 / 7;
   }
 
   .map {

@@ -21,7 +21,7 @@
 .title {
   color: #fff8f5;
   font-family: var(--l-display);
-  font-size: clamp(1.9rem, 4.75vw, 5rem);
+  font-size: var(--home-section-title);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.055em;
@@ -64,6 +64,9 @@
 }
 
 .story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   min-width: 0;
   min-height: clamp(10.5rem, 25vw, 16.5rem);
@@ -76,6 +79,22 @@
   border-radius: clamp(0.75rem, 1.15vw, 1.25rem);
   background: linear-gradient(155deg, var(--panel-tone), #140e22 87%);
 }
+
+.visual {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.story::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, #160b20a0 0%, transparent 33%, #100a1eea 100%);
+  content: "";
+}
+
+.story :is(.category, .copy) { position: relative; z-index: 2; }
 
 .featured {
   --panel-tone: #49304e;
