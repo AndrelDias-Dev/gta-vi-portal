@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Header } from "./Header";
+import { HomeFooter } from "./HomeFooter";
 import styles from "./EditorialPage.module.css";
 
 export function EditorialPage({ title, intro, children, section, parent }: {
@@ -24,6 +25,7 @@ export function EditorialPage({ title, intro, children, section, parent }: {
         </header>
         <div className={styles.content}>{children}</div>
       </main>
+      <HomeFooter />
     </div>
   );
 }

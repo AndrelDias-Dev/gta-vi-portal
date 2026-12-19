@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import map from "../../../public/images/territories/territories-map-artwork.png";
+import charactersArtwork from "../../../public/images/characters/featured-characters-artwork.png";
 import { areaValues, getPublicLink, listEntries, sources, type Entry } from "@/data/portal";
 import styles from "./PortalContent.module.css";
 
@@ -17,6 +18,21 @@ export function EditorialList({ items }: { items: readonly Listing[] }) {
       ))}
     </ul>
   );
+}
+
+export function CharacterIndex() {
+  const characters = listEntries("personagens");
+  const leads = characters.filter(({ path }) => path === "/personagens/lucia" || path === "/personagens/jason");
+  return <>
+    <div className={styles.characterLeads}>
+      {leads.map((character) => <Link className={styles.characterLead} data-character={character.path.endsWith("lucia") ? "lucia" : "jason"} href={character.path} key={character.path}>
+        <Image src={charactersArtwork} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" />
+        <span><strong>{character.title}</strong><small>{character.summary}</small></span>
+      </Link>)}
+    </div>
+    <h2>Outros personagens confirmados</h2>
+    <EditorialList items={characters.filter(({ path }) => !leads.some((lead) => lead.path === path))} />
+  </>;
 }
 
 export function ContextLinks({ paths }: { paths: readonly string[] }) {
@@ -63,14 +79,23 @@ export function LeonidaMap() {
 
 export function EntryContent({ entry, revealed }: { entry: Entry; revealed: boolean }) {
   const source = entry.source && sources[entry.source];
+  const portrait = entry.path === "/personagens/lucia" ? "lucia" : entry.path === "/personagens/jason" ? "jason" : null;
   return (
     <>
       <p className={styles.status} data-status={entry.status}>
         {entry.status}{entry.date && <> · <time dateTime={entry.date}>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(entry.date))}</time></>}
       </p>
+      {portrait && <figure className={styles.portrait} data-character={portrait}>
+        <Image src={charactersArtwork} alt={`Arte editorial de ${entry.title} em uma cena de Leonida ao pôr do sol.`} fill sizes="(max-width: 768px) 100vw, 70rem" />
+        <figcaption>Ilustração editorial do LITORÉA; não é uma captura oficial do jogo.</figcaption>
+      </figure>}
       <div className={styles.article}>
         {entry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
+      {entry.sections?.map((section) => <section className={styles.detail} key={section.title}>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </section>)}
       {entry.spoiler && (
         <section className={styles.spoiler} id="contexto-narrativo" aria-labelledby="spoiler-title">
           <h2 id="spoiler-title">Contexto narrativo</h2>
