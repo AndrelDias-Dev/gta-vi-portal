@@ -12,8 +12,8 @@ export function LeonidaNowSection() {
   const coast = getEntry("/locais/vice-city");
   const wetlands = getEntry("/locais/grassrivers");
   const supportingStories = [
-    { story: coast, tone: "coast", artwork: cityPanel, imageDescription: "Ilustração de um cais e da cidade ao pôr do sol." },
-    { story: wetlands, tone: "wetlands", artwork: wetlandsPanel, imageDescription: "Ilustração de uma embarcação atravessando os pântanos de Leonida." },
+    { story: coast, tone: "coast", artwork: cityPanel },
+    { story: wetlands, tone: "wetlands", artwork: wetlandsPanel },
   ] as const;
 
   return (
@@ -33,22 +33,24 @@ export function LeonidaNowSection() {
 
         <div className={styles.stories} data-home-reveal="editorial">
           {featuredStory && <article className={`${styles.story} ${styles.featured} ${motion.scene}`} data-ambient-scene>
-            <Image className={`${styles.visual} ${motion.artwork}`} src={coastArtwork} alt="Ilustração editorial de uma avenida costeira de Leonida ao pôr do sol." fill sizes="(min-width: 768px) 60vw, 100vw" />
+            <span className={styles.media}><Image className={`${styles.visual} ${motion.artwork}`} src={coastArtwork} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" /></span>
             <p className={styles.category}>{featuredStory.status}</p>
             <div className={styles.copy}>
-              <h3>{featuredStory.title}</h3>
+              <h3 id="leonida-featured-title">{featuredStory.title}</h3>
               <p>{featuredStory.summary}</p>
-              <Link className={styles.read} href={featuredStory.path}>Ler matéria</Link>
+              <span className={styles.read}>Ler matéria</span>
             </div>
+            <Link className={styles.cardLink} href={featuredStory.path} aria-labelledby="leonida-featured-title" />
           </article>}
 
-          {supportingStories.map(({ story, tone, artwork, imageDescription }) => story && (
+          {supportingStories.map(({ story, tone, artwork }) => story && (
             <article key={story.path} className={`${styles.story} ${styles[tone]}`}>
-              <Image className={styles.visual} src={artwork} alt={imageDescription} fill sizes="(min-width: 768px) 35vw, 100vw" />
+              <span className={styles.media}><Image className={styles.visual} src={artwork} alt="" fill sizes="(min-width: 768px) 35vw, 100vw" /></span>
               <p className={styles.category}>Local</p>
               <div className={styles.copy}>
-                <h3><Link href={story.path}>{story.title}</Link></h3>
+                <h3 id={`leonida-${tone}-title`}>{story.title}</h3>
               </div>
+              <Link className={styles.cardLink} href={story.path} aria-labelledby={`leonida-${tone}-title`} />
             </article>
           ))}
         </div>

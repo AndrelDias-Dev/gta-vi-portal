@@ -45,11 +45,26 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .content { animation: hero-arrival 800ms var(--l-ease-out) both; }
+  .artwork { animation: hero-artwork-arrival 1.9s var(--l-ease-out) both; }
+  .title { animation: hero-title-arrival 1.15s var(--l-ease-out) 0.55s both; }
+  .eyebrow { animation: hero-detail-arrival 650ms var(--l-ease-out) 1.1s both; }
+  .description { animation: hero-detail-arrival 700ms var(--l-ease-out) 1.45s both; }
+  .actions { animation: hero-detail-arrival 700ms var(--l-ease-out) 1.7s both; }
+  .scrollCue, .highlights { animation: hero-detail-arrival 600ms var(--l-ease-out) 1.95s both; }
 }
 
-@keyframes hero-arrival {
-  from { opacity: 0; transform: translateY(0.75rem); }
+@keyframes hero-artwork-arrival {
+  from { opacity: 0.6; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-title-arrival {
+  from { opacity: 0.2; transform: translateY(0.35em); clip-path: inset(0 -0.15em 100% -0.15em); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(-0.15em -0.15em -0.15em -0.15em); }
+}
+
+@keyframes hero-detail-arrival {
+  from { opacity: 0; transform: translateY(0.55rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -200,17 +215,22 @@
 .highlightVisual { z-index: 0; object-fit: cover; object-position: center; }
 
 .highlights a {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  inset: 0;
   display: flex;
-  width: 100%;
-  min-height: 2.75rem;
   align-items: end;
+  padding: clamp(0.65rem, 1.7vw, 1.8rem);
+  border-radius: inherit;
 }
+
+.highlights a:focus-visible { outline-offset: -4px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .highlights li { transition: transform 260ms var(--l-ease-out), border-color 260ms ease; }
   .highlights li:is(:hover, :focus-within) { transform: translateY(-0.25rem); }
+  .highlightVisual { transition: transform 700ms var(--l-ease-out); }
+  .highlights li:is(:hover, :focus-within) .highlightVisual { transform: scale(1.12); }
 }
 
 .highlights li:nth-child(2) { --card-tone: #575071; }

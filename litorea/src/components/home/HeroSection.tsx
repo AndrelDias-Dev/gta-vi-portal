@@ -59,7 +59,7 @@ export function HeroSection() {
         <ul>
           {highlights.map(({ label, href, artwork }) => <li key={href}>
             <Image className={styles.highlightVisual} src={artwork} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" />
-            <Link href={href}>{label}</Link>
+            <Link href={href}><span>{label}</span></Link>
           </li>)}
         </ul>
       </div>

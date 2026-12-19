@@ -6,15 +6,19 @@ research in `../Projeto GTA VI/RESEARCH/RESEARCH-CREATIVE.md`.
 
 ## Motion roles
 
-- **Arrival:** one short Hero entrance, then a stable resting state.
+- **Arrival:** the Hero frame, title, supporting copy and controls settle in a
+  staggered sequence, then reach a stable resting state.
 - **Reveal:** native view timelines reveal editorial, spatial and atmospheric
   content at different rates; unsupported browsers show the final state.
-- **Depth:** Explore remains sticky briefly before Case File covers it on wide
-  screens. Mobile and reduced-motion users keep normal document flow.
+- **Depth:** Hero remains sticky briefly before Leonida Now arrives, and Explore
+  remains sticky briefly before Case File covers it on wide screens. Mobile and
+  reduced-motion users keep normal document flow.
 - **Ambient:** a few selected scenes use a very small whole-frame camera drift
   and a low-opacity light layer. Individual hair, clothing, faces and bodies
   are not animated because the current artwork is not separated into layers.
 - **Feedback:** links and controls retain keyboard focus and immediate access.
+  The complete image cards in Hero, Leonida Now and Explore are single links;
+  their image zoom happens inside a fixed container.
 
 CSS owns transforms, opacity and native anchor scrolling. The small
 `AmbientMotionController` owns only the pause preference and visibility gate.
