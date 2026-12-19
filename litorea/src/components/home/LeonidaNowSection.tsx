@@ -1,61 +1,43 @@
+import Link from "next/link";
+import { getEntry } from "@/data/portal";
 import styles from "./LeonidaNowSection.module.css";
 
-// Conteúdo editorial provisório, a substituir quando as matérias e suas imagens estiverem disponíveis.
-const featuredStory = {
-  category: "Destaque",
-  title: "O que o trailer sugere sobre o mapa de GTA VI?",
-  summary: "Os cenários do trailer dão pistas sobre Leonida. O tamanho do mapa e seus limites ainda são temas de especulação.",
-};
-
-const supportingStories = [
-  {
-    category: "Teoria",
-    title: "Vice City e Leonida: como a cidade pode se conectar ao litoral?",
-    tone: "coast",
-  },
-  {
-    category: "Descoberta",
-    title: "Além da cidade: pântanos e vida selvagem em Leonida",
-    tone: "wetlands",
-  },
-] as const;
-
 export function LeonidaNowSection() {
+  const featuredStory = getEntry("/atualizacoes/notas-de-lancamento");
+  const coast = getEntry("/locais/vice-city");
+  const wetlands = getEntry("/locais/grassrivers");
+  const supportingStories = [{ story: coast, tone: "coast" }, { story: wetlands, tone: "wetlands" }] as const;
+
   return (
     <section className={styles.section} aria-labelledby="leonida-now-title">
       <div className={styles.container}>
         <header className={styles.heading}>
           <div>
-            <h2 id="leonida-now-title" className={styles.title}>
-              <span className={styles.mark} aria-hidden="true">{"//"}</span>
+            <h2 id="leonida-now-title" className={`editorial-title ${styles.title}`}>
               Agora em <span className={styles.accent}>Leonida</span>
             </h2>
             <p className={styles.intro}>
               As principais novidades, descobertas e movimentações do universo de GTA VI.
             </p>
           </div>
-          <button className={styles.allNews} type="button" disabled>
-            Ver todas as novidades <span className="sr-only">(em breve)</span>
-          </button>
+          <Link className={styles.allNews} href="/atualizacoes">Ver todas as novidades</Link>
         </header>
 
         <div className={styles.stories}>
-          <article className={`${styles.story} ${styles.featured}`}>
-            <p className={styles.category}>{featuredStory.category}</p>
+          {featuredStory && <article className={`${styles.story} ${styles.featured}`}>
+            <p className={styles.category}>{featuredStory.status}</p>
             <div className={styles.copy}>
               <h3>{featuredStory.title}</h3>
               <p>{featuredStory.summary}</p>
-              <button className={styles.read} type="button" disabled>
-                Ler matéria <span className="sr-only">(em breve)</span>
-              </button>
+              <Link className={styles.read} href={featuredStory.path}>Ler matéria</Link>
             </div>
-          </article>
+          </article>}
 
-          {supportingStories.map((story) => (
-            <article key={story.tone} className={`${styles.story} ${styles[story.tone]}`}>
-              <p className={styles.category}>{story.category}</p>
+          {supportingStories.map(({ story, tone }) => story && (
+            <article key={story.path} className={`${styles.story} ${styles[tone]}`}>
+              <p className={styles.category}>Local</p>
               <div className={styles.copy}>
-                <h3>{story.title}</h3>
+                <h3><Link href={story.path}>{story.title}</Link></h3>
               </div>
             </article>
           ))}

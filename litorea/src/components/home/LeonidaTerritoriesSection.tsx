@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import territoriesArtwork from "../../../public/images/territories/territories-map-artwork.png";
 import styles from "./LeonidaTerritoriesSection.module.css";
 
@@ -14,7 +15,7 @@ export function LeonidaTerritoriesSection() {
     <section className={styles.section} aria-labelledby="leonida-territories-title">
       <div className={styles.container}>
         <header className={styles.heading}>
-          <h2 id="leonida-territories-title">
+          <h2 id="leonida-territories-title" className="editorial-title">
             Territórios de <span>Leonida</span>
           </h2>
           <p>Praias, pântanos, estradas e cidades que moldam o universo de GTA VI.</p>
@@ -40,9 +41,7 @@ export function LeonidaTerritoriesSection() {
         </div>
 
         <div className={styles.actions}>
-          <button className={styles.cta} type="button" disabled>
-            Explorar territórios <span className="sr-only">(em breve)</span>
-          </button>
+          <Link className={styles.cta} href="/mapa">Explorar territórios</Link>
         </div>
       </div>
     </section>

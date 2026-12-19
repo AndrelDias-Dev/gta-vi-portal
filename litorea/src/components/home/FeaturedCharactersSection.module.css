@@ -52,7 +52,7 @@
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.065em;
-  line-height: 0.95;
+  line-height: var(--l-heading-line);
   text-transform: uppercase;
 }
 
@@ -96,6 +96,8 @@
 }
 
 .cta {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
   max-width: 100%;
   padding: 0.7em clamp(1rem, 2.8vw, 3rem);

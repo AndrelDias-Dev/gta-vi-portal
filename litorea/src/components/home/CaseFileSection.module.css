@@ -28,8 +28,6 @@
   max-width: 100rem;
   margin-inline: auto;
   padding-inline: var(--home-gutter);
-  opacity: 0.23;
-  transition: opacity 240ms ease-out;
 }
 
 .light,
@@ -113,18 +111,9 @@
   min-height: 4.5rem;
   padding: 0 0.4rem 0.4rem;
   color: #e9caa9;
-  cursor: grab;
-  touch-action: none;
+  cursor: pointer;
   transform: translateX(-50%);
   user-select: none;
-}
-
-.pull:active {
-  cursor: grabbing;
-}
-
-.pull[aria-disabled="true"] {
-  cursor: default;
 }
 
 .pull:focus-visible {
@@ -169,66 +158,14 @@
   letter-spacing: 0.11em;
   text-shadow: 0 1px 4px #09060a;
   text-transform: uppercase;
-  transition: opacity 160ms ease-out;
-}
-
-.pullHint span {
-  animation: pullHintPulse 3.6s ease-in-out infinite paused;
-}
-
-.section[data-light="off"] .pullHint span {
-  animation-play-state: running;
-}
-
-.section:not([data-light="off"]) .pullHint {
-  opacity: 0;
-}
-
-@keyframes pullHintPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.86; }
-}
-
-.section[data-light="starting"] .pullMotion {
-  animation: pullOnce 200ms ease-out both;
-}
-
-.section[data-light="starting"] {
-  animation: lampIgnition var(--ignition-duration) linear both;
 }
 
 .section[data-light="on"] {
   --case-lamp-power: 1;
 }
 
-.section[data-light="on"] .layout {
-  opacity: 1;
-}
-
-@keyframes pullOnce {
-  0%, 100% { transform: translateY(0); }
-  45% { transform: translateY(0.8rem); }
-}
-
-@keyframes lampIgnition {
-  0%, 20% { --case-lamp-power: 0; }
-  25%, 32% { --case-lamp-power: 0.77; }
-  34%, 38% { --case-lamp-power: 0.12; }
-  40%, 54% { --case-lamp-power: 0.88; }
-  56%, 63% { --case-lamp-power: 0.28; }
-  67%, 100% { --case-lamp-power: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section[data-light="starting"],
-  .section[data-light="starting"] .pullMotion,
-  .section .pullHint span {
-    animation: none;
-  }
-
-  .layout {
-    transition-duration: 120ms;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .section { transition: --case-lamp-power var(--l-motion-feedback) var(--l-ease-out); }
 }
 
 .copy {
@@ -255,12 +192,12 @@
 
 .title {
   margin-top: clamp(0.8rem, 1.9vw, 1.9rem);
-  font-family: "Arial Narrow", Arial, sans-serif;
+  font-family: var(--l-display);
   font-size: clamp(2.2rem, 6vw, 6rem);
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.055em;
-  line-height: 0.93;
+  line-height: var(--l-heading-line);
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }

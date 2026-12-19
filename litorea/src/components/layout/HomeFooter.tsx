@@ -15,22 +15,31 @@ export function HomeFooter() {
         <nav aria-label="Explorar" className={styles.navigation}>
           <h2>Explorar</h2>
           <ul>
-            <li><a href="#featured-characters-title">Personagens</a></li>
-            <li><a href="#leonida-territories-title">Locais</a></li>
-            <li><a href="#missoes-e-historias">Missões e Histórias</a></li>
-            <li><Link href="/descobertas/bugs">Descobertas</Link></li>
+            <li><Link href="/personagens">Personagens</Link></li>
+            <li><Link href="/locais">Locais</Link></li>
+            <li><Link href="/historias">Missões e Histórias</Link></li>
+            <li><Link href="/descobertas">Descobertas</Link></li>
           </ul>
         </nav>
         <nav aria-label="Portal" className={styles.navigation}>
           <h2>Portal</h2>
           <ul>
-            <li><a href="#leonida-now-title">Novidades</a></li>
-            <li><a href="#universe-title">Explore o Universo</a></li>
+            <li><Link href="/atualizacoes">Novidades</Link></li>
+            <li><Link href="/gameplay">Gameplay</Link></li>
+            <li><Link href="/guias">Guias</Link></li>
+            <li><Link href="/midia">Mídia</Link></li>
+            <li><Link href="/buscar">Busca</Link></li>
           </ul>
         </nav>
         <nav aria-label="Institucional" className={styles.navigation}>
           <h2>Institucional</h2>
-          <ul><li><a href="#sobre-o-litorea">Sobre o LITORÉA</a></li></ul>
+          <ul>
+            <li><Link href="/sobre">Sobre o LITORÉA</Link></li>
+            <li><Link href="/privacidade">Privacidade</Link></li>
+            <li><Link href="/termos">Termos de uso</Link></li>
+            <li><Link href="/direitos-autorais">Direitos autorais</Link></li>
+            <li><Link href="/contato">Contato</Link></li>
+          </ul>
         </nav>
         <p className={styles.legal} id="sobre-o-litorea">
           LITORÉA é um projeto de fã independente, sem afiliação ou endosso da Rockstar Games ou da Take-Two Interactive. Grand Theft Auto e suas marcas pertencem aos respectivos detentores.
