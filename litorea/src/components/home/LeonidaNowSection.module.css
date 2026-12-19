@@ -81,10 +81,33 @@
 }
 
 .visual {
-  z-index: 0;
   object-fit: cover;
   object-position: center;
 }
+
+.media {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cardLink {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cardLink:focus-visible { outline-offset: -4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .media { transition: transform 750ms var(--l-ease-out); }
+  .story:is(:hover, :focus-within) .media { transform: scale(1.085); }
+  .story { transition: border-color var(--l-motion-feedback) ease; }
+}
+
+.story:is(:hover, :focus-within) { border-color: #ffb5d3; }
 
 .story::after {
   position: absolute;

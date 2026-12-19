@@ -67,10 +67,11 @@ export function ExploreUniverseSection() {
         <ul className={styles.areas} role="list" data-home-reveal="spatial">
           {universeAreas.map((area) => (
             <li className={`${styles.area} ${styles[area.key]} ${area.key === "discoveries" ? motion.scene : ""}`} data-ambient-scene={area.key === "discoveries" ? "" : undefined} key={area.key}>
-              <Image className={`${styles.visual} ${area.key === "discoveries" ? motion.artwork : ""}`} src={area.artwork} alt="" fill sizes="(min-width: 1024px) 32vw, (min-width: 672px) 50vw, 100vw" />
-              <h3 className={styles.category}><Link href={area.href}>{area.category}</Link></h3>
+              <span className={styles.media}><Image className={`${styles.visual} ${area.key === "discoveries" ? motion.artwork : ""}`} src={area.artwork} alt="" fill sizes="(min-width: 1024px) 32vw, (min-width: 672px) 50vw, 100vw" /></span>
+              <h3 className={styles.category} id={`universe-${area.key}`}>{area.category}</h3>
               <p className={styles.headline}>{area.title}</p>
               <p className={styles.context}>{area.description}</p>
+              <Link className={styles.cardLink} href={area.href} aria-labelledby={`universe-${area.key}`} />
             </li>
           ))}
         </ul>

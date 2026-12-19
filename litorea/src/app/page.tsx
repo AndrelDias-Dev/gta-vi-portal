@@ -15,8 +15,11 @@ export default function Home() {
     <div className={`${homeLayout.home} relative min-h-svh`}>
       <Header />
       <main id="conteudo" tabIndex={-1}>
-        <HeroSection />
-        <LeonidaNowSection />
+        <div className={homeLayout.heroStory}>
+          <div className={homeLayout.heroStage}><HeroSection /></div>
+          <div className={homeLayout.heroRelease} aria-hidden="true" />
+        </div>
+        <div className={homeLayout.nextEditorial}><LeonidaNowSection /></div>
         <div className={homeLayout.exploreStory}>
           <div className={homeLayout.exploreStage}>
             <ExploreUniverseSection />

@@ -5,6 +5,17 @@
   --home-stage-bottom: clamp(1.25rem, 3vw, 3rem);
 }
 
+.heroStory, .nextEditorial { position: relative; }
+.heroRelease { display: none; }
+
+@media (min-width: 80rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+  .home { --hero-overlap: min(10svh, 6rem); --explore-overlap: min(14svh, 9rem); }
+  .heroStory { z-index: 1; }
+  .heroStage { position: sticky; top: 0; }
+  .heroRelease { display: block; height: var(--hero-overlap); background: #1d1122; }
+  .nextEditorial { z-index: 2; margin-top: calc(-1 * var(--hero-overlap)); box-shadow: 0 -1rem 2.5rem #120a1c55; }
+}
+
 /* A short editorial pause: the investigation scene rises over exploration. */
 .exploreStory { position: relative; }
 .exploreStage { position: relative; }
@@ -14,8 +25,8 @@
 @media (min-width: 80rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
   .exploreStory { z-index: 1; }
   .exploreStage { position: sticky; top: 0; }
-  .exploreRelease { display: block; height: min(14svh, 9rem); background: #150c1d; }
-  .nextScene { z-index: 2; box-shadow: 0 -1.5rem 3.5rem #0b071044; }
+  .exploreRelease { display: block; height: var(--explore-overlap); background: #150c1d; }
+  .nextScene { z-index: 2; margin-top: calc(-1 * var(--explore-overlap)); box-shadow: 0 -1.5rem 3.5rem #0b071044; }
 }
 
 @media (min-width: 56rem) {
