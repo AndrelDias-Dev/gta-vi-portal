@@ -1,6 +1,7 @@
 .scene {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   background: #1d1122;
 }
 

@@ -7,6 +7,7 @@
 
 .artwork {
   position: relative;
+  overflow: clip;
   aspect-ratio: 1;
   margin: 1rem calc(-1 * var(--home-gutter)) 0;
 }
@@ -19,7 +20,7 @@
 .artwork::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 68%, #170d1d);
+  background: linear-gradient(180deg, #0b080d 0%, transparent 15% 68%, #170d1d);
   pointer-events: none;
   content: "";
 }
@@ -138,7 +139,7 @@
   .artwork::after {
     background:
       linear-gradient(90deg, #150a1c9c, transparent 28% 73%, #150a1c9c),
-      linear-gradient(180deg, transparent 66%, #170d1de8);
+      linear-gradient(180deg, #0b080d 0%, transparent 13% 66%, #170d1de8);
   }
 
   .container {

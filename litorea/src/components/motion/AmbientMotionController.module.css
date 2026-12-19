@@ -1,0 +1,25 @@
+.control {
+  display: none;
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .control {
+    position: fixed;
+    z-index: 20;
+    right: max(1rem, var(--home-gutter));
+    bottom: 1rem;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid #e09bb5;
+    border-radius: 0.5rem;
+    background: #211426e8;
+    color: #fff8f5;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .control:hover { background: #3a2040; }
+}

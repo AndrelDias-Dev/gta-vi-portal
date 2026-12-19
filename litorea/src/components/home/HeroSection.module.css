@@ -17,6 +17,7 @@
   grid-area: artwork;
   aspect-ratio: 4 / 3;
   position: relative;
+  overflow: clip;
   pointer-events: none;
 }
 
@@ -41,6 +42,15 @@
   z-index: 1;
   grid-area: copy;
   padding: var(--home-stage-copy-top) var(--home-gutter) 1.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .content { animation: hero-arrival 800ms var(--l-ease-out) both; }
+}
+
+@keyframes hero-arrival {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .eyebrow {
@@ -162,6 +172,9 @@
 }
 
 .highlights li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   min-width: 0;
   min-height: clamp(4.4rem, 7vw, 7.5rem);
@@ -174,6 +187,30 @@
   font-weight: 900;
   overflow-wrap: anywhere;
   text-transform: uppercase;
+}
+
+.highlights li::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, #1c0d25e8, transparent 90%);
+  content: "";
+}
+
+.highlightVisual { z-index: 0; object-fit: cover; object-position: center; }
+
+.highlights a {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .highlights li { transition: transform 260ms var(--l-ease-out), border-color 260ms ease; }
+  .highlights li:is(:hover, :focus-within) { transform: translateY(-0.25rem); }
 }
 
 .highlights li:nth-child(2) { --card-tone: #575071; }
