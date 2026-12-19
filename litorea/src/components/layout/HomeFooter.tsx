@@ -9,7 +9,7 @@ export function HomeFooter() {
       <Image src="/images/missions/footer-coast.webp" alt="" fill sizes="100vw" className={styles.backdrop} />
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Wordmark href="#inicio" />
+          <Wordmark href="/" />
           <p>Explore Leonida além da superfície.</p>
         </div>
         <nav aria-label="Explorar" className={styles.navigation}>
