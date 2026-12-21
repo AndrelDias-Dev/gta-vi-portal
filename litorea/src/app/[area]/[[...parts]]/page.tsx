@@ -5,7 +5,7 @@ import { prioritySet } from "@/data/editorial/priority";
 import { EditorialArticle } from "@/components/editorial/EditorialArticle";
 import { EditorialIndex, type IndexFilters, safeTitle, safeSummary } from "@/components/editorial/EditorialIndex";
 import { EditorialPage } from "@/components/layout/EditorialPage";
-import { areaValues, entries, getArea, getEntry, listEntries, sources } from "@/data/portal";
+import { areas, areaValues, entries, getArea, getEntry, listEntries, sources } from "@/data/portal";
 
 type RouteProps = {
   params: Promise<{ area: string; parts?: string[] }>;
@@ -52,7 +52,7 @@ export default async function PortalRoute({ params, searchParams }: RouteProps) 
   const paramsValue = await searchParams;
   const revealed = paramsValue.revelar === "1";
   return (
-    <EditorialPage title={entry && !revealed ? safeTitle(entry) : record.title} intro={entry?.editorialId && prioritySet.has(entry.editorialId) ? "Uma leitura contextual com informações documentadas, relações e fontes para consulta." : entry && !revealed ? safeSummary(entry) : record.summary} section={key.split("/")[0]} parent={parent && parentKey ? { title: parent.title, href: `/${parentKey}` } : undefined}>
+    <EditorialPage title={entry && !revealed ? safeTitle(entry) : record.title} intro={entry?.editorialId && prioritySet.has(entry.editorialId) ? areas[entry.area]?.summary ?? "Contexto, relações e fontes para consulta." : entry && !revealed ? safeSummary(entry) : record.summary} section={key.split("/")[0]} parent={parent && parentKey ? { title: parent.title, href: `/${parentKey}` } : undefined}>
       {entry && (entry.editorialId && prioritySet.has(entry.editorialId) ? <EditorialArticle entry={entry} revealed={revealed} /> : <><p>{entry.editorialId ? "Em expansão · ficha editorial resumida" : "Registro do portal"}</p><EntryContent entry={entry} revealed={revealed} /></>)}
       {area && <>
         {area.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
