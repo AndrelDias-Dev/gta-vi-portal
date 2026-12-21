@@ -102,6 +102,16 @@ test("fichas essenciais apresentam blocos específicos e fontes", async () => {
   }
 });
 
+test("relações contextuais, guia e notícia usam dados publicados", async () => {
+  const character = await page("/personagens/jason");
+  assert.match(character.html, /Pessoas e caminhos/);
+  assert.match(character.html, /href="\/locais\/leonida-keys"/);
+  const guide = await page("/guias/edicoes-e-plataformas");
+  assert.match(guide.html, /Escopo deste guia/);
+  const news = await page("/atualizacoes/gta-vi-chega-ao-ps5-e-xbox-series-x-s");
+  assert.match(news.html, /REGISTRO DATADO/);
+});
+
 test("biblioteca de cheats separa registros e filtra sem simular confirmação", async () => {
   const hidden = await page("/descobertas/cheats");
   assert.equal(hidden.status, 200);

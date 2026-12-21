@@ -29,6 +29,16 @@
 .paragraph strong { color: #fff4f1; }
 .lead { border-top-width: 3px; border-top-color: var(--article-accent, #efacc5); }
 .lead p { color: #fff5f2; font-size: clamp(1.13rem,1.5vw,1.35rem); line-height: 1.65; }
+.contextMap { margin-bottom: 2.5rem; padding: 1.4rem 1.5rem; border-left: 3px solid var(--article-accent,#e59fbd); background: #292239; }
+.contextMap h2 { margin: .6rem 0 1.3rem; font-size: clamp(1.4rem,2.2vw,2rem); }
+.contextMap > div { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.contextMap h3 { margin-bottom: .5rem; color: #e5acc6; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.contextMap ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.contextMap a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: .55rem .8rem; border: 1px solid #9d738e; color: #fff2f4; text-decoration: none; }
+.contextMap a:is(:hover,:focus-visible) { background: #503047; }
+.newsDate,.guideNote { margin-bottom: 2rem; padding: 1.25rem 1.5rem; border-block: 1px solid var(--article-accent,#e59fbd); background: #ffffff08; }
+.newsDate p,.guideNote p { margin: .6rem 0 0; line-height: 1.6; }
+.guideNote h2 { margin: .6rem 0; font-size: clamp(1.35rem,2.2vw,1.8rem); }
 .continue { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid #80596f; }
 .continue a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: .6rem 1rem; border: 1px solid var(--article-accent,#e59fbd); color: #fff3f5; text-decoration: none; }
 .continue a:is(:hover,:focus-visible) { background: #503047; }

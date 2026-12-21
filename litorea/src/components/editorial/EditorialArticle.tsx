@@ -31,6 +31,13 @@ function Relations({ entry }: { entry: Entry }) {
   const related = entry.related?.flatMap((path) => { const target = getEntry(path); return target ? [target] : []; }) ?? [];
   return <section className={styles.relations} id="relacoes"><span className={styles.eyebrow}>CONTINUE EXPLORANDO</span><h2>Conexões documentadas</h2>{related.length ? <ul>{related.map((target) => <li key={target.path}><Link href={target.path}><small>{target.area.replaceAll("/", " / ")}</small><strong>{safeTitle(target)}</strong><span>{safeSummary(target)}</span></Link></li>)}</ul> : <p>Não há relações verificadas nesta base para esta ficha.</p>}</section>;
 }
+const relationHeadings: Record<string,string> = { personagem: "Pessoas e caminhos", regiao: "No entorno deste território", missao: "Elenco e cenário", narrativa: "Tramas e personagens" };
+function ContextMap({ entry, category }: { entry: Entry; category: string }) {
+  const related = entry.related?.flatMap((path) => { const target = getEntry(path); return target ? [target] : []; }) ?? [];
+  if (!related.length) return null;
+  const grouped = Object.groupBy(related, (target) => target.area);
+  return <section className={styles.contextMap} aria-label="Conexões por assunto"><span className={styles.eyebrow}>MAPA DE RELAÇÕES</span><h2>{relationHeadings[category]}</h2><div>{Object.entries(grouped).map(([area, targets]) => <div key={area}><h3>{areas[area]?.title ?? area}</h3><ul>{targets?.map((target) => <li key={target.path}><Link href={target.path}>{safeTitle(target)}</Link></li>)}</ul></div>)}</div></section>;
+}
 function SectionText({ record, title }: { record: EditorialRecord; title: string }) {
   return <section className={styles.text} id="texto"><span className={styles.eyebrow}>LEITURA / {typeNames[record.tipo]?.toUpperCase()}</span><h2>{title}</h2>{paragraphs(record).map((item, index) => <div className={`${styles.paragraph} ${index === 0 ? styles.lead : ""}`} key={index}><span>{String(index+1).padStart(2,"0")}</span><RichParagraph value={item} /></div>)}</section>;
 }
@@ -62,6 +69,9 @@ export function EditorialArticle({ entry, revealed }: { entry: Entry; revealed: 
       <div className={styles.body}>
         <div className={styles.mainColumn}>
           {category === "bug" && <div id="situacao"><BugDetails record={record} /></div>}
+          {relationHeadings[category] && <ContextMap entry={entry} category={category} />}
+          {category === "noticia" && <section className={styles.newsDate}><span className={styles.eyebrow}>REGISTRO DATADO</span><p>{record.publicado_em ? <>Publicado em <time dateTime={record.publicado_em}>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(record.publicado_em))}</time>.</> : "Data de publicação não catalogada nesta base."} Revisão editorial: {record.consultado_em}.</p></section>}
+          {category === "guia" && <section className={styles.guideNote}><span className={styles.eyebrow}>ANTES DE COMEÇAR</span><h2>Escopo deste guia</h2><p>Esta ficha reúne apenas os requisitos e objetivos presentes nas fontes consultadas. A base não contém uma sequência numerada de passos verificados para este tópico.</p><p>Revisado em {record.consultado_em}{record.versao ? ` · Versão ${record.versao}` : " · Versão não informada"}.</p></section>}
           <SectionText record={record} title={title} />
           {category === "personagem" && <section className={styles.confirmed}><span className={styles.eyebrow}>GRAU DE CONFIRMAÇÃO</span><h2>O que está confirmado</h2><p>{stateNames[record.estado]}. As informações acima estão atribuídas às fontes consultadas. As interpretações editoriais permanecem identificadas no texto.</p></section>}
           {category === "missao" || category === "narrativa" ? <p className={styles.note}>O resumo e os acontecimentos acima seguem o nível de spoiler escolhido nesta ficha.</p> : null}
