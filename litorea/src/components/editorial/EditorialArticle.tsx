@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import territoryMap from "../../../public/images/territories/territories-map-artwork.png";
-import { editorial, getEntry, publicVideos, publicVisuals, type Entry } from "@/data/portal";
+import { areas, editorial, entries, getEntry, publicVideos, publicVisuals, type Entry } from "@/data/portal";
 import { recordById, type EditorialRecord } from "@/data/editorial/catalog";
 import { prioritySet } from "@/data/editorial/priority";
 import { safeSummary, safeTitle } from "./EditorialIndex";
@@ -32,7 +32,7 @@ function Relations({ entry }: { entry: Entry }) {
   return <section className={styles.relations} id="relacoes"><span className={styles.eyebrow}>CONTINUE EXPLORANDO</span><h2>Conexões documentadas</h2>{related.length ? <ul>{related.map((target) => <li key={target.path}><Link href={target.path}><small>{target.area.replaceAll("/", " / ")}</small><strong>{safeTitle(target)}</strong><span>{safeSummary(target)}</span></Link></li>)}</ul> : <p>Não há relações verificadas nesta base para esta ficha.</p>}</section>;
 }
 function SectionText({ record, title }: { record: EditorialRecord; title: string }) {
-  return <section className={styles.text} id="texto"><span className={styles.eyebrow}>LEITURA / {typeNames[record.tipo]?.toUpperCase()}</span><h2>{title}</h2>{paragraphs(record).map((item, index) => <div className={styles.paragraph} key={index}><span>{String(index+1).padStart(2,"0")}</span><RichParagraph value={item} /></div>)}</section>;
+  return <section className={styles.text} id="texto"><span className={styles.eyebrow}>LEITURA / {typeNames[record.tipo]?.toUpperCase()}</span><h2>{title}</h2>{paragraphs(record).map((item, index) => <div className={`${styles.paragraph} ${index === 0 ? styles.lead : ""}`} key={index}><span>{String(index+1).padStart(2,"0")}</span><RichParagraph value={item} /></div>)}</section>;
 }
 function SpoilerGate({ record, revealed, children }: { record: EditorialRecord; revealed: boolean; children: React.ReactNode }) {
   if (record.spoiler === 0 || revealed) return <>{children}</>;
@@ -51,6 +51,8 @@ export function EditorialArticle({ entry, revealed }: { entry: Entry; revealed: 
   const category = record.tipo;
   const canShow = record.spoiler === 0 || revealed;
   const title = category === "personagem" ? "Biografia e contexto" : category === "regiao" ? "O território nas fontes" : category === "guia" ? "Objetivo, requisitos e observações" : category === "bug" ? "Sintoma, impacto e verificação" : category === "cheat" ? "Descrição, efeito e restrições" : descriptions[category] ?? "O que a base documenta";
+  const siblings = entries.filter((item) => item.area === entry.area && item.path !== entry.path);
+  const next = siblings.find((item) => !item.spoiler) ?? siblings[0];
   return <article className={styles.article} data-kind={category} data-priority={priority}>
     <div className={styles.masthead}><div><span className={styles.eyebrow}>{typeNames[category] ?? category} / LITORÉA</span><p className={styles.summary}>{canShow ? record.resumo : `Informação com spoiler de nível ${record.spoiler}.`}</p></div><div className={styles.classification}><span>{priority ? "Ficha essencial" : record.estado === "relato-comunitario" ? "Em investigação" : "Em expansão"}</span><strong>{stateNames[record.estado]}</strong><small>{record.spoiler ? `Spoiler ${record.spoiler}` : "Sem spoiler"}</small></div></div>
     {category === "personagem" && <div className={styles.profileIntro}><div className={styles.portraitEmpty} aria-label="Retrato individual indisponível"><span>{canShow ? record.titulo.slice(0,1) : "?"}</span><small>Retrato individual sem autorização de uso verificada</small></div><div><span className={styles.eyebrow}>PERFIL BIOGRÁFICO</span><h2>{canShow ? record.titulo : "Identidade protegida"}</h2><p>{canShow ? record.resumo : "Revele esta ficha para conhecer a biografia."}</p></div></div>}
@@ -71,5 +73,6 @@ export function EditorialArticle({ entry, revealed }: { entry: Entry; revealed: 
       <Relations entry={entry} />
       <SourcePanel record={record} />
     </SpoilerGate>
+    <nav className={styles.continue} aria-label="Navegação editorial"><Link href={`/${entry.area}`}>Voltar a {areas[entry.area]?.title ?? "categoria"}</Link>{next && <Link href={next.path}>Próxima ficha: {safeTitle(next)}</Link>}</nav>
   </article>;
 }

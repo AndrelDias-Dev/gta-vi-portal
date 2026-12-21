@@ -159,7 +159,7 @@ export function searchPortal(query: string, kind: string) {
   const records = entries.map((entry) => ({
     path: entry.path, title: entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title,
     summary: entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}.` : entry.summary, area: entry.area,
-    searchText: entry.spoiler ? "" : `${entry.paragraphs.join(" ")} ${(entry.tags ?? []).join(" ")}`,
+    searchText: entry.spoiler ? "" : `${entry.paragraphs.join(" ")} ${(entry.tags ?? []).join(" ")} ${entry.editorialState ?? entry.status} ${(entry.related ?? []).flatMap((path) => { const target = getEntry(path); return target && !target.spoiler ? [target.title, areas[target.area]?.title ?? target.area] : []; }).join(" ")}`,
   }));
   const sections = areaValues.map(({ path, title, summary }) => ({ path, title, summary, area: path.slice(1), searchText: "" }));
   return [...records, ...sections].filter((record) =>

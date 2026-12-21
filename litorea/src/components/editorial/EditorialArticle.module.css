@@ -27,6 +27,11 @@
 .paragraph > span { color: #efacc5; font-size: .75rem; font-weight: 750; }
 .paragraph p { max-width: 68ch; margin: 0; font-size: clamp(1rem,1.2vw,1.12rem); line-height: 1.8; }
 .paragraph strong { color: #fff4f1; }
+.lead { border-top-width: 3px; border-top-color: var(--article-accent, #efacc5); }
+.lead p { color: #fff5f2; font-size: clamp(1.13rem,1.5vw,1.35rem); line-height: 1.65; }
+.continue { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid #80596f; }
+.continue a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: .6rem 1rem; border: 1px solid var(--article-accent,#e59fbd); color: #fff3f5; text-decoration: none; }
+.continue a:is(:hover,:focus-visible) { background: #503047; }
 .sideColumn { position: sticky; top: 1rem; display: grid; gap: 1rem; padding: 1.4rem; border-top: 3px solid #e391b4; background: #282038; }
 .sideColumn dl,.cheat dl,.bug dl { display: grid; gap: .7rem; margin: 0; }
 .sideColumn dl div,.cheat dl div,.bug dl div { display: grid; gap: .25rem; padding-bottom: .7rem; border-bottom: 1px solid #74536c; }
@@ -62,10 +67,23 @@
 .bug dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .note { padding: 1rem; border-left: 3px solid #d992b6; background: #2c2237; }
 .article[data-kind="bug"] .masthead > div:first-child { border-color: #eeb08f; background: linear-gradient(110deg,#42313c,#282235); }
+.article[data-kind="bug"] { --article-accent: #eeb08f; }
 .article[data-kind="cheat"] .masthead > div:first-child { border-color: #e0c994; background: linear-gradient(110deg,#3b3440,#25233b); }
+.article[data-kind="cheat"] { --article-accent: #e0c994; }
 .article[data-kind="regiao"] .masthead > div:first-child { border-color: #9bc5c1; background: linear-gradient(110deg,#25424b,#26243d); }
+.article[data-kind="regiao"] { --article-accent: #9bc5c1; }
 .article[data-kind="personagem"] .masthead > div:first-child { border-color: #f29aba; }
+.article[data-kind="personagem"] { --article-accent: #f29aba; }
 .article[data-kind="guia"] .masthead > div:first-child { border-color: #b9a4ec; background: linear-gradient(110deg,#383055,#28233f); }
+.article[data-kind="guia"] { --article-accent: #b9a4ec; }
+.article[data-kind="missao"],.article[data-kind="narrativa"] { --article-accent: #f4a78f; }
+.article[data-kind="missao"] .masthead > div:first-child,.article[data-kind="narrativa"] .masthead > div:first-child { border-color: var(--article-accent); background: linear-gradient(110deg,#463043,#242039); }
+.article[data-kind="veiculo"],.article[data-kind="mecanica"],.article[data-kind="equipamento"] { --article-accent: #a7c5df; }
+.article[data-kind="veiculo"] .masthead > div:first-child,.article[data-kind="mecanica"] .masthead > div:first-child,.article[data-kind="equipamento"] .masthead > div:first-child { border-color: var(--article-accent); background: linear-gradient(110deg,#293c48,#24243b); }
+.article[data-kind="descoberta"],.article[data-kind="colecionavel"],.article[data-kind="atividade"] { --article-accent: #cad49d; }
+.article[data-kind="descoberta"] .masthead > div:first-child,.article[data-kind="colecionavel"] .masthead > div:first-child,.article[data-kind="atividade"] .masthead > div:first-child { border-color: var(--article-accent); background: linear-gradient(110deg,#3b4138,#28243b); }
+.article[data-kind="noticia"] { --article-accent: #f4bb9e; }
+.article[data-kind="noticia"] .masthead > div:first-child { border-color: var(--article-accent); background: linear-gradient(110deg,#47303d,#2b2035); }
 @media (max-width: 49rem) { .masthead,.body,.profileIntro { grid-template-columns: 1fr; } .sideColumn { position: static; } .portraitEmpty { min-height: 13rem; } }
 @media (max-width: 30rem) { .bug dl { grid-template-columns: 1fr; } .summary { font-size: 1.1rem; } }
 @media (prefers-reduced-motion: no-preference) { .relations li a { transition: background .2s ease; } .gate { animation: appear .3s ease-out both; } @keyframes appear { from { opacity: .6; transform: translateY(.4rem); } to { opacity: 1; transform: translateY(0); } } }

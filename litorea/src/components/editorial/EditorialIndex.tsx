@@ -12,11 +12,20 @@ export const categoryGroups = [
 const fold = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 export function safeTitle(entry: Entry) { return entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title; }
 export function safeSummary(entry: Entry) { return entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}. Abra a ficha para revelar o conteúdo.` : entry.summary; }
+export function searchableText(entry: Entry) {
+  const related = entry.spoiler ? [] : (entry.related ?? []).flatMap((path) => {
+    const target = entries.find((item) => item.path === path);
+    return target && !target.spoiler ? [target.title, areas[target.area]?.title ?? target.area] : [];
+  });
+  return [safeTitle(entry), safeSummary(entry), areas[entry.area]?.title ?? entry.area, entry.area,
+    entry.editorialState ?? entry.status, ...(entry.spoiler ? [] : entry.paragraphs),
+    ...(entry.spoiler ? [] : entry.tags ?? []), ...related].join(" ");
+}
 export function filterEditorial(items: readonly Entry[], filters: IndexFilters) {
   const words = fold(filters.q ?? "").trim().split(/\s+/).filter(Boolean);
   const group = categoryGroups.find((item) => item.value === filters.grupo);
   const filtered = items.filter((item) => {
-    const corpus = [safeTitle(item), safeSummary(item), item.area, ...(item.spoiler ? [] : item.paragraphs), ...(item.spoiler ? [] : item.tags ?? [])].join(" ");
+    const corpus = searchableText(item);
     return (!group || group.areas.some((area) => item.area === area || item.area.startsWith(`${area}/`))) &&
       (!filters.estado || item.editorialState === filters.estado || item.status === filters.estado) &&
       (!filters.spoiler || String(item.spoiler?.level ?? 0) === filters.spoiler) &&
@@ -43,8 +52,10 @@ export function EditorialIndex({ area, filters = {} }: { area?: string; filters?
     </form>
     <p className={styles.count} aria-live="polite">{selected.length} {selected.length === 1 ? "resultado" : "resultados"}</p>
     <div className={styles.grid}>{selected.map((item) => <article className={styles.card} key={item.path}>
-      <span className={styles.meta}>{areas[item.area]?.title ?? item.area} <span aria-hidden="true">·</span> {item.editorialState ?? item.status} {item.spoiler && <span>· Spoiler {item.spoiler.level}</span>}</span>
-      <h3><Link href={item.path}>{safeTitle(item)}</Link></h3><p>{safeSummary(item)}</p><span className={styles.read}>Abrir ficha <span aria-hidden="true">→</span></span>
+      <Link href={item.path} className={styles.cardLink}>
+        <span className={styles.meta}>{areas[item.area]?.title ?? item.area} <span aria-hidden="true">·</span> {item.editorialState ?? item.status} {item.spoiler && <span>· Spoiler {item.spoiler.level}</span>}</span>
+        <h3>{safeTitle(item)}</h3><p>{safeSummary(item)}</p><span className={styles.read}>Abrir ficha <span aria-hidden="true">→</span></span>
+      </Link>
     </article>)}</div>
     {selected.length === 0 && <p>Nenhuma ficha corresponde aos filtros. Ajuste a busca ou escolha outra categoria.</p>}
     {area && <nav className={styles.categories} aria-label="Outras categorias">{categories.filter((item) => item !== area).map((item) => <Link key={item} href={`/${item}`}>{areas[item]?.title ?? item}</Link>)}</nav>}

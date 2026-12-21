@@ -10,5 +10,7 @@ export const priorityIds = [
   "codigo-de-dinheiro", "bravado-banshee", "minigolfe",
   "flamingos-de-cocaina", "gta-vi-chega-ao-ps5-e-xbox-series-x-s",
   "equipamento-e-armarios",
+  "a-historia-de-jason-e-lucia", "port-gellhorn", "inventario-e-armazenamento",
+  "descobertas-submarinas", "atualizacao-de-23-de-novembro", "codigos-e-efeitos",
 ] as const;
 export const prioritySet = new Set<string>(priorityIds);
