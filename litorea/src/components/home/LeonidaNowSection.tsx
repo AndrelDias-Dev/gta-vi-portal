@@ -24,22 +24,22 @@ export function LeonidaNowSection() {
         </header>
 
         <div className={styles.stories}>
-          {featuredStory && <article className={`${styles.story} ${styles.featured}`}>
+          {featuredStory && <Link href={featuredStory.path} className={`${styles.story} ${styles.featured}`}>
             <p className={styles.category}>{featuredStory.status}</p>
             <div className={styles.copy}>
               <h3>{featuredStory.title}</h3>
               <p>{featuredStory.summary}</p>
-              <Link className={styles.read} href={featuredStory.path}>Ler matéria</Link>
+              <span className={styles.read}>Ler matéria</span>
             </div>
-          </article>}
+          </Link>}
 
           {supportingStories.map(({ story, tone }) => story && (
-            <article key={story.path} className={`${styles.story} ${styles[tone]}`}>
+            <Link href={story.path} key={story.path} className={`${styles.story} ${styles[tone]}`}>
               <p className={styles.category}>Local</p>
               <div className={styles.copy}>
-                <h3><Link href={story.path}>{story.title}</Link></h3>
+                <h3>{story.title}</h3>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { editorial, publishedRecords, recordById, publicVisuals, publicVideos } from "./editorial/catalog";
+
 export const sources = {
   game: { name: "Rockstar Games · Grand Theft Auto VI", href: "https://www.rockstargames.com/VI" },
   leonida: { name: "Rockstar Games · Only in Leonida", href: "https://www.rockstargames.com/VI/only-in-leonida" },
@@ -55,6 +57,11 @@ export type Entry = Copy & {
   area: string;
   status: "Oficial" | "Editorial" | "Em investigação";
   source?: keyof typeof sources;
+  sourceIds?: readonly string[];
+  mediaIds?: readonly string[];
+  editorialState?: string;
+  editorialId?: string;
+  tags?: readonly string[];
   date?: string;
   paragraphs: readonly string[];
   sections?: readonly { title: string; paragraphs: readonly string[] }[];
@@ -71,7 +78,7 @@ const places = [
   ["mount-kalaga", "Mount Kalaga", "Área montanhosa apresentada como destino de natureza e atividades ao ar livre."],
 ] as const;
 
-export const entries: readonly Entry[] = [
+export let entries: readonly Entry[] = [
   { path: "/personagens/lucia", area: "personagens", title: "Lucia Caminos", summary: "Uma das protagonistas de GTA VI, determinada a encontrar uma vida melhor em Leonida.", status: "Oficial", source: "game", paragraphs: ["Lucia está no centro da história apresentada pela Rockstar ao lado de Jason Duval. Sua trajetória conhecida combina uma origem familiar marcada pela luta, a passagem pelo sistema prisional de Leonida e a busca por uma oportunidade de mudar de vida."], sections: [
     { title: "O que se sabe sobre Lucia", paragraphs: ["A apresentação oficial conta que o pai ensinou Lucia a lutar desde criança. Mais tarde, ela foi presa na Leonida Penitentiary após um conflito relacionado à família. Esses episódios ajudam a entender sua determinação, mas não definem tudo o que acontecerá com ela durante o jogo.", "A ambição de uma vida melhor também se relaciona aos sonhos de sua mãe, desde o período em Liberty City. A Rockstar apresenta essa aspiração como parte da motivação de Lucia, sem oferecer uma biografia completa de sua infância."] },
     { title: "Lucia e Jason", paragraphs: ["A relação entre os dois protagonistas é o eixo da premissa pública. A apresentação sugere que Jason pode ser uma saída para a situação de Lucia, enquanto os acontecimentos em Leonida colocam essa parceria à prova.", "O material oficial permite reconhecer a importância desse vínculo, mas não sustenta conclusões sobre o destino final dos personagens. O portal mantém essas revelações fora deste resumo."] },
@@ -101,6 +108,33 @@ export const entries: readonly Entry[] = [
   { path: "/mecanicas/modo-historia", area: "mecanicas", title: "Modo história", summary: "Ponto de partida para consultar a campanha de GTA VI.", status: "Oficial", source: "game", paragraphs: ["A campanha acompanha Lucia e Jason em Leonida. Os guias por missão serão publicados conforme a revisão editorial."], related: ["/historias", "/missoes"] },
 ];
 
+const editorialAreas: Record<string, string> = {
+  personagem: "personagens", narrativa: "historias", regiao: "locais", missao: "missoes",
+  mecanica: "mecanicas", veiculo: "veiculos", equipamento: "armas", atividade: "atividades",
+  bug: "descobertas/bugs", descoberta: "descobertas/misterios", cheat: "descobertas/cheats",
+  colecionavel: "colecionaveis", guia: "guias", noticia: "atualizacoes",
+};
+const canonical = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const previous = entries.filter((entry) => Boolean(entry.source));
+const editorialPaths = new Map(publishedRecords.map((record) => {
+  const area = editorialAreas[record.tipo];
+  const match = previous.find((entry) => entry.area === area && canonical(entry.title) === canonical(record.titulo));
+  return [record.id, match?.path ?? `/${area}/${record.id}`] as const;
+}));
+const editorialEntries: Entry[] = publishedRecords.map((record) => ({
+  path: editorialPaths.get(record.id)!, area: editorialAreas[record.tipo], title: record.titulo,
+  summary: record.spoiler > 0 ? `Conteúdo com spoiler de nível ${record.spoiler}. Revele a ficha para ler.` : record.resumo,
+  status: record.estado === "oficial" || record.estado === "corrigido-segundo-rockstar" ? "Oficial" : record.estado === "relato-comunitario" ? "Em investigação" : "Editorial",
+  editorialState: record.estado, editorialId: record.id, tags: record.tags, date: record.publicado_em,
+  paragraphs: record.spoiler > 0 ? [] : record.corpo.split(/\n\s*\n/).filter(Boolean),
+  spoiler: record.spoiler > 0 ? { level: record.spoiler as 1 | 2 | 3, text: `${record.resumo}\n\n${record.corpo}` } : undefined,
+  sourceIds: record.fontes, mediaIds: record.midias,
+  related: [...new Set([...record.relacionados, ...record.tags.filter((tag) => recordById.has(tag))])].flatMap((id) => editorialPaths.has(id) && recordById.has(id) ? [editorialPaths.get(id)!] : []),
+}));
+const editorialByPath = new Map(editorialEntries.map((entry) => [entry.path, entry]));
+entries = [...previous.map((entry) => editorialByPath.get(entry.path) ?? entry), ...editorialEntries.filter((entry) => !previous.some((old) => old.path === entry.path))];
+export { editorial, publicVisuals, publicVideos };
+
 export function getArea(key: string): Area | undefined {
   return Object.hasOwn(areas, key) ? areas[key] : undefined;
 }
@@ -122,11 +156,14 @@ export const areaValues = Object.entries(areas).map(([key, area]) => ({ path: `/
 export function searchPortal(query: string, kind: string) {
   const normalize = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
-  const records = entries.map(({ path, title, summary, area }) => ({ path, title, summary, area }));
-  const sections = areaValues.map(({ path, title, summary }) => ({ path, title, summary, area: path.slice(1) }));
-
+  const records = entries.map((entry) => ({
+    path: entry.path, title: entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title,
+    summary: entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}.` : entry.summary, area: entry.area,
+    searchText: entry.spoiler ? "" : `${entry.paragraphs.join(" ")} ${(entry.tags ?? []).join(" ")} ${entry.editorialState ?? entry.status} ${(entry.related ?? []).flatMap((path) => { const target = getEntry(path); return target && !target.spoiler ? [target.title, areas[target.area]?.title ?? target.area] : []; }).join(" ")}`,
+  }));
+  const sections = areaValues.map(({ path, title, summary }) => ({ path, title, summary, area: path.slice(1), searchText: "" }));
   return [...records, ...sections].filter((record) =>
     (!kind || record.area === kind || record.area.startsWith(`${kind}/`)) &&
-    words.every((word) => normalize(`${record.title} ${record.summary} ${record.area}`).includes(word))
+    words.every((word) => normalize(`${record.title} ${record.summary} ${record.area} ${record.searchText}`).includes(word))
   );
 }

@@ -45,17 +45,33 @@
 }
 
 .area {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-width: 0;
   min-height: clamp(11rem, 19vw, 20rem);
   flex-direction: column;
   justify-content: end;
-  padding: clamp(0.95rem, 1.6vw, 1.75rem);
+  padding: 0;
   border: 1px solid #955276;
   border-radius: clamp(0.75rem, 1.4vw, 1.45rem);
   background:
     linear-gradient(0deg, #140d20, transparent 78%),
     radial-gradient(ellipse at 70% 15%, var(--area-tone), #211224 82%);
+}
+.area::before { position: absolute; z-index: -1; inset: .02em .15em auto auto; color: #ffffff12; font-size: clamp(8rem,18vw,17rem); font-weight: 900; line-height: 1; content: var(--area-number); pointer-events: none; }
+.characters { --area-number: "01"; }
+.places { --area-number: "02"; }
+.missions { --area-number: "03"; }
+.discoveries { --area-number: "04"; }
+.vehicles { --area-number: "05"; }
+
+.areaLink { display: flex; min-height: inherit; flex-direction: column; justify-content: end; padding: clamp(0.95rem, 1.6vw, 1.75rem); color: inherit; text-decoration: none; }
+.areaLink:is(:hover,:focus-visible) { background: #ffffff10; }
+@media (prefers-reduced-motion: no-preference) {
+  .areaLink { transition: background var(--l-motion-feedback) ease; }
+  .areaLink .headline { transition: transform var(--l-motion-feedback) var(--l-ease-out); }
+  .areaLink:is(:hover,:focus-visible) .headline { transform: translateY(-.2rem); }
 }
 
 .characters {

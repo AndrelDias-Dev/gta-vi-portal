@@ -55,6 +55,10 @@
   line-height: var(--l-heading-line);
   text-transform: uppercase;
 }
+.scene article { position: relative; }
+.scene h3 a { color: inherit; text-decoration: none; }
+.scene h3 a::after { position: absolute; inset: 0; content: ""; }
+.scene article:is(:hover,:focus-within) h3 { color: #ffb5d1; }
 
 .scene p {
   max-width: 26ch;

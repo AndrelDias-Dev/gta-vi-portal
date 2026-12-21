@@ -1,0 +1,4126 @@
+{
+  "projeto": "Litorea",
+  "base": "Base editorial GTA VI",
+  "corte": "2026-12-19",
+  "idioma": "pt-BR",
+  "versao_esquema": "1.0",
+  "escopo": "Fichas editoriais iniciais, com lacunas explícitas. Sem ativos binários.",
+  "contagens": {
+    "atividade": 6,
+    "bug": 7,
+    "cheat": 2,
+    "colecionavel": 6,
+    "descoberta": 6,
+    "equipamento": 2,
+    "guia": 12,
+    "mecanica": 9,
+    "missao": 9,
+    "narrativa": 2,
+    "noticia": 5,
+    "personagem": 21,
+    "regiao": 6,
+    "veiculo": 4
+  },
+  "fontes": {
+    "R01": {
+      "id": "R01",
+      "titulo": "GTA VI — página oficial",
+      "url": "https://www.rockstargames.com/VI",
+      "tipo": "primária",
+      "nota": "Sinopse, plataformas e navegação oficial.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "página aberta",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R02": {
+      "id": "R02",
+      "titulo": "Só em Leonida",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida",
+      "tipo": "primária",
+      "nota": "Biografias promocionais e destinos.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "página aberta",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R03": {
+      "id": "R03",
+      "titulo": "Só em Leonida — Vice City",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida/vice-city",
+      "tipo": "primária",
+      "nota": "Página regional do roteiro oficial; o conteúdo também aparece na página central.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R04": {
+      "id": "R04",
+      "titulo": "Só em Leonida — Leonida Keys",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida/leonida-keys",
+      "tipo": "primária",
+      "nota": "Página regional do roteiro oficial; o conteúdo também aparece na página central.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R05": {
+      "id": "R05",
+      "titulo": "Só em Leonida — Grassrivers",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida/grassrivers",
+      "tipo": "primária",
+      "nota": "Página regional do roteiro oficial; o conteúdo também aparece na página central.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R06": {
+      "id": "R06",
+      "titulo": "Só em Leonida — Port Gellhorn",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida/port-gellhorn",
+      "tipo": "primária",
+      "nota": "Página regional do roteiro oficial; o conteúdo também aparece na página central.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R07": {
+      "id": "R07",
+      "titulo": "Só em Leonida — Ambrosia",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida/ambrosia",
+      "tipo": "primária",
+      "nota": "Página regional do roteiro oficial; o conteúdo também aparece na página central.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R08": {
+      "id": "R08",
+      "titulo": "Só em Leonida — Mount Kalaga",
+      "url": "https://www.rockstargames.com/VI/only-in-leonida/kalaga",
+      "tipo": "primária",
+      "nota": "Página regional do roteiro oficial; o conteúdo também aparece na página central.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R09": {
+      "id": "R09",
+      "titulo": "Grand Theft Auto VI já disponível",
+      "url": "https://www.rockstargames.com/br/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+      "tipo": "primária",
+      "nota": "Anúncio de 19/11/2026.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R10": {
+      "id": "R10",
+      "titulo": "Atualizações de lançamento",
+      "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
+      "tipo": "primária",
+      "nota": "Notas oficiais de 23/11/2026.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "página aberta",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R11": {
+      "id": "R11",
+      "titulo": "Créditos",
+      "url": "https://www.rockstargames.com/VI/credits",
+      "tipo": "primária",
+      "nota": "Lista de créditos. Um nome nos créditos não demonstra biografia.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "página aberta",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R12": {
+      "id": "R12",
+      "titulo": "Mídia oficial",
+      "url": "https://www.rockstargames.com/VI/media",
+      "tipo": "primária",
+      "nota": "Hub de vídeos, imagens e materiais gráficos.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R13": {
+      "id": "R13",
+      "titulo": "Galeria de capturas",
+      "url": "https://www.rockstargames.com/VI/media/screenshots",
+      "tipo": "primária",
+      "nota": "Imagens promocionais oficiais.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R14": {
+      "id": "R14",
+      "titulo": "Artes e mapa",
+      "url": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "tipo": "primária",
+      "nota": "Artes, wallpapers e mapa de Leonida.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R15": {
+      "id": "R15",
+      "titulo": "Trilha e rádios",
+      "url": "https://www.rockstargames.com/VI/music",
+      "tipo": "primária",
+      "nota": "Página de música oficial.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R16": {
+      "id": "R16",
+      "titulo": "Plataformas, edições e versões",
+      "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+      "tipo": "primária",
+      "nota": "Consulte condições por plataforma.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R17": {
+      "id": "R17",
+      "titulo": "Ultimate Edition",
+      "url": "https://www.rockstargames.com/VI/editions/ultimate-edition",
+      "tipo": "primária",
+      "nota": "Benefícios da edição.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R18": {
+      "id": "R18",
+      "titulo": "Política de material protegido",
+      "url": "https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/pol%C3%ADtica-sobre-a-publica%C3%A7%C3%A3o-de-material-de-propriedade-da-rockstar-games",
+      "tipo": "primária",
+      "nota": "Política de uso ocasional não comercial; não é licença geral para publicação digital.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R19": {
+      "id": "R19",
+      "titulo": "Trailer 2",
+      "url": "https://www.rockstargames.com/videos/cpys7u21",
+      "tipo": "primária",
+      "nota": "Publicado em 06/05/2025.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R20": {
+      "id": "R20",
+      "titulo": "Vídeos oficiais",
+      "url": "https://www.rockstargames.com/VI/out-now",
+      "tipo": "primária",
+      "nota": "Índice de trailers e apresentação estendida.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "página aberta",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R21": {
+      "id": "R21",
+      "titulo": "Lançamento — trailer",
+      "url": "https://www.rockstargames.com/br/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer",
+      "tipo": "primária",
+      "nota": "Anúncio do trailer de lançamento.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R22": {
+      "id": "R22",
+      "titulo": "Rádios — anúncio",
+      "url": "https://www.rockstargames.com/newswire/article/o3982oa93a23k4/the-music-of-grand-theft-auto-vi-in-game-radio-stations",
+      "tipo": "primária",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R23": {
+      "id": "R23",
+      "titulo": "Score de Justice",
+      "url": "https://www.rockstargames.com/newswire/article/178oa87k22o9k5/grand-theft-auto-vi-original-score-by-justice-out-now",
+      "tipo": "primária",
+      "nota": "Anúncio de 11/12/2026.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R24": {
+      "id": "R24",
+      "titulo": "Edição Ultimate — itens",
+      "url": "https://www.rockstargames.com/VI/add-ons/ultimate-edition",
+      "tipo": "primária",
+      "nota": "Conteúdo adicional sujeito a condições da edição.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "P01": {
+      "id": "P01",
+      "titulo": "PlayStation — GTA VI",
+      "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+      "tipo": "plataforma",
+      "nota": "Descrição comercial e recursos.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "P02": {
+      "id": "P02",
+      "titulo": "PlayStation Store — versão padrão",
+      "url": "https://store.playstation.com/en-us/product/EP1004-PPSA01547_00-GTAVISTANDARD001",
+      "tipo": "plataforma",
+      "nota": "Descreve experiência single-player.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G01": {
+      "id": "G01",
+      "titulo": "GTABase — missões",
+      "url": "https://www.gtabase.com/gta-6/missions",
+      "tipo": "especializada",
+      "nota": "Índice comunitário; classificação própria.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G02": {
+      "id": "G02",
+      "titulo": "GTABase — atividades",
+      "url": "https://www.gtabase.com/gta-6/activities/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G03": {
+      "id": "G03",
+      "titulo": "GTABase — missões secundárias",
+      "url": "https://www.gtabase.com/gta-6/side-missions/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G04": {
+      "id": "G04",
+      "titulo": "GTABase — veículos",
+      "url": "https://www.gtabase.com/gta-6/vehicles/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G05": {
+      "id": "G05",
+      "titulo": "GTABase — Banshee",
+      "url": "https://www.gtabase.com/gta-6/vehicles/banshee",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G06": {
+      "id": "G06",
+      "titulo": "GTABase — DriveShaft Banshee",
+      "url": "https://www.gtabase.com/gta-6/vehicles/driveshaft-banshee",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G07": {
+      "id": "G07",
+      "titulo": "GTABase — armamento",
+      "url": "https://www.gtabase.com/gta-6/weapons/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G08": {
+      "id": "G08",
+      "titulo": "GTABase — equipamento e armazenamento",
+      "url": "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G09": {
+      "id": "G09",
+      "titulo": "GTABase — mecânicas",
+      "url": "https://www.gtabase.com/grand-theft-auto-6/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G10": {
+      "id": "G10",
+      "titulo": "GTABase — nível de procurado",
+      "url": "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G11": {
+      "id": "G11",
+      "titulo": "GTABase — salvamento",
+      "url": "https://www.gtabase.com/gta-6/articles/how-to-save-your-game-in-gta-6",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G12": {
+      "id": "G12",
+      "titulo": "GTABase — mapa",
+      "url": "https://www.gtabase.com/gta-6/map/",
+      "tipo": "especializada",
+      "nota": "Mapa comunitário; dados sujeitos a revisão.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G13": {
+      "id": "G13",
+      "titulo": "GTABase — Island Dreams",
+      "url": "https://www.gtabase.com/gta-6/missions/island-dreams",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G14": {
+      "id": "G14",
+      "titulo": "GTABase — Tourist Trap",
+      "url": "https://www.gtabase.com/gta-6/missions/tourist-trap",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G15": {
+      "id": "G15",
+      "titulo": "GTABase — Home Sweet Home",
+      "url": "https://www.gtabase.com/gta-6/missions/home-sweet-home",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G16": {
+      "id": "G16",
+      "titulo": "GTABase — Steal the Scooter",
+      "url": "https://www.gtabase.com/gta-6/missions/steal-the-scooter",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G17": {
+      "id": "G17",
+      "titulo": "GTABase — Get Shirley's Rum",
+      "url": "https://www.gtabase.com/gta-6/missions/get-shirleys-rum",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G18": {
+      "id": "G18",
+      "titulo": "GTABase — Search the Dive Sites",
+      "url": "https://www.gtabase.com/gta-6/strangers/search-the-dive-sites",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G19": {
+      "id": "G19",
+      "titulo": "GTABase — eventos aleatórios",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=random-event",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G20": {
+      "id": "G20",
+      "titulo": "GTABase — guia em português de atividades",
+      "url": "https://www.gtabase.com/pt/gta-6/missoes-secundarias/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W01": {
+      "id": "W01",
+      "titulo": "PowerPyx — guia geral",
+      "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-wiki-strategy-guide/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W02": {
+      "id": "W02",
+      "titulo": "PowerPyx — cheats",
+      "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+      "tipo": "especializada",
+      "nota": "Guia comunitário, não uma lista publicada pela Rockstar.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W03": {
+      "id": "W03",
+      "titulo": "PowerPyx — troféus",
+      "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "página aberta",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W04": {
+      "id": "W04",
+      "titulo": "PowerPyx — conclusão 100%",
+      "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W05": {
+      "id": "W05",
+      "titulo": "PowerPyx — colecionáveis",
+      "url": "https://www.powerpyx.com/gta-6-collectible-guide-progress-database",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W06": {
+      "id": "W06",
+      "titulo": "PowerPyx — flamingos",
+      "url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W07": {
+      "id": "W07",
+      "titulo": "PowerPyx — descobertas submarinas",
+      "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W08": {
+      "id": "W08",
+      "titulo": "PowerPyx — desafios",
+      "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W09": {
+      "id": "W09",
+      "titulo": "PowerPyx — estudar animais e escanear veículos",
+      "url": "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W10": {
+      "id": "W10",
+      "titulo": "PowerPyx — roubos Smash ’n’ Grab",
+      "url": "https://www.powerpyx.com/gta-6-all-smash-n-grabs-locations",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "Y01": {
+      "id": "Y01",
+      "titulo": "Rockstar Games — Trailer 1",
+      "url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+      "tipo": "vídeo oficial",
+      "nota": "04/12/2023.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "Y02": {
+      "id": "Y02",
+      "titulo": "Rockstar Games — Launch Trailer",
+      "url": "https://www.youtube.com/watch?v=rz1B4B2yBZY",
+      "tipo": "vídeo oficial",
+      "nota": "15/10/2026.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "Y03": {
+      "id": "Y03",
+      "titulo": "GTA Series Videos — Cool Dog on a Jet Ski",
+      "url": "https://www.youtube.com/watch?v=KPmMFfUvslg",
+      "tipo": "vídeo comunitário",
+      "nota": "18/11/2026 segundo a página do vídeo; data anterior ao lançamento comercial. Verificar origem do material antes de publicar.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "C",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "Y04": {
+      "id": "Y04",
+      "titulo": "GTA Series Videos — Malibu Club",
+      "url": "https://www.youtube.com/watch?v=PIfk0s6Qe8Y",
+      "tipo": "vídeo comunitário",
+      "nota": "Data diverge entre indexadores. Conferir na página antes de publicar.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "C",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "Y05": {
+      "id": "Y05",
+      "titulo": "Digital Foundry — discussão técnica",
+      "url": "https://www.youtube.com/watch?v=hJfw1Dm0u84",
+      "tipo": "vídeo especializado",
+      "nota": "19/11/2026 segundo indexação; análise, não anúncio oficial.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "T01": {
+      "id": "T01",
+      "titulo": "Termos do YouTube",
+      "url": "https://www.youtube.com/static?template=terms",
+      "tipo": "política",
+      "nota": "Incorporação condicionada aos termos e à disponibilidade.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "T02": {
+      "id": "T02",
+      "titulo": "YouTube Data API — vídeos",
+      "url": "https://developers.google.com/youtube/v3/docs/videos",
+      "tipo": "documentação",
+      "nota": "Consultar status.embeddable e restrições quando houver credenciais.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "T03": {
+      "id": "T03",
+      "titulo": "Rockstar — termos legais",
+      "url": "https://www.rockstargames.com/legal",
+      "tipo": "política",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G21": {
+      "id": "G21",
+      "titulo": "GTABase — Kenton Rees",
+      "url": "https://www.gtabase.com/gta-6/characters/kenton",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G22": {
+      "id": "G22",
+      "titulo": "GTABase — Shirley",
+      "url": "https://www.gtabase.com/gta-6/characters/shirley",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G23": {
+      "id": "G23",
+      "titulo": "GTABase — Clock Out",
+      "url": "https://www.gtabase.com/gta-6/strangers/clock-out",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G24": {
+      "id": "G24",
+      "titulo": "GTABase — Building a Life",
+      "url": "https://www.gtabase.com/gta-6/missions/building-a-life",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G25": {
+      "id": "G25",
+      "titulo": "GTABase — missões de Shirley",
+      "url": "https://www.gtabase.com/gta-6/strangers/steal-the-scooter",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W11": {
+      "id": "W11",
+      "titulo": "PowerPyx — pontos de referência",
+      "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W12": {
+      "id": "W12",
+      "titulo": "PowerPyx — conjuntos de Kenton",
+      "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G26": {
+      "id": "G26",
+      "titulo": "GTABase — mapa de easter eggs",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=easter-eggs",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G27": {
+      "id": "G27",
+      "titulo": "GTABase — mapa de saltos",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=stunt-jumps",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "W13": {
+      "id": "W13",
+      "titulo": "PowerPyx — contatos",
+      "url": "https://www.powerpyx.com/gta-6-all-contacts/",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R25": {
+      "id": "R25",
+      "titulo": "Rádio Back Country",
+      "url": "https://www.rockstargames.com/VI/music/back-country-radio",
+      "tipo": "primária",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R26": {
+      "id": "R26",
+      "titulo": "Flash FM",
+      "url": "https://www.rockstargames.com/VI/music/flash-fm",
+      "tipo": "primária",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R27": {
+      "id": "R27",
+      "titulo": "Trailer 2 em português",
+      "url": "https://www.rockstargames.com/br/videos/cpys7u21",
+      "tipo": "primária",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R28": {
+      "id": "R28",
+      "titulo": "The Album — Deluxe Edition",
+      "url": "https://www.rockstargames.com/br/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition",
+      "tipo": "primária",
+      "nota": "Anúncio de 23/11/2026.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "R29": {
+      "id": "R29",
+      "titulo": "Um Olhar Estendido",
+      "url": "https://www.rockstargames.com/videos/rk721912",
+      "tipo": "primária",
+      "nota": "Apresentação publicada em 27/08/2026.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G28": {
+      "id": "G28",
+      "titulo": "GTABase — salvamentos em português",
+      "url": "https://www.gtabase.com/pt/gta-6/artigos/como-salvar-seu-jogo-no-gta-6",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G29": {
+      "id": "G29",
+      "titulo": "GTABase — regiões de Leonida",
+      "url": "https://www.gtabase.com/gta-6/map-locations/",
+      "tipo": "especializada",
+      "nota": "Página localizada por indexação; abertura direta bloqueada nesta consulta.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G30": {
+      "id": "G30",
+      "titulo": "GTABase — comparação com a Flórida",
+      "url": "https://www.gtabase.com/pt/artigos/gta-6/como-leonida-do-gta-6-se-compara-a-locais-reais-da-florida",
+      "tipo": "especializada",
+      "nota": "Comparação editorial com lugares reais.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G31": {
+      "id": "G31",
+      "titulo": "GTABase — jacaré-americano",
+      "url": "https://www.gtabase.com/pt/gta-6/animals/alligator",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G32": {
+      "id": "G32",
+      "titulo": "GTABase — Ocean Beach",
+      "url": "https://www.gtabase.com/gta-6/missions/ocean-beach",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G33": {
+      "id": "G33",
+      "titulo": "GTABase — estações ferroviárias",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=public-transport",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G34": {
+      "id": "G34",
+      "titulo": "GTABase — aeroportos",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=airports",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G35": {
+      "id": "G35",
+      "titulo": "GTABase — Skunk Ape",
+      "url": "https://www.gtabase.com/gta-6/articles/gta-6-bigfoot-location-how-to-find-the-skunk-ape",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G36": {
+      "id": "G36",
+      "titulo": "GTABase — Mattia Tauro",
+      "url": "https://www.gtabase.com/gta-6/characters/mattia",
+      "tipo": "especializada",
+      "nota": "Perfil comunitário com revelações da história.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G37": {
+      "id": "G37",
+      "titulo": "GTABase — Moses",
+      "url": "https://www.gtabase.com/gta-6/characters/moses",
+      "tipo": "especializada",
+      "nota": "Perfil comunitário com revelações da história.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G38": {
+      "id": "G38",
+      "titulo": "GTABase — Katerina Rosselli",
+      "url": "https://www.gtabase.com/gta-6/characters/kat",
+      "tipo": "especializada",
+      "nota": "Perfil comunitário com revelações da história.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G39": {
+      "id": "G39",
+      "titulo": "GTABase — Giorgio Gallo",
+      "url": "https://www.gtabase.com/gta-6/characters/giorgio-gallo",
+      "tipo": "especializada",
+      "nota": "Perfil comunitário com revelações da história.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G40": {
+      "id": "G40",
+      "titulo": "GTABase — Burim",
+      "url": "https://www.gtabase.com/gta-6/characters/burim",
+      "tipo": "especializada",
+      "nota": "Perfil comunitário com revelações da história.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G41": {
+      "id": "G41",
+      "titulo": "GTABase — Billy",
+      "url": "https://www.gtabase.com/gta-6/characters/billy",
+      "tipo": "especializada",
+      "nota": "Perfil comunitário com revelações da história.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "G42": {
+      "id": "G42",
+      "titulo": "GTABase — corrida e desafios",
+      "url": "https://www.gtabase.com/gta-6/map/?feature=race-challenge",
+      "tipo": "especializada",
+      "nota": "",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "B",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    },
+    "T04": {
+      "id": "T04",
+      "titulo": "YouTube — incorporação e API",
+      "url": "https://developers.google.com/youtube/v3/guides/implementation",
+      "tipo": "documentação",
+      "nota": "Consultar termos e requisitos antes de integrar.",
+      "consulta": "2026-12-19",
+      "nivel_confiabilidade": "A",
+      "forma_consulta": "busca indexada ou referência documental",
+      "monitoramento": "manual ou integração autorizada; revisar termos e acesso"
+    }
+  },
+  "registros": [
+    {
+      "id": "jason-duval",
+      "tipo": "personagem",
+      "titulo": "Jason Duval",
+      "resumo": "Um ex-soldado que tenta encontrar uma vida mais simples nas Keys.",
+      "corpo": "Jason cresceu entre golpistas e pessoas envolvidas no crime. A passagem pelo Exército aparece em sua apresentação como uma tentativa de deixar para trás a adolescência turbulenta. A mudança de ambiente não encerrou esse ciclo. Nas Leonida Keys, ele passou a trabalhar para traficantes locais.\n\nA relação com Brian Heder ajuda a entender sua situação. Brian permite que Jason more em uma de suas propriedades sem pagar aluguel em troca de ajuda em cobranças locais. O acordo coloca a estabilidade de Jason na dependência de alguém ligado ao contrabando. A chegada de Lucia introduz a possibilidade de outra vida, mas a própria Rockstar apresenta o resultado como incerto.\n\nO contraste entre o desejo de tranquilidade e os compromissos que ele mantém é uma chave de leitura do personagem. Trata-se de interpretação editorial baseada na biografia promocional, sem revelar o desfecho da história.",
+      "fontes": [
+        "R02",
+        "R04"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "protagonista",
+        "leonida-keys",
+        "brian-heder",
+        "lucia-caminos"
+      ],
+      "relacionados": [
+        "lucia-caminos",
+        "brian-heder",
+        "cal-hampton"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-1",
+        "rooftop"
+      ]
+    },
+    {
+      "id": "lucia-caminos",
+      "tipo": "personagem",
+      "titulo": "Lucia Caminos",
+      "resumo": "Recém-saída da penitenciária, Lucia quer mudar as próprias condições de vida.",
+      "corpo": "Lucia aprendeu a lutar com o pai ainda criança. Sua apresentação oficial associa o período na penitenciária de Leonida a uma situação em que defendeu a família. A Rockstar também afirma que ela saiu da prisão por sorte. A biografia pública não descreve todos os acontecimentos que levaram à detenção.\n\nO desejo de uma vida melhor se liga aos sonhos que sua mãe alimentava desde a época em Liberty City. A apresentação de Lucia enfatiza uma postura prática e a decisão de assumir o controle do próprio futuro. Jason aparece como uma possível saída, com as incertezas que acompanham essa aproximação.\n\nA história da personagem permite explorar temas de família, ambição e confiança. Uma leitura editorial pode aproximar seus objetivos dos de Jason, preservando as diferenças entre os dois e evitando antecipar decisões tomadas ao longo da campanha.",
+      "fontes": [
+        "R02",
+        "R01"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "protagonista",
+        "familia",
+        "liberdade",
+        "jason-duval"
+      ],
+      "relacionados": [
+        "jason-duval",
+        "a-historia-de-jason-e-lucia"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-2",
+        "rooftop"
+      ]
+    },
+    {
+      "id": "cal-hampton",
+      "tipo": "personagem",
+      "titulo": "Cal Hampton",
+      "resumo": "Amigo de Jason e associado de Brian, Cal observa Leonida de casa.",
+      "corpo": "Cal é apresentado como amigo de Jason e parceiro de Brian. Ele prefere ficar em casa, acompanhar comunicações da Guarda Costeira e alimentar suas suspeitas sobre o mundo. Sua relação com a internet e com teorias conspiratórias é parte importante do retrato oficial.\n\nO contraste com Jason está no modo como cada um se relaciona com o risco. Cal encontra conforto na rotina doméstica, enquanto a apresentação sugere que Jason busca algo além dos arranjos atuais. Essa comparação é uma leitura da caracterização, sem atribuir a Cal acontecimentos posteriores à sinopse.\n\nAs suspeitas de Cal pertencem à visão do personagem. Um comentário conspiratório dele não confirma automaticamente que o evento suspeitado exista no jogo.",
+      "fontes": [
+        "R02"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "jason-duval",
+        "brian-heder"
+      ],
+      "relacionados": [
+        "jason-duval",
+        "brian-heder"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-3"
+      ]
+    },
+    {
+      "id": "brian-heder",
+      "tipo": "personagem",
+      "titulo": "Brian Heder",
+      "resumo": "Um contrabandista veterano que mantém negócios nas Leonida Keys.",
+      "corpo": "Brian vem de uma geração associada ao auge do contrabando nas Keys. Ele continua movimentando mercadorias por seu estaleiro ao lado de Lori, sua terceira esposa. A apresentação oficial ressalta que Brian já tem experiência suficiente para deixar parte do trabalho arriscado nas mãos de outras pessoas.\n\nA ligação com Jason combina moradia e serviços. Jason ocupa uma propriedade de Brian e ajuda em cobranças locais. Essa relação fornece contexto para a situação do protagonista no começo da narrativa e para o papel das Keys como cenário de suas atividades.\n\nO perfil não estabelece uma relação de parentesco entre Brian e Jason. O vínculo confirmado é de colaboração e dependência prática.",
+      "fontes": [
+        "R02",
+        "R04"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "contrabando",
+        "leonida-keys"
+      ],
+      "relacionados": [
+        "jason-duval",
+        "cal-hampton",
+        "lori"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-8"
+      ]
+    },
+    {
+      "id": "lori",
+      "tipo": "personagem",
+      "titulo": "Lori",
+      "resumo": "Lori participa dos negócios de Brian no estaleiro.",
+      "corpo": "Lori é identificada pela Rockstar como a terceira esposa de Brian. Os dois continuam ligados à operação de contrabando que passa pelo estaleiro nas Keys. A apresentação de Brian também menciona as visitas de Jason para beber a sangria preparada por Lori.\n\nEsses são os vínculos biográficos disponíveis na apresentação pública consultada. A fonte não oferece uma biografia individual extensa nem informa sua origem. Sua ficha deve permanecer conectada a Brian e às Keys enquanto informações adicionais não forem verificadas.",
+      "fontes": [
+        "R02",
+        "R04"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "familia",
+        "leonida-keys"
+      ],
+      "relacionados": [
+        "brian-heder"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "boobie-ike",
+      "tipo": "personagem",
+      "titulo": "Boobie Ike",
+      "resumo": "Uma figura de Vice City com negócios no setor imobiliário e no entretenimento.",
+      "corpo": "Boobie é apresentado como uma lenda local de Vice City. Sua trajetória parte das ruas e chega a negócios que incluem imóveis, uma boate de striptease e um estúdio de gravação. A apresentação contrapõe seu jeito expansivo à seriedade com que trata os negócios.\n\nA parceria com Dre'Quan Priest na Only Raw Records é um eixo de sua biografia. O interesse na gravadora aproxima as atividades de Boobie da cena musical da cidade e cria uma conexão direta com as Real Dimez.\n\nO perfil oficial descreve um empresário com diferentes fontes de influência. Ele não detalha todas as empresas, propriedades ou relações que possam aparecer durante a campanha.",
+      "fontes": [
+        "R02",
+        "R03"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "vice-city",
+        "musica",
+        "only-raw"
+      ],
+      "relacionados": [
+        "dre-quan-priest",
+        "real-dimez"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-4"
+      ]
+    },
+    {
+      "id": "dre-quan-priest",
+      "tipo": "personagem",
+      "titulo": "Dre'Quan Priest",
+      "resumo": "O empreendedor musical por trás da contratação das Real Dimez.",
+      "corpo": "Dre'Quan buscava entrar na indústria da música mesmo quando negociava nas ruas para se sustentar. A Rockstar o caracteriza como alguém voltado à negociação e à oportunidade. Sua parceria com Boobie Ike passa pela Only Raw Records.\n\nA contratação das Real Dimez marca sua tentativa de ampliar a presença da gravadora na cena de Vice City. Antes disso, a apresentação menciona sua atividade de agenciar apresentações para a boate de Boobie. A ligação ajuda a explicar como os espaços de entretenimento se conectam no universo do jogo.\n\nA trajetória pública deixa em aberto o sucesso futuro do selo. A ambição do personagem não deve ser apresentada como resultado já garantido.",
+      "fontes": [
+        "R02",
+        "R03"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "musica",
+        "only-raw",
+        "vice-city"
+      ],
+      "relacionados": [
+        "boobie-ike",
+        "real-dimez"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-5"
+      ]
+    },
+    {
+      "id": "real-dimez",
+      "tipo": "personagem",
+      "titulo": "Real Dimez",
+      "resumo": "Bae-Luxe e Roxy formam uma dupla de rap com forte presença nas redes.",
+      "corpo": "Bae-Luxe e Roxy são amigas desde o ensino médio. A apresentação oficial diz que transformaram experiências de extorsão de traficantes locais em material para músicas e vídeos, construindo uma presença intensa nas redes sociais.\n\nUma colaboração anterior com o rapper DWNPLY lhes trouxe projeção. Depois de anos de dificuldades, a dupla aparece contratada pela Only Raw Records, de Dre'Quan e Boobie. O perfil permite acompanhar a relação entre visibilidade digital, música e negócios em Vice City.\n\nO nome Real Dimez identifica a dupla. As informações fornecidas em conjunto não permitem atribuir separadamente cada ação passada a uma das duas integrantes.",
+      "fontes": [
+        "R02",
+        "R03"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "dupla",
+        "musica",
+        "redes",
+        "sociais",
+        "only-raw"
+      ],
+      "relacionados": [
+        "dre-quan-priest",
+        "boobie-ike",
+        "dwnply"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-6"
+      ]
+    },
+    {
+      "id": "dwnply",
+      "tipo": "personagem",
+      "titulo": "DWNPLY",
+      "resumo": "Rapper local associado ao primeiro sucesso das Real Dimez.",
+      "corpo": "DWNPLY é citado na apresentação das Real Dimez como o rapper local com quem a dupla lançou um dos primeiros sucessos. A colaboração ajudou Bae-Luxe e Roxy a ganhar projeção antes da contratação pela Only Raw Records.\n\nA referência estabelece uma conexão musical importante para entender a trajetória da dupla. A fonte consultada não fornece uma biografia completa de DWNPLY nem confirma detalhes de sua vida pessoal.",
+      "fontes": [
+        "R02"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "musica",
+        "real-dimez"
+      ],
+      "relacionados": [
+        "real-dimez"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "raul-bautista",
+      "tipo": "personagem",
+      "titulo": "Raul Bautista",
+      "resumo": "Ladrão de bancos experiente que procura pessoas dispostas a assumir riscos.",
+      "corpo": "Raul é descrito como um assaltante de bancos veterano, confiante e carismático. Ele procura pessoas capazes de acompanhar trabalhos de alto risco. A apresentação destaca a tendência de aumentar as apostas a cada serviço.\n\nA combinação de experiência e imprudência cria uma tensão central em seu perfil. O risco para a equipe é parte da caracterização promocional, enquanto os resultados específicos de cada golpe pertencem à narrativa a ser protegida por aviso de spoiler.\n\nSeu nome aparece no percurso oficial associado a Port Gellhorn. Essa associação promocional não determina por si só onde ele permanece durante toda a história.",
+      "fontes": [
+        "R02",
+        "R06"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem-secundario",
+        "port-gellhorn",
+        "golpes"
+      ],
+      "relacionados": [
+        "port-gellhorn",
+        "a-historia-de-jason-e-lucia"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "retrato-7"
+      ]
+    },
+    {
+      "id": "a-historia-de-jason-e-lucia",
+      "tipo": "narrativa",
+      "titulo": "A história de Jason e Lucia",
+      "resumo": "Um serviço aparentemente simples coloca o casal no centro de uma conspiração em Leonida.",
+      "corpo": "A sinopse oficial começa com Jason Duval e Lucia Caminos diante de um trabalho que sai do controle. A situação os conduz a uma conspiração criminosa que atravessa Leonida. Para sobreviver, os dois precisam confiar um no outro mais do que antes.\n\nJason chega à história ligado aos negócios de Brian nas Keys. Lucia acaba de sair da penitenciária e procura mudar sua vida. Esses pontos de partida ajudam a compreender a tensão entre desejo de estabilidade, ambição e os riscos que os cercam.\n\nEsta sinopse se limita à premissa divulgada pela Rockstar. O conteúdo da conspiração, as consequências das missões e os finais devem permanecer em fichas separadas, com aviso explícito.",
+      "fontes": [
+        "R01",
+        "R02",
+        "R09"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "historia",
+        "protagonista",
+        "vice-city",
+        "leonida"
+      ],
+      "relacionados": [
+        "jason-duval",
+        "lucia-caminos",
+        "leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "robbery"
+      ]
+    },
+    {
+      "id": "leonida",
+      "tipo": "narrativa",
+      "titulo": "Leonida",
+      "resumo": "O estado fictício que reúne Vice City e os demais destinos do jogo.",
+      "corpo": "Leonida é o cenário estadual apresentado pela Rockstar. Vice City ocupa lugar central na sinopse, mas a visita oficial também inclui as Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga. A variedade de lugares permite situar personagens e atividades sem reduzir o mapa à cidade.\n\nO mapa oficial de Leonida está disponível no hub de mídia. Um mapa comunitário acrescenta marcações de atividades e pontos de interesse. Esses pontos têm origem e critérios próprios e devem manter referência individual à fonte.\n\nPara explorar a geografia, comece pelo lugar e siga as relações documentadas com personagens, missões e atividades. Evite apresentar limites administrativos ou coordenadas exatas sem conferir a fonte específica.",
+      "fontes": [
+        "R01",
+        "R02",
+        "R14",
+        "G12"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "geografia",
+        "mapa"
+      ],
+      "relacionados": [
+        "vice-city",
+        "leonida-keys",
+        "grassrivers",
+        "port-gellhorn",
+        "ambrosia",
+        "mount-kalaga"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "mapa-oficial",
+        "galeria"
+      ]
+    },
+    {
+      "id": "vice-city",
+      "tipo": "regiao",
+      "titulo": "Vice City",
+      "resumo": "O centro urbano da sinopse e da cena musical de Leonida.",
+      "corpo": "Vice City é o grande centro urbano de Leonida na apresentação oficial. A GTABase compara sua ambientação contemporânea com Miami. A cidade aparece na sinopse como cenário da trajetória de Jason e Lucia.\n\nO guia comunitário identifica Vice City International Airport entre os aeroportos do estado. Também registra uma ligação ferroviária a partir de Vice City Central. Esses pontos ajudam a compreender a conexão da cidade com outras regiões.\n\nNa cena musical, Boobie Ike mantém negócios imobiliários e de entretenimento. Dre'Quan e as Real Dimez se ligam à Only Raw Records. A galeria oficial e o mapa de Leonida ajudam a situar a cidade. As marcações de serviços devem conservar a fonte comunitária.",
+      "fontes": [
+        "R01",
+        "R02",
+        "R03",
+        "R14",
+        "G29",
+        "G33",
+        "G34"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "cidade",
+        "musica"
+      ],
+      "relacionados": [
+        "boobie-ike",
+        "dre-quan-priest",
+        "real-dimez"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "regiao-1"
+      ]
+    },
+    {
+      "id": "leonida-keys",
+      "tipo": "regiao",
+      "titulo": "Leonida Keys",
+      "resumo": "Uma região ligada ao passado recente de Jason e aos negócios de Brian.",
+      "corpo": "As Keys são uma das regiões costeiras destacadas pela Rockstar. A comparação da GTABase aproxima a região das Florida Keys. A apresentação de Jason liga sua chegada às Keys ao trabalho para traficantes locais.\n\nBrian Heder mantém um estaleiro ligado ao contrabando e permite que Jason more em uma de suas propriedades em troca de serviços. Lori participa da operação. A relação situa o protagonista em uma rede de dependências locais.\n\nAs tarefas de mergulho de Kenton oferecem outra forma de explorar a região. Island Dreams e Search the Dive Sites distinguem a saída inicial das buscas posteriores. Os pontos submersos específicos devem ser abertos com aviso de spoiler.",
+      "fontes": [
+        "R02",
+        "R04",
+        "G30",
+        "G13",
+        "G18"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "regiao",
+        "litoral",
+        "brian-heder"
+      ],
+      "relacionados": [
+        "jason-duval",
+        "brian-heder",
+        "lori"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "regiao-2"
+      ]
+    },
+    {
+      "id": "grassrivers",
+      "tipo": "regiao",
+      "titulo": "Grassrivers",
+      "resumo": "Uma das áreas de natureza destacadas no passeio oficial por Leonida.",
+      "corpo": "Grassrivers é a região de áreas úmidas apresentada no roteiro de Leonida. A GTABase a compara aos Everglades e registra a presença de aerobarcos e jacarés na região.\n\nO guia de fauna descreve o jacaré-americano nas águas turvas e margens dos rios. A observação de animais faz parte do catálogo documentado. Encontrar uma espécie em uma visita não garante que ela apareça no mesmo ponto em todas as condições.\n\nUm guia comunitário também associa a área ao encontro chamado Skunk Ape. A existência e as condições desse encontro são tratadas na ficha de descobertas. A localização e a solução ficam protegidas por spoiler.",
+      "fontes": [
+        "R05",
+        "G29",
+        "G31",
+        "G35"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "regiao",
+        "natureza",
+        "areas-umidas"
+      ],
+      "relacionados": [
+        "leonida",
+        "real-dimez"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "regiao-3"
+      ]
+    },
+    {
+      "id": "port-gellhorn",
+      "tipo": "regiao",
+      "titulo": "Port Gellhorn",
+      "resumo": "Destino do roteiro oficial apresentado junto de Raul Bautista.",
+      "corpo": "Port Gellhorn aparece entre os destinos de Leonida. A GTABase a descreve como uma cidade costeira. Sua escala oferece um contraste com o centro urbano de Vice City.\n\nA apresentação oficial aproxima a região de Raul Bautista, um ladrão de bancos veterano. Essa conexão promocional ajuda a navegar entre o lugar e o personagem. Ela não estabelece que ele permaneça na cidade durante toda a campanha.\n\nO mapa comunitário registra uma estação ferroviária regional na cidade. A linha listada pela GTABase também inclui Vice City Central e Ambrosia. Consulte a camada de transporte antes de traçar uma rota específica.",
+      "fontes": [
+        "R06",
+        "R02",
+        "G29",
+        "G33"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "regiao",
+        "localidade"
+      ],
+      "relacionados": [
+        "raul-bautista",
+        "leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "regiao-4"
+      ]
+    },
+    {
+      "id": "ambrosia",
+      "tipo": "regiao",
+      "titulo": "Ambrosia",
+      "resumo": "Uma parada do roteiro oficial de exploração de Leonida.",
+      "corpo": "Ambrosia é o centro industrial destacado na descrição comunitária de Leonida. Uma comparação publicada pela GTABase aproxima sua economia açucareira da cidade de Clewiston, na Flórida.\n\nA refinaria Allied Crystal aparece nessa comparação como parte da identidade econômica da região. A semelhança com uma cidade real é uma leitura da fonte. Ela não torna os dois lugares equivalentes.\n\nO mapa da GTABase registra Ambrosia na rede ferroviária regional. O guia também lista um autódromo de corrida na área. Para acompanhar esses pontos, abra as fichas de transporte e atividades com a localização revelada.",
+      "fontes": [
+        "R07",
+        "G29",
+        "G30",
+        "G33",
+        "G27"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "regiao",
+        "localidade"
+      ],
+      "relacionados": [
+        "leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "regiao-5"
+      ]
+    },
+    {
+      "id": "mount-kalaga",
+      "tipo": "regiao",
+      "titulo": "Mount Kalaga",
+      "resumo": "O destino de montanha apresentado no roteiro de Leonida.",
+      "corpo": "Mount Kalaga aparece como um parque nacional de florestas na descrição comunitária de Leonida. A apresentação amplia a geografia do jogo para além das regiões litorâneas e urbanas.\n\nO guia de pesca da GTABase associa uma atividade à região. A lista geral de passatempos também reúne outras formas de exploração. A disponibilidade de uma atividade precisa ser conferida no seu registro específico.\n\nO mapa oficial fornece a visão geral do estado. Para visitar um ponto do parque, consulte uma marcação com fonte e categoria. A ficha não presume que todas as atividades estejam disponíveis em toda a área.",
+      "fontes": [
+        "R08",
+        "R14",
+        "G29",
+        "G02"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "regiao",
+        "montanha"
+      ],
+      "relacionados": [
+        "leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "regiao-6"
+      ]
+    },
+    {
+      "id": "kenton-rees",
+      "tipo": "personagem",
+      "titulo": "Kenton Rees",
+      "resumo": "Caçador de tesouros ligado às atividades de mergulho de Jason.",
+      "corpo": "O guia da GTABase apresenta Kenton como um personagem que oferece uma sequência de tarefas nas Leonida Keys. Em Island Dreams, uma saída de mergulho ligada a uma despedida de solteiro serve de cobertura para uma busca por tesouros.\n\nO contato continua em Search the Dive Sites. Jason pode procurar objetos em locais indicados por Kenton e voltar para entregá-los. A sequência diferencia as buscas ligadas ao personagem das descobertas submarinas espalhadas pelo mundo.\n\nA fonte especializada documenta a participação nas missões. Detalhes sobre a evolução dessa relação devem ficar nas fichas de progressão protegidas por spoiler.",
+      "fontes": [
+        "G21",
+        "G13",
+        "G18"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "personagem-secundario",
+        "mergulho",
+        "jason-duval"
+      ],
+      "relacionados": [
+        "island-dreams",
+        "search-the-dive-sites"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "shirley",
+      "tipo": "personagem",
+      "titulo": "Shirley",
+      "resumo": "Moradora que oferece tarefas opcionais a Jason no primeiro capítulo.",
+      "corpo": "A GTABase descreve Shirley como uma moradora que chama Jason quando ele passa por sua casa. Ela aparece em duas tarefas opcionais, Get Shirley's Rum e Steal the Scooter.\n\nAs duas situações apresentam pedidos cotidianos com consequências diferentes para o jogador. A primeira envolve buscar uma bebida. A segunda envolve a scooter de mobilidade da vizinha Peggy.\n\nSegundo o guia, as tarefas deixam de estar disponíveis ao iniciar Tourist Trap. Quem deseja registrar todas as histórias opcionais deve consultar o estado de progresso antes de avançar.",
+      "fontes": [
+        "G22",
+        "G16",
+        "G17"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem-secundario",
+        "jason-duval",
+        "opcional"
+      ],
+      "relacionados": [
+        "get-shirley-s-rum",
+        "steal-the-scooter"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "bae-luxe",
+      "tipo": "personagem",
+      "titulo": "Bae-Luxe",
+      "resumo": "Integrante das Real Dimez, dupla formada com Roxy.",
+      "corpo": "Bae-Luxe é uma das duas integrantes das Real Dimez. A apresentação oficial descreve a amizade com Roxy desde o ensino médio e a transformação de experiências de rua em músicas e vídeos.\n\nA dupla ganhou projeção com um single gravado com DWNPLY e aparece contratada pela Only Raw Records. A biografia pública é compartilhada pelas duas artistas. Não há base nela para atribuir exclusivamente a Bae-Luxe os acontecimentos narrados em conjunto.\n\nPara entender sua posição no cenário musical de Vice City, acompanhe as fichas de Roxy, Dre'Quan Priest e Boobie Ike.",
+      "fontes": [
+        "R02",
+        "R03"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem",
+        "musica",
+        "real-dimez"
+      ],
+      "relacionados": [
+        "roxy",
+        "real-dimez",
+        "dre-quan-priest"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "roxy",
+      "tipo": "personagem",
+      "titulo": "Roxy",
+      "resumo": "Integrante das Real Dimez e amiga de Bae-Luxe desde a escola.",
+      "corpo": "Roxy integra as Real Dimez ao lado de Bae-Luxe. A apresentação oficial dá destaque à amizade das duas, à produção de rap e à presença constante nas redes sociais.\n\nO primeiro sucesso com DWNPLY e o contrato com a Only Raw Records são marcos apresentados para a dupla. Sua ligação com a gravadora aproxima Roxy do núcleo empresarial de Dre'Quan e Boobie Ike.\n\nA fonte pública não separa todos os episódios da trajetória individual de cada integrante. Uma biografia mais extensa exige fontes específicas sobre Roxy.",
+      "fontes": [
+        "R02",
+        "R03"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "personagem",
+        "musica",
+        "real-dimez"
+      ],
+      "relacionados": [
+        "bae-luxe",
+        "real-dimez",
+        "boobie-ike"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "island-dreams",
+      "tipo": "missao",
+      "titulo": "Island Dreams",
+      "resumo": "Jason acompanha Kenton em um mergulho ligado a uma busca por tesouros.",
+      "corpo": "Na missão de história descrita pela GTABase, Kenton precisa que Jason acompanhe um grupo em uma saída de mergulho para uma despedida de solteiro. A viagem a um naufrágio funciona como cobertura para a busca de Kenton.\n\nO episódio apresenta a ligação entre o personagem e as tarefas de exploração submarina. A missão serve como referência para a sequência opcional Search the Dive Sites, que amplia a busca por objetos.\n\nA ficha revela a motivação de Kenton. Consulte a história de missão com o aviso de spoiler ativado.",
+      "fontes": [
+        "G13",
+        "G18"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "historia",
+        "mergulho",
+        "jason-duval",
+        "kenton-rees"
+      ],
+      "relacionados": [
+        "kenton-rees",
+        "search-the-dive-sites"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "tourist-trap",
+      "tipo": "missao",
+      "titulo": "Tourist Trap",
+      "resumo": "Um trabalho oferecido por Mattia coloca Jason e Lucia diante de uma mudança de rumo.",
+      "corpo": "O guia identifica Tourist Trap como missão principal de Jason e Lucia, ligada a uma oferta de trabalho de Mattia Tauro. A missão aparece como um marco de progressão na classificação da GTABase.\n\nSua relevância editorial vai além do nome: o guia indica que certas tarefas opcionais do capítulo inicial deixam de estar disponíveis quando ela começa. Antes de avançar, confira as tarefas de Shirley caso queira acompanhar esse conteúdo.\n\nA ficha protege os acontecimentos específicos do serviço. A indicação de ponto de corte é de uma fonte especializada e deve ser reavaliada se uma atualização alterar a progressão.",
+      "fontes": [
+        "G14",
+        "G16",
+        "G17"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "historia",
+        "jason-duval",
+        "lucia-caminos",
+        "progressao"
+      ],
+      "relacionados": [
+        "home-sweet-home",
+        "steal-the-scooter",
+        "get-shirley-s-rum"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "home-sweet-home",
+      "tipo": "missao",
+      "titulo": "Home Sweet Home",
+      "resumo": "Lucia volta à casa de Jason para recolher pertences.",
+      "corpo": "A GTABase situa Home Sweet Home logo depois de Tourist Trap. Lucia retorna à casa de Jason para recolher alguns dos pertences dele antes que os dois deixem a cidade.\n\nO episódio funciona como uma transição narrativa. A mudança de planos dos protagonistas passa por um lugar conhecido e pelos objetos que eles precisam levar. Para acompanhar a sequência, mantenha a ligação com a missão anterior.\n\nO guia completo pode revelar consequências do trabalho anterior. A sinopse aqui deixa de fora os eventos que causaram a partida.",
+      "fontes": [
+        "G15",
+        "G14"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "historia",
+        "lucia-caminos",
+        "jason-duval"
+      ],
+      "relacionados": [
+        "tourist-trap",
+        "a-historia-de-jason-e-lucia"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "building-a-life",
+      "tipo": "missao",
+      "titulo": "Building a Life",
+      "resumo": "Jason e Lucia trabalham juntos na nova casa.",
+      "corpo": "Building a Life é classificada pela GTABase como missão principal. A ficha identifica Jason como personagem jogável e situa os dois protagonistas trabalhando na nova casa.\n\nO título combina com o tema de reconstrução de vida presente nas biografias públicas dos protagonistas. A associação é uma leitura editorial. Os acontecimentos exatos da missão devem ser consultados com o filtro de progressão ligado.\n\nA missão pode ser conectada às fichas de Jason, Lucia e Home Sweet Home para contextualizar a mudança de cenário sem antecipar o restante da campanha.",
+      "fontes": [
+        "G24",
+        "G15"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "historia",
+        "casa",
+        "jason-duval",
+        "lucia-caminos"
+      ],
+      "relacionados": [
+        "home-sweet-home",
+        "jason-duval",
+        "lucia-caminos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "get-shirley-s-rum",
+      "tipo": "missao",
+      "titulo": "Get Shirley's Rum",
+      "resumo": "Uma tarefa opcional de Jason envolve buscar rum para Shirley.",
+      "corpo": "Shirley pede a Jason uma garrafa de Salty Squid, encontrada na loja Three Sheets Liquor segundo o guia consultado. O pedido aparece entre as tarefas opcionais do primeiro capítulo.\n\nA GTABase registra que o conteúdo deixa de estar disponível ao iniciar Tourist Trap. Quem estiver acompanhando uma lista de tarefas pode marcar a missão como sensível ao avanço da história.\n\nOs detalhes de localização e os passos completos ficam no guia vinculado. A ficha reúne o contexto da personagem e o aviso de disponibilidade.",
+      "fontes": [
+        "G17",
+        "G22"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "opcional",
+        "missivel",
+        "shirley",
+        "jason-duval"
+      ],
+      "relacionados": [
+        "shirley",
+        "tourist-trap",
+        "steal-the-scooter"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "steal-the-scooter",
+      "tipo": "missao",
+      "titulo": "Steal the Scooter",
+      "resumo": "Shirley pede a Jason que pegue a scooter de mobilidade da vizinha Peggy.",
+      "corpo": "A tarefa opcional parte de um pedido de Shirley envolvendo a scooter da vizinha Peggy. O guia identifica Jason como personagem jogável.\n\nA missão está ligada ao mesmo contato de Get Shirley's Rum. A fonte informa que ela desaparece quando Tourist Trap é iniciada, por isso é relevante para quem pretende visitar todos os encontros opcionais disponíveis nesse trecho.\n\nO resumo revela o pedido de Shirley. Os resultados da tarefa e os detalhes de execução permanecem no guia de origem.",
+      "fontes": [
+        "G16",
+        "G25",
+        "G22"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "opcional",
+        "missivel",
+        "shirley",
+        "jason-duval"
+      ],
+      "relacionados": [
+        "shirley",
+        "tourist-trap",
+        "get-shirley-s-rum"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "search-the-dive-sites",
+      "tipo": "missao",
+      "titulo": "Search the Dive Sites",
+      "resumo": "Jason procura objetos nos locais de mergulho indicados por Kenton.",
+      "corpo": "O guia classifica Search the Dive Sites como atividade de personagens secundários. Kenton indica áreas de mergulho, e Jason busca tesouros para entregar ao contato.\n\nA sequência está ligada a Island Dreams. A busca de Kenton deve ser acompanhada separadamente das descobertas submarinas que o jogador pode encontrar sem esse pedido.\n\nA GTABase descreve locais e objetos para cada etapa. Os marcadores do mapa revelam a solução da exploração e precisam de aviso de spoiler.",
+      "fontes": [
+        "G18",
+        "G13",
+        "W07"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "opcional",
+        "mergulho",
+        "kenton-rees",
+        "colecionaveis"
+      ],
+      "relacionados": [
+        "kenton-rees",
+        "island-dreams",
+        "descobertas-submarinas"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "clock-out",
+      "tipo": "missao",
+      "titulo": "Clock Out",
+      "resumo": "Lucia pede a Jason uma carona depois de terminar o trabalho mais cedo.",
+      "corpo": "A GTABase lista Clock Out como uma missão opcional oferecida por Lucia. Jason é o personagem jogável e recebe um pedido de carona quando ela termina o trabalho mais cedo.\n\nA tarefa acrescenta um momento cotidiano à relação dos protagonistas. O guia em português associa sua disponibilidade a uma ligação de Lucia durante a progressão inicial.\n\nA ficha não informa um horário garantido para todas as versões. Consulte a fonte antes de publicar um requisito de ativação mais preciso.",
+      "fontes": [
+        "G23"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "opcional",
+        "relacao",
+        "jason-duval",
+        "lucia-caminos"
+      ],
+      "relacionados": [
+        "jason-duval",
+        "lucia-caminos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "salvamento-e-progresso",
+      "tipo": "mecanica",
+      "titulo": "Salvamento e progresso",
+      "resumo": "Como distinguir um problema de salvamento de uma correção publicada.",
+      "corpo": "A atualização oficial de 23 de novembro registra uma falha que impedia o salvamento automático correto. Isso confirma a existência do problema corrigido. A nota não afirma que todo progresso perdido possa ser recuperado.\n\nPara acompanhar uma ocorrência, anote plataforma, versão exibida, horário e o ponto de progresso observado. Consulte o histórico de atualizações antes de comparar relatos antigos com a instalação atual.\n\nO guia da GTABase distingue salvamento manual e automático. Faça uma cópia de segurança pelos recursos suportados pela sua plataforma antes de alterar dados locais.",
+      "fontes": [
+        "R10",
+        "G11"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "salvamento",
+        "progresso",
+        "suporte"
+      ],
+      "relacionados": [
+        "falha-de-salvamento-automatico"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "perfil-criminal-e-nivel-de-procurado",
+      "tipo": "mecanica",
+      "titulo": "Perfil criminal e nível de procurado",
+      "resumo": "Os guias distinguem o perfil criminal da indicação de procurado.",
+      "corpo": "A GTABase apresenta o perfil criminal e o nível de procurado como sistemas distintos. O primeiro é descrito no guia de mecânicas, enquanto o segundo aparece na interface de reação das autoridades.\n\nA Rockstar registrou uma correção para a situação em que o jogador não conseguia perder o nível de procurado. O registro oficial é uma evidência da correção específica, sem explicar todos os comportamentos do sistema.\n\nUse a tela de progresso e os nomes mostrados na versão do jogador para comparar registros. As regras completas e diferenças por atualização exigem conferência adicional.",
+      "fontes": [
+        "G09",
+        "G10",
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "sistemas",
+        "interface",
+        "progresso"
+      ],
+      "relacionados": [
+        "nivel-de-procurado-sem-reducao"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "inventario-e-armazenamento",
+      "tipo": "mecanica",
+      "titulo": "Inventário e armazenamento",
+      "resumo": "O equipamento carregado é limitado e pode ser organizado em locais próprios.",
+      "corpo": "O guia da GTABase descreve um inventário com capacidade limitada. Parte dos itens pode ser organizada no porta-malas do veículo pessoal ou em um armário de loja. O mesmo guia diferencia um veículo pessoal de um veículo encontrado na rua.\n\nEssa distinção importa ao trocar de carro ou preparar uma saída. Segundo a fonte, o veículo pessoal oferece funções de organização que um veículo comum não oferece. O inventário não deve ser tratado como um depósito ilimitado disponível em qualquer lugar.\n\nA página de referência separa itens carregados, armazenados e pertencentes ao personagem. Verifique os limites diretamente na interface da versão em uso.",
+      "fontes": [
+        "G08",
+        "G07"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "inventario",
+        "equipamento",
+        "transporte"
+      ],
+      "relacionados": [
+        "porta-malas-pessoal"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "porta-malas-pessoal",
+      "tipo": "mecanica",
+      "titulo": "Porta-malas pessoal",
+      "resumo": "O veículo pessoal oferece espaço de organização para itens e roupas.",
+      "corpo": "Segundo o guia da GTABase, o porta-malas de um veículo pessoal permite organizar parte do equipamento e guardar roupas. O guia também descreve diferenças de persistência entre veículos pessoais e não pessoais.\n\nAntes de interpretar um item desaparecido como bug, registre se o carro estava marcado como pessoal e em que situação o conteúdo foi guardado. Essa distinção ajuda a comparar a experiência com a regra descrita na fonte.\n\nA ficha se limita ao funcionamento do inventário. Condições específicas de perda e recuperação devem ser verificadas na versão atual.",
+      "fontes": [
+        "G08"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "transporte",
+        "inventario",
+        "roupas"
+      ],
+      "relacionados": [
+        "inventario-e-armazenamento",
+        "bravado-banshee"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "radio-e-podcasts",
+      "tipo": "mecanica",
+      "titulo": "Rádio e podcasts",
+      "resumo": "A programação de Leonida também pode ser acompanhada fora dos veículos.",
+      "corpo": "A Rockstar apresenta rádios e podcasts como partes da paisagem sonora de Leonida. A página de música descreve a programação e separa estações, trilha e outros lançamentos musicais.\n\nA apresentação oficial informa que Jason e Lucia podem ouvir rádio e podcasts nos veículos e, com fones ligados ao telefone, enquanto caminham. Assim, a programação acompanha tanto deslocamentos quanto exploração a pé.\n\nOs direitos das músicas pertencem aos respectivos titulares. A ficha pode exibir nomes e links oficiais sem copiar faixas ou trechos de áudio.",
+      "fontes": [
+        "R15",
+        "R22"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "audio",
+        "radio",
+        "musica"
+      ],
+      "relacionados": [
+        "trilha-sonora-de-leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "exploracao-e-eventos-dinamicos",
+      "tipo": "mecanica",
+      "titulo": "Exploração e eventos dinâmicos",
+      "resumo": "Atividades e encontros podem ser pesquisados em camadas distintas.",
+      "corpo": "A GTABase separa atividades recorrentes, missões opcionais e eventos aleatórios. A diferença ajuda a entender por que um marcador fixo pode representar um local de interesse sem garantir que um encontro esteja ativo.\n\nO mapa comunitário permite filtrar eventos. Antes de publicar uma rota, registre a categoria, a localização de origem e as condições descritas pela fonte. Horário, personagem e requisitos devem permanecer desconhecidos quando não forem documentados.\n\nPara quem explora sem guia, uma lista por tipo de atividade preserva a surpresa. A marcação exata deve aparecer apenas quando a pessoa escolher revelar a localização.",
+      "fontes": [
+        "G02",
+        "G03",
+        "G19",
+        "G12"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "exploracao",
+        "mapa",
+        "eventos"
+      ],
+      "relacionados": [
+        "atividades-de-leonida",
+        "eventos-aleatorios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "mudanca-de-roupa-e-aparencia",
+      "tipo": "mecanica",
+      "titulo": "Mudança de roupa e aparência",
+      "resumo": "O inventário inclui opções de vestuário e acessórios.",
+      "corpo": "A GTABase descreve opções de roupa e acessórios no inventário. O veículo pessoal também aparece no guia como um local para guardar e trocar conjuntos.\n\nAs opções visuais são relevantes para a personalização de Jason e Lucia. A existência de uma peça ou aparência no catálogo não garante sua disponibilidade imediata para os dois personagens.\n\nA ficha deve distinguir roupa encontrada, roupa adquirida e conjunto salvo. Requisitos de desbloqueio precisam de fonte própria antes de serem publicados.",
+      "fontes": [
+        "G08",
+        "W04"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "roupas",
+        "personalizacao",
+        "inventario"
+      ],
+      "relacionados": [
+        "estilos-descobertos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "mergulho-e-descobertas-submarinas",
+      "tipo": "mecanica",
+      "titulo": "Mergulho e descobertas submarinas",
+      "resumo": "Buscas subaquáticas aparecem em atividades de Kenton e na exploração.",
+      "corpo": "Island Dreams apresenta uma saída de mergulho ligada a Kenton. A sequência Search the Dive Sites oferece buscas orientadas pelo personagem. O guia de descobertas submarinas também registra pontos exploráveis fora dessa sequência.\n\nA diferença importa para o progresso. A conclusão de uma tarefa de Kenton e a descoberta de um local não são necessariamente a mesma contagem. O checklist do PowerPyx apresenta as descobertas submarinas em uma categoria própria.\n\nLocalizações e recompensas podem antecipar surpresas. Use a visão geral para conhecer a atividade e abra os pontos específicos apenas quando desejar uma orientação completa.",
+      "fontes": [
+        "G13",
+        "G18",
+        "W07",
+        "W04"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "mergulho",
+        "exploracao",
+        "colecionaveis"
+      ],
+      "relacionados": [
+        "search-the-dive-sites",
+        "descobertas-submarinas"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "atividades-de-leonida",
+      "tipo": "mecanica",
+      "titulo": "Atividades de Leonida",
+      "resumo": "Esportes, passatempos e outras atividades se distribuem pelo estado.",
+      "corpo": "O guia de atividades da GTABase reúne modalidades como corridas, pesca, caça, minigolfe e jogos de arcade. O guia de conclusão do PowerPyx inclui diversas categorias de atividades em seu checklist.\n\nCada modalidade possui critérios próprios. Participar de uma corrida, obter uma medalha e completar um desafio podem registrar resultados diferentes. Uma lista útil separa o tipo de atividade do objetivo exigido.\n\nO portal pode filtrar atividades por região e estado de conclusão. A localização e as condições de acesso só devem ser exibidas quando houver referência específica.",
+      "fontes": [
+        "G02",
+        "W04",
+        "G12"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "atividades",
+        "esporte",
+        "exploracao"
+      ],
+      "relacionados": [
+        "corridas-e-desafios",
+        "minigolfe"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "bravado-banshee",
+      "tipo": "veiculo",
+      "titulo": "Bravado Banshee",
+      "resumo": "Um carro esportivo catalogado na família Bravado.",
+      "corpo": "A GTABase classifica o Bravado Banshee como carro esportivo e registra uma ficha própria para o modelo. O catálogo apresenta dados de desempenho e informações de obtenção que podem variar conforme a configuração.\n\nO nome também aparece em uma versão especial chamada DriveShaft Banshee. Para comparar os dois, mantenha modelo e variante em registros separados. Uma pontuação de um guia comunitário não equivale a uma medida oficial da Rockstar.\n\nA localização de um exemplar específico deve ser conferida no mapa e na ficha do guia. Esta página não promete um ponto fixo de aparecimento para o modelo comum.",
+      "fontes": [
+        "G05",
+        "G06",
+        "G04"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "carro",
+        "esportivo",
+        "bravado"
+      ],
+      "relacionados": [
+        "driveshaft-banshee"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "driveshaft-banshee",
+      "tipo": "veiculo",
+      "titulo": "DriveShaft Banshee",
+      "resumo": "Uma variante de destaque do Banshee registrada no catálogo comunitário.",
+      "corpo": "A GTABase registra DriveShaft Banshee como um veículo de destaque ligado ao modelo Banshee. Sua ficha própria permite distinguir aparência e dados da variante das características do carro-base.\n\nO guia relaciona veículos de destaque a uma seção de progresso do jogo. Para registrar a descoberta, preserve o nome exato da variante e consulte a localização descrita pelo autor do guia.\n\nO portal deve evitar contar a variante como um novo modelo-base ao calcular o progresso de veículos. Os critérios de contagem podem mudar conforme a lista usada.",
+      "fontes": [
+        "G06",
+        "G05",
+        "G04"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "variante",
+        "destaque",
+        "bravado"
+      ],
+      "relacionados": [
+        "bravado-banshee"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "veiculos-e-variantes",
+      "tipo": "veiculo",
+      "titulo": "Veículos e variantes",
+      "resumo": "Como navegar pelo catálogo sem misturar modelos comuns e versões especiais.",
+      "corpo": "O catálogo da GTABase reúne veículos de diferentes classes e variantes de destaque. O guia de conclusão do PowerPyx distingue a quantidade de modelos-base a escanear das versões especiais.\n\nUma ficha útil separa fabricante fictício, nome do modelo, classe e nome da variante. Dados de desempenho e localização precisam indicar a configuração e a fonte. Uma comparação entre versões modificadas e originais pode produzir resultados enganosos.\n\nNa lista de progresso, marque o modelo e a variante separadamente quando o jogo fizer essa distinção. Consulte a categoria correspondente antes de considerar a descoberta concluída.",
+      "fontes": [
+        "G04",
+        "G05",
+        "G06",
+        "W09"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "veiculos",
+        "catalogo",
+        "progresso"
+      ],
+      "relacionados": [
+        "bravado-banshee",
+        "driveshaft-banshee"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "transporte-em-leonida",
+      "tipo": "veiculo",
+      "titulo": "Transporte em Leonida",
+      "resumo": "Carros, embarcações e outros meios oferecem formas diferentes de explorar o mapa.",
+      "corpo": "O catálogo comunitário organiza veículos por classe. A geografia de Leonida e as tarefas de mergulho também dão contexto ao uso de embarcações. O mapa de locais pode ajudar a localizar serviços ligados ao transporte.\n\nPara comparar meios de transporte, observe o ambiente e o objetivo de exploração. Uma travessia por água, uma visita a um ponto de interesse e uma atividade de percurso exigem informações diferentes.\n\nAs fichas de cada modelo devem registrar onde a fonte o encontrou. O catálogo não presume que todos os meios estejam disponíveis em qualquer região ou desde o início.",
+      "fontes": [
+        "G04",
+        "G12",
+        "G13"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "transporte",
+        "mapa",
+        "exploracao"
+      ],
+      "relacionados": [
+        "veiculos-e-variantes",
+        "leonida-keys"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "equipamento-e-armarios",
+      "tipo": "equipamento",
+      "titulo": "Equipamento e armários",
+      "resumo": "O catálogo de itens distingue equipamento carregado e armazenado.",
+      "corpo": "O guia da GTABase separa itens carregados de itens guardados no veículo pessoal ou em armários. A ficha de inventário ajuda a entender o que está disponível ao personagem em cada local.\n\nItens de equipamento, roupas e acessórios devem ter categorias próprias. Uma ficha editorial pode registrar nome no jogo, local de armazenamento, forma de aquisição e condições de disponibilidade conforme a fonte.\n\nAs descrições devem permanecer no plano da interface e do inventário. Para evitar divergências de tradução, preserve o nome original quando a localização brasileira ainda não tiver sido conferida.",
+      "fontes": [
+        "G08",
+        "G07"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "equipamento",
+        "inventario",
+        "catalogo"
+      ],
+      "relacionados": [
+        "inventario-e-armazenamento",
+        "porta-malas-pessoal"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "itens-da-ultimate-edition",
+      "tipo": "equipamento",
+      "titulo": "Itens da Ultimate Edition",
+      "resumo": "A edição Ultimate reúne itens adicionais vinculados à campanha.",
+      "corpo": "A Rockstar apresenta a Ultimate Edition como uma edição com itens adicionais para diferentes momentos da história de Jason e Lucia. A página de benefícios detalha categorias de veículos, roupas e outros itens.\n\nO acesso depende da edição adquirida e das condições informadas pela Rockstar. O suporte distingue versões e orienta sobre a possibilidade de adquirir o upgrade em lojas das plataformas.\n\nAntes de anunciar um benefício, registre a edição, a plataforma e a condição de desbloqueio. Itens adicionais não devem aparecer como conteúdo garantido para toda cópia do jogo.",
+      "fontes": [
+        "R17",
+        "R24",
+        "R16"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "edicao",
+        "ultimate",
+        "itens",
+        "plataforma"
+      ],
+      "relacionados": [
+        "edicoes-e-plataformas"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "corridas-e-desafios",
+      "tipo": "atividade",
+      "titulo": "Corridas e desafios",
+      "resumo": "O progresso de corridas pode ser acompanhado separadamente dos demais desafios.",
+      "corpo": "O checklist do PowerPyx lista corridas únicas e desafios de corrida em categorias diferentes. Uma conta de vitórias não é automaticamente uma conta de desafios concluídos.\n\nO guia informa metas específicas para a conclusão de 100%. Essas metas devem ser lidas junto ao nome da categoria e à data da consulta. A lista completa de atividades da GTABase oferece outra forma de navegar por passatempos.\n\nUse um registro por evento, com resultado e categoria. Quando a pessoa quiser apenas explorar, deixe tempos e locais detalhados atrás de uma opção de revelação.",
+      "fontes": [
+        "W04",
+        "W08",
+        "G02"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "corridas",
+        "desafios",
+        "progresso"
+      ],
+      "relacionados": [
+        "desafios-de-leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "minigolfe",
+      "tipo": "atividade",
+      "titulo": "Minigolfe",
+      "resumo": "O minigolfe aparece entre os passatempos documentados em Leonida.",
+      "corpo": "A GTABase inclui minigolfe na lista de atividades. O checklist do PowerPyx informa que jogar em parte dos locais conta para sua meta de conclusão, sem exigir necessariamente todos os locais existentes.\n\nPara acompanhar a atividade, registre o local visitado e se a partida foi concluída. A contagem de locais deve permanecer distinta da quantidade de partidas.\n\nO mapa comunitário pode ajudar a localizar os pontos. Confira a marcação antes de prometer um endereço específico.",
+      "fontes": [
+        "G02",
+        "G12",
+        "W04"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "atividade",
+        "esporte",
+        "minigolfe"
+      ],
+      "relacionados": [
+        "atividades-de-leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "pesca-e-observacao-de-animais",
+      "tipo": "atividade",
+      "titulo": "Pesca e observação de animais",
+      "resumo": "A vida animal entra na exploração por meio de atividades e registros.",
+      "corpo": "A lista de atividades da GTABase inclui pesca e caça. O PowerPyx documenta uma categoria de estudo de animais que utiliza observação e entra no checklist de conclusão.\n\nEssas ações devem permanecer separadas no registro. Observar uma espécie para o catálogo não corresponde necessariamente a concluir uma atividade de pesca ou caça.\n\nO guia descreve o uso de binóculos para estudar animais. Para uma ficha de espécie, registre o nome exibido e a região documentada, evitando inferir que o animal aparece em qualquer horário.",
+      "fontes": [
+        "G02",
+        "W09",
+        "W04"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "natureza",
+        "animais",
+        "exploracao"
+      ],
+      "relacionados": [
+        "estudo-de-animais"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "eventos-aleatorios",
+      "tipo": "atividade",
+      "titulo": "Eventos aleatórios",
+      "resumo": "Encontros dinâmicos podem depender da situação em que o jogador chega.",
+      "corpo": "O mapa da GTABase reúne eventos aleatórios em uma camada própria. Ao contrário de uma visita comum a um lugar, um encontro pode envolver uma situação específica que precisa ser registrada com contexto.\n\nO guia mostra que há eventos distribuídos por diferentes áreas de Leonida. Uma posição no mapa indica o ponto documentado pelo autor e não garante a repetição imediata.\n\nPara publicar uma ocorrência, registre o nome do evento, o local informado, o personagem e as condições observadas. Preserve a identidade dos envolvidos e o resultado atrás do aviso de spoiler.",
+      "fontes": [
+        "G19",
+        "G12"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "eventos",
+        "mapa",
+        "exploracao"
+      ],
+      "relacionados": [
+        "exploracao-e-eventos-dinamicos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "jogos-de-arcade",
+      "tipo": "atividade",
+      "titulo": "Jogos de arcade",
+      "resumo": "Os arcades integram os passatempos registrados no checklist.",
+      "corpo": "A GTABase inclui jogos de arcade entre as atividades de Leonida. O checklist do PowerPyx separa os jogos de videogame das demais categorias de conclusão.\n\nPara acompanhar o progresso, registre cada jogo efetivamente concluído. Encontrar uma máquina ou visitar o lugar não deve ser contado automaticamente como conclusão.\n\nUma ficha detalhada de cada máquina exige o nome mostrado na tela e o local documentado. Até essa confirmação, a categoria geral permite explorar o assunto sem inventar títulos.",
+      "fontes": [
+        "G02",
+        "W04",
+        "G12"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "arcade",
+        "minigames",
+        "atividades"
+      ],
+      "relacionados": [
+        "atividades-de-leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "meditacao-em-leonida",
+      "tipo": "atividade",
+      "titulo": "Meditação em Leonida",
+      "resumo": "A meditação aparece como uma atividade com locais próprios.",
+      "corpo": "Os guias incluem locais de meditação entre os objetivos exploráveis. O PowerPyx apresenta uma meta de locais para o checklist de 100%, distinta da quantidade total que o guia registra.\n\nUma ficha pode guardar o local, a conclusão e a fonte da marcação. Para manter a experiência de descoberta, o mapa exato deve permanecer fechado até o visitante pedir a localização.\n\nA contagem do guia é uma referência comunitária. Se a interface de progresso do jogo mostrar outro total, registre a versão e a divergência.",
+      "fontes": [
+        "W04",
+        "W05",
+        "G12"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "meditacao",
+        "exploracao",
+        "colecionaveis"
+      ],
+      "relacionados": [
+        "conclusao-de-100"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "falha-de-salvamento-automatico",
+      "tipo": "bug",
+      "titulo": "Falha de salvamento automático",
+      "resumo": "O jogo não salvava o progresso automaticamente de forma correta.",
+      "corpo": "**Sintoma registrado.** O jogo não salvava o progresso automaticamente de forma correta.\n\n**Correção comunicada.** O suporte registrou uma correção para falhas no salvamento automático. A nota não informa recuperação de dados já perdidos. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Compare o progresso carregado com o último ponto conhecido e anote a versão. Use os recursos oficiais de backup da plataforma quando disponíveis. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "salvamento",
+        "progresso",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "travamentos-do-jogo",
+      "tipo": "bug",
+      "titulo": "Travamentos do jogo",
+      "resumo": "O aplicativo podia encerrar ou travar em diferentes situações.",
+      "corpo": "**Sintoma registrado.** O aplicativo podia encerrar ou travar em diferentes situações.\n\n**Correção comunicada.** A Rockstar informou correções para vários problemas que causavam encerramento do jogo. A nota não detalha uma causa única. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Registre o local, a ação anterior e o código de erro da plataforma. Uma nova ocorrência deve ser analisada separadamente. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "crash",
+        "estabilidade",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "clima-sem-mudanca",
+      "tipo": "bug",
+      "titulo": "Clima sem mudança",
+      "resumo": "O clima podia permanecer igual por períodos prolongados.",
+      "corpo": "**Sintoma registrado.** O clima podia permanecer igual por períodos prolongados.\n\n**Correção comunicada.** O suporte informou que corrigiu a situação em que o clima não mudava durante longos períodos. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Registre quanto tempo o comportamento persistiu e se ele ocorreu em missão ou durante exploração livre. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "clima",
+        "mundo",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "chamadas-que-nao-iniciam",
+      "tipo": "bug",
+      "titulo": "Chamadas que não iniciam",
+      "resumo": "Telefonemas ligados à progressão ou a novas missões podiam deixar de ocorrer.",
+      "corpo": "**Sintoma registrado.** Telefonemas ligados à progressão ou a novas missões podiam deixar de ocorrer.\n\n**Correção comunicada.** A correção oficial abrange chamadas que não eram acionadas corretamente, inclusive algumas ligadas à história e ao desbloqueio de missões. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Anote o último objetivo concluído e a versão. Verifique as notas de suporte antes de atribuir a ausência de chamada a esse defeito. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "progressao",
+        "chamadas",
+        "historia",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "nivel-de-procurado-sem-reducao",
+      "tipo": "bug",
+      "titulo": "Nível de procurado sem redução",
+      "resumo": "O jogador podia ficar impossibilitado de perder o nível de procurado.",
+      "corpo": "**Sintoma registrado.** O jogador podia ficar impossibilitado de perder o nível de procurado.\n\n**Correção comunicada.** A Rockstar registrou uma correção para o problema. A nota não identifica todas as condições em que ele aparecia. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Se ocorrer novamente, registre a interface e a versão. Não assuma que uma gravação antiga represente o estado atual. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "interface",
+        "procurado",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "barra-de-levantamento-indisponivel-na-academia",
+      "tipo": "bug",
+      "titulo": "Barra de levantamento indisponível na academia",
+      "resumo": "A barra de levantamento podia ficar inutilizável na academia.",
+      "corpo": "**Sintoma registrado.** A barra de levantamento podia ficar inutilizável na academia.\n\n**Correção comunicada.** A nota oficial identifica uma correção para a impossibilidade de usar a barra na atividade da academia. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Registre a academia, o estado da atividade e a versão. A nota não fornece passos completos de reprodução. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "academia",
+        "atividade",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "bolsas-nao-entregues-por-parceiros",
+      "tipo": "bug",
+      "titulo": "Bolsas não entregues por parceiros",
+      "resumo": "Parceiros podiam deixar de entregar bolsas necessárias à venda a receptadores.",
+      "corpo": "**Sintoma registrado.** Parceiros podiam deixar de entregar bolsas necessárias à venda a receptadores.\n\n**Correção comunicada.** A atualização registra correção para a entrega das bolsas pelos parceiros. O suporte não informa que itens anteriores sejam restaurados. A nota foi publicada em 23 de novembro de 2026 e abrange PS5 e Xbox Series X|S.\n\n**Verificação editorial.** Registre o contexto da atividade e o estado da bolsa. Compare a versão instalada com a atualização citada. A resolução é comunicada pela Rockstar. Não houve teste independente nesta base.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "corrigido-segundo-rockstar",
+      "tags": [
+        "inventario",
+        "parceiros",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "atualizacao-de-23-de-novembro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "bug": {
+        "plataformas": [
+          "PS5",
+          "Xbox Series X|S"
+        ],
+        "versao_afetada": null,
+        "versao_corretiva": null,
+        "data_nota": "2026-11-23",
+        "solucao_temporaria_confirmada": null,
+        "reproducao_independente": false
+      },
+      "midias": []
+    },
+    {
+      "id": "misterio-do-malibu-club",
+      "tipo": "descoberta",
+      "titulo": "Mistério do Malibu Club",
+      "resumo": "Um guia comunitário relaciona o Malibu Club a referências de GTA: Vice City.",
+      "corpo": "GTA Series Videos publicou um guia sobre uma sequência no Malibu Club ligada a Kent Paul. O título do vídeo identifica uma camiseta de Tommy Vercetti como recompensa e apresenta o conjunto de cenas.\n\nA referência recupera elementos associados a GTA: Vice City. O vídeo é uma fonte comunitária e precisa de reprodução independente antes de se afirmar que os mesmos passos funcionam em toda versão.\n\nA sequência, os locais e a recompensa são spoilers de descoberta. A ficha mantém a solução detalhada fechada e remete ao guia original quando o visitante escolher revelá-la.",
+      "fontes": [
+        "Y04"
+      ],
+      "spoiler": 3,
+      "estado": "relato-comunitario",
+      "tags": [
+        "easter-egg",
+        "malibu-club",
+        "vice-city"
+      ],
+      "relacionados": [
+        "real-dimez"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "hotel-marbelle",
+      "tipo": "descoberta",
+      "titulo": "Hotel Marbelle",
+      "resumo": "O mapa comunitário registra uma atração de terror no hotel.",
+      "corpo": "A camada de easter eggs da GTABase registra o Haunted Marbelle Hotel. O registro menciona manequins, portas e efeitos sonoros ou de iluminação como parte da descoberta.\n\nA descrição vem de um mapa comunitário. Ela oferece uma pista verificável, mas não demonstra sozinha as condições de ativação. Para confirmar, registre a versão e uma captura autorizada da ocorrência.\n\nA localização e os sustos devem ficar ocultos até o visitante escolher abrir o detalhe. O mapa não deve apresentar o ponto como um evento obrigatório da história.",
+      "fontes": [
+        "G26"
+      ],
+      "spoiler": 2,
+      "estado": "relato-comunitario",
+      "tags": [
+        "easter-egg",
+        "misterio",
+        "hotel"
+      ],
+      "relacionados": [
+        "eventos-aleatorios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "caranguejo-gigante-no-laboratorio",
+      "tipo": "descoberta",
+      "titulo": "Caranguejo gigante no laboratório",
+      "resumo": "Um registro comunitário aponta uma surpresa em um laboratório de pesquisa.",
+      "corpo": "A GTABase inclui no mapa de easter eggs um caranguejo gigante associado a um laboratório na Baía de Watson. A descrição comunitária relaciona a criatura a experimentos realizados no local.\n\nA existência do registro não comprova uma explicação canônica sobre a criatura. Uma ficha verificada precisa distinguir o que aparece na cena e o que o guia interpreta.\n\nRevelar a localização e a aparência da surpresa elimina parte da descoberta. Mantenha ambos sob controle de spoiler e registre evidência própria ou autorizada antes de confirmar.",
+      "fontes": [
+        "G26"
+      ],
+      "spoiler": 3,
+      "estado": "relato-comunitario",
+      "tags": [
+        "easter-egg",
+        "misterio",
+        "laboratorio"
+      ],
+      "relacionados": [
+        "eventos-aleatorios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "cao-no-jet-ski",
+      "tipo": "descoberta",
+      "titulo": "Cão no jet ski",
+      "resumo": "Um vídeo indexado descreve um encontro com um cão no mar.",
+      "corpo": "O título publicado por GTA Series Videos descreve um cão que aparece em um jet ski durante uma situação no mar. A descrição do vídeo relata uma visita a um local associado ao animal.\n\nA data indexada é 18 de novembro de 2026, anterior ao lançamento comercial informado pela Rockstar. A origem da gravação não foi verificada nesta pesquisa. Por isso, o registro permanece em quarentena editorial e não deve ser incorporado ou promovido como descoberta validada.\n\nUma publicação futura exige evidência obtida após o lançamento por via autorizada. A descrição aqui identifica apenas a pauta que precisa de verificação.",
+      "fontes": [
+        "Y03",
+        "R09"
+      ],
+      "spoiler": 2,
+      "estado": "pendente",
+      "tags": [
+        "easter-egg",
+        "quarentena",
+        "transporte"
+      ],
+      "relacionados": [],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "referencia-cinematografica-no-mapa",
+      "tipo": "descoberta",
+      "titulo": "Referência cinematográfica no mapa",
+      "resumo": "Um registro comunitário associa uma cena à obra Scarface.",
+      "corpo": "A camada de easter eggs da GTABase aponta uma referência a Scarface em Ocean Beach. O guia descreve uma cena relacionada a três homens e um carro.\n\nA associação com o filme é a interpretação registrada pela fonte. Uma revisão editorial deve comparar o que acontece no jogo com a referência citada, sem reproduzir imagens ou diálogos do filme sem autorização.\n\nO lugar exato e a ação revelam a surpresa. A ficha deve separar a observação do comentário cultural e manter a localização sob aviso de spoiler.",
+      "fontes": [
+        "G26"
+      ],
+      "spoiler": 2,
+      "estado": "relato-comunitario",
+      "tags": [
+        "easter-egg",
+        "cinema",
+        "ocean-beach"
+      ],
+      "relacionados": [],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "codigo-de-dinheiro",
+      "tipo": "cheat",
+      "titulo": "Código de dinheiro",
+      "resumo": "O PowerPyx registra um código de dinheiro condicionado ao desbloqueio.",
+      "corpo": "O guia do PowerPyx lista uma combinação para receber 250 mil unidades da moeda do jogo. A lista informa que os códigos exigem concluir a história e cumprir os requisitos de desbloqueio.\n\n**PlayStation e Xbox, segundo o guia.** A sequência direcional publicada é cima, direita, baixo, esquerda, cima, esquerda, baixo, direita. O guia descreve a abertura do telefone e o uso dos botões de ombro correspondentes à plataforma antes da sequência.\n\nO uso de códigos desativa salvamento e troféus ou conquistas segundo a fonte. Essa combinação é documentada por um guia independente. Não houve teste local nesta base. Confira o requisito e a versão antes de usar.",
+      "fontes": [
+        "W02"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "cheat",
+        "dinheiro",
+        "desbloqueio"
+      ],
+      "relacionados": [
+        "codigos-e-efeitos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "codigos-e-efeitos",
+      "tipo": "cheat",
+      "titulo": "Códigos e efeitos",
+      "resumo": "Os códigos documentados pelo guia exigem atenção aos efeitos no progresso.",
+      "corpo": "O PowerPyx organiza códigos em categorias para personagem, combate, veículos, ambiente e filtros de tela. O guia informa que a lista de códigos fica no menu de progresso depois da história e que há requisitos individuais de desbloqueio.\n\nSegundo a mesma fonte, ativar códigos desativa o salvamento e a obtenção de troféus ou conquistas durante a sessão. A informação deve aparecer antes da exibição de uma combinação.\n\nUma ficha de código registra efeito, sequência, plataforma, requisito e origem. A lista completa muda com revisões do guia. Combinações não testadas não devem ser apresentadas como confirmadas pela Rockstar.",
+      "fontes": [
+        "W02",
+        "W03"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "cheat",
+        "progresso"
+      ],
+      "relacionados": [
+        "codigo-de-dinheiro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "descobertas-submarinas",
+      "tipo": "colecionavel",
+      "titulo": "Descobertas submarinas",
+      "resumo": "O guia registra locais submersos e os distingue das tarefas de Kenton.",
+      "corpo": "O PowerPyx lista 33 descobertas submarinas. Seu checklist de 100% indica todas as 33 nessa categoria. As tarefas de Kenton possuem uma categoria própria e não devem ser somadas automaticamente ao mesmo total.\n\nO jogador pode acompanhar cada local por uma marcação pessoal. Uma ficha completa precisa identificar o local, a evidência e se a descoberta pertence a uma tarefa ou à exploração livre.\n\nO total é o registrado pelo guia consultado. As coordenadas e a descrição de cada objeto devem ser reveladas individualmente para preservar a surpresa.",
+      "fontes": [
+        "W07",
+        "W04",
+        "W12"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "colecionaveis",
+        "mergulho",
+        "exploracao"
+      ],
+      "relacionados": [
+        "search-the-dive-sites",
+        "conclusao-de-100"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "flamingos-de-cocaina",
+      "tipo": "colecionavel",
+      "titulo": "Flamingos de cocaína",
+      "resumo": "O PowerPyx registra 125 flamingos e uma meta parcial de conclusão.",
+      "corpo": "O guia lista 125 flamingos de cocaína distribuídos pelo jogo. Para o checklist de 100%, a meta indicada é destruir 100. Portanto, atingir esse requisito e encontrar todos os exemplares são objetivos diferentes.\n\nO rastreador pode manter duas contagens, uma para a meta e outra para a coleção completa. Cada ponto deve trazer a fonte da localização e um estado de descoberta pessoal.\n\nOs nomes e as posições de cada exemplar revelam parte da exploração. Abra a lista de locais somente quando quiser consultar um ponto específico.",
+      "fontes": [
+        "W06",
+        "W04"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "colecionaveis",
+        "flamingos",
+        "progresso"
+      ],
+      "relacionados": [
+        "conclusao-de-100"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "pontos-de-referencia-e-waink",
+      "tipo": "colecionavel",
+      "titulo": "Pontos de referência e WAiNK",
+      "resumo": "O aplicativo WAiNK registra locais que podem contar para o progresso.",
+      "corpo": "O guia do PowerPyx apresenta os pontos de referência como uma das categorias de escaneamento do WAiNK. O checklist maior exige uma quantidade de locais escaneados, sem exigir toda a coleção de cada categoria.\n\nA lista de pontos de referência é uma referência para quem deseja completar a coleção. O registro deve guardar a categoria do local, seu nome e a evidência da marcação.\n\nA posição exata de um ponto pode ser revelada sob demanda. Evite tratar a visita ao local como escaneamento concluído sem conferir o registro do jogo.",
+      "fontes": [
+        "W11",
+        "W04",
+        "W05"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "colecionaveis",
+        "mapa",
+        "waink"
+      ],
+      "relacionados": [
+        "veiculos-escaneados",
+        "conclusao-de-100"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "veiculos-escaneados",
+      "tipo": "colecionavel",
+      "titulo": "Veículos escaneados",
+      "resumo": "A contagem de modelos-base é distinta das variantes de destaque.",
+      "corpo": "O PowerPyx informa uma meta de 200 modelos-base escaneados para a conclusão de 100%. O guia diferencia modelos-base e veículos de destaque. As quantidades descritas correspondem ao catálogo usado pelo autor.\n\nPara registrar um veículo, guarde o nome exibido no jogo e se ele conta como modelo-base ou variante. A mesma aparência em dois lugares não deve gerar duas entradas de modelo.\n\nConsulte o checklist de progresso quando houver divergência com o catálogo. Atualizações podem alterar a maneira como um guia agrupa variantes.",
+      "fontes": [
+        "W09",
+        "W04",
+        "G06"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "colecionaveis",
+        "veiculos",
+        "waink"
+      ],
+      "relacionados": [
+        "veiculos-e-variantes"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "estudo-de-animais",
+      "tipo": "colecionavel",
+      "titulo": "Estudo de animais",
+      "resumo": "O estudo de animais é acompanhado separadamente da caça.",
+      "corpo": "O guia do PowerPyx informa que observar animais com binóculos permite estudá-los para o catálogo. O checklist registra uma meta de 100 animais estudados, de um conjunto de 255 descrito pelo guia.\n\nA observação e a caça são categorias distintas. Para acompanhar a coleção, registre a espécie confirmada e o estado mostrado no progresso.\n\nUma espécie registrada em determinada área não está garantida em toda visita. Locais e horários precisam de observação específica antes de formar uma rota.",
+      "fontes": [
+        "W09",
+        "W04",
+        "G02"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "colecionaveis",
+        "animais",
+        "natureza"
+      ],
+      "relacionados": [
+        "pesca-e-observacao-de-animais"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "conclusao-de-100",
+      "tipo": "guia",
+      "titulo": "Conclusão de 100%",
+      "resumo": "O checklist de 100% reúne metas selecionadas de história e exploração.",
+      "corpo": "O PowerPyx descreve um checklist acessível após concluir a história, pelo menu de progresso. Ações realizadas durante a campanha já podem contar antes de o checklist ficar visível.\n\nA lista reúne história, tarefas, exploração, atividades e descobertas. Algumas metas exigem apenas parte dos locais existentes. Por exemplo, o guia registra 100 de 125 flamingos e 200 de 277 modelos-base escaneados.\n\nO rastreador deve separar o requisito do checklist da coleção completa. Registre a fonte e a data de cada meta, pois uma revisão do guia pode alterar os números.",
+      "fontes": [
+        "W04",
+        "W05",
+        "W06",
+        "W09"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "progresso",
+        "cem-por-cento",
+        "guia"
+      ],
+      "relacionados": [
+        "flamingos-de-cocaina",
+        "veiculos-escaneados",
+        "estudo-de-animais"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "trofeus-e-conquistas",
+      "tipo": "guia",
+      "titulo": "Troféus e conquistas",
+      "resumo": "O guia consultado descreve uma lista de conquistas offline.",
+      "corpo": "O PowerPyx registra 55 troféus offline na versão PlayStation e nenhum troféu online em seu roteiro. A lista inclui uma platina, dois troféus de ouro, seis de prata e 46 de bronze.\n\nA conclusão de 100% aparece associada ao troféu ou conquista A Long Road no guia. Alguns objetivos exigem tipos específicos de atividade e não correspondem a encontrar cada item do jogo.\n\nConfira a lista da sua plataforma antes de marcar o objetivo. O uso de códigos pode desativar a obtenção de troféus ou conquistas, segundo o guia de cheats.",
+      "fontes": [
+        "W03",
+        "W04",
+        "W02"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "trofeus",
+        "conquistas",
+        "progresso"
+      ],
+      "relacionados": [
+        "conclusao-de-100",
+        "codigos-e-efeitos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "desafios-de-leonida",
+      "tipo": "guia",
+      "titulo": "Desafios de Leonida",
+      "resumo": "O checklist diferencia desafios concluídos e conclusão geral.",
+      "corpo": "O PowerPyx informa que completar 50 desafios desbloqueia One Last Thing e que 70 dos 80 entram no checklist de 100%. Esses números descrevem objetivos diferentes.\n\nOs desafios abrangem categorias de exploração e atividades. Para acompanhar o progresso, registre cada desafio pelo nome e pelo estado apresentado no menu.\n\nO guia de desafios inclui categorias que se conectam a outras fichas. Use essas relações para evitar contar o mesmo objetivo duas vezes.",
+      "fontes": [
+        "W08",
+        "W04"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "desafios",
+        "progresso",
+        "guia"
+      ],
+      "relacionados": [
+        "conclusao-de-100",
+        "corridas-e-desafios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "conjuntos-de-kenton",
+      "tipo": "guia",
+      "titulo": "Conjuntos de Kenton",
+      "resumo": "As buscas de Kenton possuem metas próprias de conclusão.",
+      "corpo": "O guia do PowerPyx descreve sete conjuntos associados às tarefas de Kenton. A meta de 100% informada pelo guia exige cinco desses sete conjuntos.\n\nA sequência envolve buscas de tesouros em locais de mergulho e retornos a Kenton. O guia também informa períodos em que o contato fica temporariamente indisponível durante a história.\n\nPara acompanhar o progresso, registre cada conjunto concluído e mantenha separadas as descobertas submarinas livres. Consulte os mapas detalhados apenas se quiser revelar os locais.",
+      "fontes": [
+        "W12",
+        "W04",
+        "G18"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "guia",
+        "mergulho",
+        "kenton-rees",
+        "progresso"
+      ],
+      "relacionados": [
+        "search-the-dive-sites",
+        "kenton-rees"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "tarefas-que-podem-ser-perdidas",
+      "tipo": "guia",
+      "titulo": "Tarefas que podem ser perdidas",
+      "resumo": "O avanço da história pode encerrar algumas tarefas opcionais.",
+      "corpo": "A GTABase identifica tarefas de Shirley como indisponíveis após o início de Tourist Trap. Entre elas estão Get Shirley's Rum e Steal the Scooter.\n\nEsse tipo de aviso precisa indicar o ponto de corte e a fonte. A lista não significa que toda tarefa opcional seja perdível. O próprio guia distingue missões que retornam ou continuam acessíveis depois.\n\nAntes de avançar, consulte o marcador de missão e, se desejar preservar o estado, use os recursos de salvamento disponíveis na plataforma. Não há garantia de recuperar uma tarefa perdida no mesmo arquivo.",
+      "fontes": [
+        "G16",
+        "G17",
+        "G14",
+        "G21",
+        "G11"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "guia",
+        "missivel",
+        "progressao"
+      ],
+      "relacionados": [
+        "tourist-trap",
+        "shirley"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "corridas-e-saltos-de-manobra",
+      "tipo": "guia",
+      "titulo": "Corridas e saltos de manobra",
+      "resumo": "Corridas, desafios de corrida e saltos são categorias diferentes.",
+      "corpo": "O checklist do PowerPyx informa metas próprias para corridas, desafios de corrida e manobras. O mapa da GTABase mantém uma camada de saltos, com locais marcados por categoria.\n\nUma marcação de salto indica um ponto do mapa. A conclusão precisa ser confirmada na interface de progresso. O guia comunitário também distingue a execução da manobra dos desafios extras exibidos no marcador.\n\nRegistre o local e o objetivo específico antes de atualizar o rastreador. A contagem de corridas não deve substituir a contagem de saltos.",
+      "fontes": [
+        "W04",
+        "G27",
+        "G02"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "guia",
+        "corridas",
+        "mapa",
+        "manobras"
+      ],
+      "relacionados": [
+        "corridas-e-desafios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "gta-vi-chega-ao-ps5-e-xbox-series-x-s",
+      "tipo": "noticia",
+      "titulo": "GTA VI chega ao PS5 e Xbox Series X|S",
+      "resumo": "A Rockstar anunciou a disponibilidade mundial em 19 de novembro de 2026.",
+      "corpo": "Grand Theft Auto VI foi lançado em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, de acordo com o anúncio da Rockstar. A página oficial identifica essas plataformas e apresenta a sinopse de Jason e Lucia.\n\nA edição padrão e a Ultimate Edition possuem condições próprias. Os detalhes de cada versão estão no suporte da Rockstar. A página da PlayStation descreve o jogo como uma experiência para um jogador.\n\nEsta nota registra o lançamento anunciado. Uma versão de PC ou um modo multiplayer de GTA VI não foram confirmados nas páginas consultadas. Qualquer anúncio posterior exige nova revisão.",
+      "fontes": [
+        "R09",
+        "R01",
+        "R16",
+        "P02"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "noticia",
+        "lancamento",
+        "plataforma"
+      ],
+      "relacionados": [
+        "edicoes-e-plataformas"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "publicado_em": "2026-11-19",
+      "midias": []
+    },
+    {
+      "id": "atualizacao-de-23-de-novembro",
+      "tipo": "noticia",
+      "titulo": "Atualização de 23 de novembro",
+      "resumo": "As notas oficiais registram correções para salvamento, progressão e estabilidade.",
+      "corpo": "O suporte da Rockstar atualizou as notas de lançamento em 23 de novembro de 2026. A lista registra correções para encerramentos do jogo, clima sem mudança, salvamento automático e chamadas que deixavam de ocorrer.\n\nTambém constam problemas envolvendo o nível de procurado, a barra de levantamento da academia e a entrega de bolsas por parceiros. As notas abrangem PS5 e Xbox Series X|S.\n\nO comunicado não fornece um número único de versão nessa página. Uma ocorrência posterior precisa ser conferida na versão instalada antes de ser considerada regressão.",
+      "fontes": [
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "noticia",
+        "patch",
+        "bug",
+        "atualizacao"
+      ],
+      "relacionados": [
+        "falha-de-salvamento-automatico",
+        "chamadas-que-nao-iniciam",
+        "travamentos-do-jogo"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "publicado_em": "2026-11-23",
+      "midias": []
+    },
+    {
+      "id": "the-album-recebe-edicao-deluxe",
+      "tipo": "noticia",
+      "titulo": "The Album recebe edição Deluxe",
+      "resumo": "A edição Deluxe acrescenta 23 faixas à coletânea anunciada pela Rockstar.",
+      "corpo": "Em 23 de novembro de 2026, a Rockstar anunciou a disponibilidade de Grand Theft Auto VI: The Album (Deluxe Edition) nos principais serviços de música. A edição inclui 23 faixas bônus.\n\nO anúncio cita contribuições de artistas como Denzel Curry, HEALTH e Real Dimez com Sexyy Red. A lista completa e os links de audição estão na seção oficial de música.\n\nO álbum é um lançamento musical associado ao jogo. Para publicar áudio no portal, consulte as condições dos titulares. O anúncio de disponibilidade não concede licença de reprodução.",
+      "fontes": [
+        "R28",
+        "R15"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "noticia",
+        "musica",
+        "album"
+      ],
+      "relacionados": [
+        "trilha-sonora-de-leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "publicado_em": "2026-11-23",
+      "midias": []
+    },
+    {
+      "id": "original-score-de-justice",
+      "tipo": "noticia",
+      "titulo": "Original Score de Justice",
+      "resumo": "A trilha original de Justice recebeu lançamento em 11 de dezembro.",
+      "corpo": "A Rockstar anunciou em 11 de dezembro de 2026 o lançamento de Grand Theft Auto VI: Original Score, composta por Justice. A publicação informa 51 faixas no total.\n\nA página de música distingue a trilha original das estações de rádio e do álbum de artistas. São formas diferentes de acompanhar a identidade sonora de Leonida.\n\nO anúncio direciona aos serviços de música. O portal pode apresentar a notícia e seus créditos com links oficiais. Trechos de áudio, capas e arquivos exigem verificação própria de direitos.",
+      "fontes": [
+        "R23",
+        "R15"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "noticia",
+        "musica",
+        "justice",
+        "trilha"
+      ],
+      "relacionados": [
+        "trilha-sonora-de-leonida"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "publicado_em": "2026-12-11",
+      "midias": []
+    },
+    {
+      "id": "edicoes-e-plataformas",
+      "tipo": "guia",
+      "titulo": "Edições e plataformas",
+      "resumo": "O lançamento oficial cobre PS5 e Xbox Series X|S, com edições distintas.",
+      "corpo": "A Rockstar identifica PlayStation 5 e Xbox Series X|S como plataformas do lançamento. A página de suporte reúne diferenças entre edições e versões. A loja da PlayStation descreve a experiência como single-player.\n\nA Ultimate Edition oferece uma coleção adicional de itens ligados à história. A disponibilidade dos itens depende das condições da edição. O suporte também descreve o upgrade para quem possui a edição padrão.\n\nNas páginas consultadas, não há anúncio confirmado de versão para PC ou de multiplayer de GTA VI. Rumores sobre essas modalidades exigem confirmação própria. A disponibilidade de serviços de outras versões da série não confirma sua presença neste jogo.",
+      "fontes": [
+        "R01",
+        "R16",
+        "R17",
+        "R24",
+        "P02"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "edicao",
+        "plataforma",
+        "single-player"
+      ],
+      "relacionados": [
+        "itens-da-ultimate-edition"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "como-acompanhar-o-salvamento",
+      "tipo": "guia",
+      "titulo": "Como acompanhar o salvamento",
+      "resumo": "O histórico do problema de autosave ajuda a interpretar falhas de progresso.",
+      "corpo": "O suporte informa que uma correção de 23 de novembro tratou falhas do salvamento automático. Isso não garante que um arquivo perdido possa ser recuperado. Antes de investigar, anote o momento do último progresso que apareceu ao carregar.\n\nO guia da GTABase descreve um espaço de salvamento automático e 15 espaços manuais. A disponibilidade e o procedimento devem ser conferidos na versão em uso. Um salvamento manual separado pode ajudar a preservar um ponto anterior.\n\nPara comparar relatos, registre plataforma, versão, tipo de salvamento e resultado ao recarregar. Consulte as opções de backup da plataforma antes de apagar ou substituir dados.",
+      "fontes": [
+        "G28",
+        "G11",
+        "R10"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "guia",
+        "salvamento",
+        "suporte",
+        "progresso"
+      ],
+      "relacionados": [
+        "falha-de-salvamento-automatico",
+        "salvamento-e-progresso"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "trilha-sonora-de-leonida",
+      "tipo": "guia",
+      "titulo": "Trilha sonora de Leonida",
+      "resumo": "Rádios, podcasts, álbum e trilha original compõem a apresentação musical.",
+      "corpo": "A Rockstar apresenta estações de rádio e podcasts que Jason e Lucia podem ouvir em veículos ou, com fones conectados ao telefone, enquanto caminham. A página de música organiza estações e lançamentos oficiais.\n\nFlash FM aparece como uma estação associada à música pop. Back Country Radio é apresentada em uma página própria. A programação e seus créditos devem ser consultados na fonte oficial de cada estação.\n\nThe Album reúne músicas de artistas, enquanto Original Score reúne a trilha composta por Justice. Para explorar sem reproduzir faixas, use os links oficiais e identifique cada lançamento com seus créditos.",
+      "fontes": [
+        "R15",
+        "R22",
+        "R23",
+        "R25",
+        "R26",
+        "R28"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "musica",
+        "radio",
+        "podcasts",
+        "trilha"
+      ],
+      "relacionados": [
+        "original-score-de-justice",
+        "the-album-recebe-edicao-deluxe"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "mapa-de-leonida",
+      "tipo": "guia",
+      "titulo": "Mapa de Leonida",
+      "resumo": "O mapa oficial situa o estado e mapas comunitários acrescentam camadas de pontos.",
+      "corpo": "A Rockstar disponibiliza um mapa de Leonida no hub de artes e arquivos. Ele é uma referência para a apresentação geral do estado. A GTABase mantém um mapa comunitário com filtros para atividades e descobertas.\n\nUma marcação comunitária pode descrever um evento, um veículo ou um colecionável. Ao usar a localização, confira o nome da categoria e a descrição do ponto. Alguns eventos dependem de condições que a posição isolada não informa.\n\nPara explorar sem revelar soluções, mantenha as camadas de descobertas fechadas. O mapa editorial pode abrir um marcador sob escolha e guardar a fonte de cada ponto.",
+      "fontes": [
+        "R14",
+        "G12",
+        "G19",
+        "G26"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "guia",
+        "mapa",
+        "exploracao"
+      ],
+      "relacionados": [
+        "leonida",
+        "eventos-aleatorios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": [
+        "mapa-oficial"
+      ]
+    },
+    {
+      "id": "como-ler-uma-ficha-de-descoberta",
+      "tipo": "guia",
+      "titulo": "Como ler uma ficha de descoberta",
+      "resumo": "Uma descoberta precisa separar o que foi observado da interpretação.",
+      "corpo": "O mapa de easter eggs da GTABase reúne registros comunitários. Esses registros podem indicar uma cena, um lugar ou uma referência cultural. A presença de uma marcação não demonstra por si só que toda explicação associada foi confirmada.\n\nPara conferir uma descoberta, compare o local e a versão com uma evidência autorizada. Registre o que a cena mostra antes de descrever a teoria sobre sua origem. Guarde divergências entre fontes.\n\nUma ficha de descoberta pode ocultar o nome do objeto, o marcador e a imagem até o visitante escolher revelar o conteúdo.",
+      "fontes": [
+        "G26",
+        "Y04",
+        "R18"
+      ],
+      "spoiler": 0,
+      "estado": "documentado",
+      "tags": [
+        "guia",
+        "easter-egg",
+        "evidencias"
+      ],
+      "relacionados": [
+        "misterio-do-malibu-club"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "a-apresentacao-um-olhar-estendido",
+      "tipo": "noticia",
+      "titulo": "A apresentação Um Olhar Estendido",
+      "resumo": "A Rockstar publicou uma apresentação estendida capturada no PS5.",
+      "corpo": "A apresentação Grand Theft Auto VI: An Extended Look foi publicada em 27 de agosto de 2026. A Rockstar informa que as imagens foram capturadas inteiramente no jogo em um PlayStation 5.\n\nO índice oficial de vídeos reúne a apresentação, o trailer de lançamento e os trailers anteriores. A duração exibida para a apresentação é de 26 minutos e 48 segundos.\n\nUma captura oficial em PS5 serve como referência visual para essa plataforma. Ela não demonstra, sozinha, o desempenho ou a qualidade de imagem de todas as outras versões.",
+      "fontes": [
+        "R29",
+        "R20"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "noticia",
+        "video",
+        "ps5",
+        "gameplay"
+      ],
+      "relacionados": [
+        "trailer-2"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "publicado_em": "2026-08-27",
+      "midias": []
+    },
+    {
+      "id": "trailer-2",
+      "tipo": "guia",
+      "titulo": "Trailer 2",
+      "resumo": "O segundo trailer apresenta o ponto de partida da história do casal.",
+      "corpo": "Publicado em 6 de maio de 2025, o segundo trailer acompanha a apresentação de Jason e Lucia. A sinopse oficial situa os dois diante de um trabalho que dá errado e de uma conspiração espalhada por Leonida.\n\nO vídeo funciona como referência promocional para o tom narrativo. Cenas de trailer não devem ser tratadas automaticamente como prova de uma mecânica reproduzível ou da ordem final dos acontecimentos.\n\nPara assistir sem sair do portal, use apenas um player autorizado quando disponível. A reprodução e os direitos de imagens e música permanecem sujeitos aos titulares.",
+      "fontes": [
+        "R19",
+        "R27",
+        "R18"
+      ],
+      "spoiler": 0,
+      "estado": "oficial",
+      "tags": [
+        "video",
+        "trailer",
+        "historia"
+      ],
+      "relacionados": [
+        "a-historia-de-jason-e-lucia"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "publicado_em": "2025-05-06",
+      "midias": []
+    },
+    {
+      "id": "skunk-ape-em-grassrivers",
+      "tipo": "descoberta",
+      "titulo": "Skunk Ape em Grassrivers",
+      "resumo": "Um guia comunitário registra uma busca pelo Skunk Ape nos pântanos.",
+      "corpo": "A GTABase descreve uma descoberta ligada à criatura chamada Skunk Ape em Grassrivers. O guia associa a busca ao personagem Kirk e a uma atividade noturna na região.\n\nO registro é uma referência comunitária. A base não reproduziu o encontro. A história sobre a criatura deve ser separada do que a cena efetivamente mostra.\n\nA localização, os requisitos e o resultado revelam a surpresa. Consulte a fonte somente depois de abrir o aviso de spoiler.",
+      "fontes": [
+        "G35"
+      ],
+      "spoiler": 3,
+      "estado": "relato-comunitario",
+      "tags": [
+        "easter-egg",
+        "misterio",
+        "grassrivers"
+      ],
+      "relacionados": [
+        "grassrivers"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "ocean-beach",
+      "tipo": "missao",
+      "titulo": "Ocean Beach",
+      "resumo": "Uma missão de história situa parte da trama na área de Vice Beach.",
+      "corpo": "O guia da GTABase situa o início da missão Ocean Beach no Y Hotel, na área de Vice Beach. A ficha conecta o local à busca de uma nova situação para os protagonistas.\n\nA missão envolve contatos ligados à suíte do hotel. O guia descreve a apresentação de Santino e de Abraham Gonzalez como parte do contexto narrativo.\n\nA posição exata, os contatos e os acontecimentos do hotel são spoilers de história. Consulte o guia completo para acompanhar as etapas sem misturar esta missão com as tarefas opcionais.",
+      "fontes": [
+        "G32"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "historia",
+        "vice-city",
+        "hotel"
+      ],
+      "relacionados": [
+        "a-historia-de-jason-e-lucia",
+        "vice-city"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "estilos-descobertos",
+      "tipo": "colecionavel",
+      "titulo": "Estilos descobertos",
+      "resumo": "O checklist agrupa descobertas de roupas, tatuagens e relógios.",
+      "corpo": "O checklist do PowerPyx reúne estilos descobertos em uma categoria de progresso. O guia discrimina estilos de revistas de Jason e Lucia, tatuagens de revistas e relógios de luxo.\n\nA meta indicada é 70 de 79 descobertas. O número corresponde à classificação do guia consultado. Os componentes devem ser registrados separadamente para evitar contar duas vezes o mesmo item.\n\nEncontrar uma referência de estilo e vestir uma peça podem representar estados distintos. Confira a interface de progresso antes de marcar a descoberta.",
+      "fontes": [
+        "W04",
+        "W05",
+        "G08"
+      ],
+      "spoiler": 1,
+      "estado": "documentado",
+      "tags": [
+        "colecionaveis",
+        "roupas",
+        "personalizacao"
+      ],
+      "relacionados": [
+        "mudanca-de-roupa-e-aparencia",
+        "conclusao-de-100"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "mattia-tauro",
+      "tipo": "personagem",
+      "titulo": "Mattia Tauro",
+      "resumo": "Mattia oferece um trabalho a Jason e Lucia.",
+      "corpo": "Na missão Tourist Trap, a GTABase identifica Mattia como a pessoa que apresenta um serviço a Jason e Lucia. A proposta marca uma mudança de rumo para os protagonistas.\n\nO guia de personagens liga Mattia a Katerina Rosselli, conhecida como Kat. A relação entre os dois ajuda a situar o contato no círculo de Lucia. Detalhes sobre o serviço e seus resultados devem permanecer na ficha da missão.\n\nO perfil depende de documentação comunitária e revela relações da campanha.",
+      "fontes": [
+        "G36",
+        "G38",
+        "G14"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "historia",
+        "mattia-tauro"
+      ],
+      "relacionados": [
+        "tourist-trap",
+        "katerina-rosselli"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "katerina-rosselli",
+      "tipo": "personagem",
+      "titulo": "Katerina Rosselli",
+      "resumo": "Kat é apresentada como antiga companheira de cela de Lucia.",
+      "corpo": "A GTABase identifica Katerina Rosselli, chamada Kat, como antiga companheira de cela de Lucia. O guia também a relaciona a Mattia Tauro.\n\nEssas conexões ajudam a situar o círculo de conhecidos de Lucia. A ficha não atribui à personagem participação em acontecimentos além dos documentados pela fonte.\n\nOs detalhes de seu relacionamento pertencem à progressão narrativa. Mantenha a biografia fechada para quem ainda não quer conhecer contatos posteriores.",
+      "fontes": [
+        "G38"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "kat",
+        "lucia-caminos"
+      ],
+      "relacionados": [
+        "lucia-caminos",
+        "mattia-tauro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "moses",
+      "tipo": "personagem",
+      "titulo": "Moses",
+      "resumo": "Moses aparece em uma missão de história de Lucia.",
+      "corpo": "O guia da GTABase apresenta Moses como personagem que oferece uma missão a Lucia no segundo capítulo. O contato está ligado ao registro de um veículo na sequência descrita pelo guia.\n\nA ficha de missão leva o mesmo nome do personagem. Isso exige cuidado na navegação, pois o título pode indicar tanto a pessoa quanto o episódio da campanha.\n\nA disponibilidade e os acontecimentos da missão devem ser consultados com o aviso de spoiler. A fonte comunitária sustenta a relação descrita.",
+      "fontes": [
+        "G37"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "historia",
+        "lucia-caminos",
+        "veiculos"
+      ],
+      "relacionados": [
+        "lucia-caminos"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "giorgio-gallo",
+      "tipo": "personagem",
+      "titulo": "Giorgio Gallo",
+      "resumo": "Giorgio é associado aos negócios de transporte marítimo de Vice City.",
+      "corpo": "A GTABase descreve Giorgio Gallo como herdeiro da empresa de navegação Bilgeco e empresário de transporte marítimo em Vice City. O guia o identifica como chefe de Mattia Tauro.\n\nA relação estabelece uma conexão entre os negócios da cidade e os contatos encontrados na campanha. Os detalhes sobre a influência de Giorgio devem ser ligados às cenas documentadas.\n\nA informação vem de um guia comunitário. A ficha preserva os nomes originais até que uma tradução oficial seja conferida.",
+      "fontes": [
+        "G39"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "vice-city",
+        "negocios"
+      ],
+      "relacionados": [
+        "mattia-tauro"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "burim",
+      "tipo": "personagem",
+      "titulo": "Burim",
+      "resumo": "O guia associa Burim ao círculo de Mattia e Kat.",
+      "corpo": "A GTABase descreve Burim como integrante do grupo ligado a Mattia Tauro. O perfil atribui a ele a tarefa de acompanhar Mattia e Kat.\n\nA relação permite identificar o personagem dentro do núcleo de contatos dos protagonistas. A fonte inclui outras informações sobre sua afiliação, que devem ser verificadas antes de receber uma biografia mais extensa.\n\nA ficha preserva a ligação com Mattia e Katerina sob aviso de progressão.",
+      "fontes": [
+        "G40"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "mattia-tauro",
+        "kat"
+      ],
+      "relacionados": [
+        "mattia-tauro",
+        "katerina-rosselli"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "billy",
+      "tipo": "personagem",
+      "titulo": "Billy",
+      "resumo": "Billy e sua equipe aparecem em uma atividade de corrida de terra.",
+      "corpo": "A GTABase relaciona Billy ao encontro com Jason e Lucia em Thrillbillies. O guia descreve uma apresentação ligada a uma corrida de terra.\n\nA aparição conecta o personagem às atividades de veículos e à progressão dos protagonistas. O guia também relaciona a chegada ao local a uma indicação de Wyman.\n\nA ficha protege os acontecimentos específicos do encontro. Uma biografia além dessas relações exige consulta à documentação dedicada ao personagem.",
+      "fontes": [
+        "G41"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "corridas",
+        "historia"
+      ],
+      "relacionados": [
+        "corridas-e-desafios"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    },
+    {
+      "id": "wyman",
+      "tipo": "personagem",
+      "titulo": "Wyman",
+      "resumo": "Wyman aparece ligado a um encontro que leva os protagonistas a Billy.",
+      "corpo": "O perfil de Billy na GTABase menciona Wyman como contato que indica um clube a Jason e Lucia em Coffee Break. A indicação antecede o encontro com Billy descrito no guia.\n\nEssa relação situa Wyman na cadeia de contatos do casal. Para acompanhar a sequência, diferencie o papel de indicação do encontro posterior.\n\nA fonte usada aqui não sustenta uma biografia completa de Wyman. Outros fatos sobre sua trajetória permanecem pendentes de revisão.",
+      "fontes": [
+        "G41"
+      ],
+      "spoiler": 2,
+      "estado": "documentado",
+      "tags": [
+        "personagem",
+        "historia",
+        "contato"
+      ],
+      "relacionados": [
+        "billy"
+      ],
+      "nota_editorial": "",
+      "consultado_em": "2026-12-19",
+      "versao": null,
+      "midias": []
+    }
+  ],
+  "referencias_visuais": [
+    {
+      "id": "retrato-1",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Jason Duval",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "jason-duval"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-2",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Lucia Caminos",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "lucia-caminos"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-3",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Cal Hampton",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "cal-hampton"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-4",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Boobie Ike",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "boobie-ike"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-5",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Dre'Quan Priest",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "dre-quan-priest"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-6",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Real Dimez",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "real-dimez"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-7",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Raul Bautista",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "raul-bautista"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "retrato-8",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação oficial — Brian Heder",
+      "fonte": "R02",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "brian-heder"
+      ],
+      "nota": "Localizar a imagem na seção do personagem. URL direta do arquivo e direitos de republicação não verificados."
+    },
+    {
+      "id": "regiao-1",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação regional — Vice City",
+      "fonte": "R03",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida/vice-city",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "vice-city"
+      ],
+      "nota": "Referência para seleção de arte regional. Conferir arquivo e autorização de uso."
+    },
+    {
+      "id": "regiao-2",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação regional — Leonida Keys",
+      "fonte": "R04",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida/leonida-keys",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "leonida-keys"
+      ],
+      "nota": "Referência para seleção de arte regional. Conferir arquivo e autorização de uso."
+    },
+    {
+      "id": "regiao-3",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação regional — Grassrivers",
+      "fonte": "R05",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida/grassrivers",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "grassrivers"
+      ],
+      "nota": "Referência para seleção de arte regional. Conferir arquivo e autorização de uso."
+    },
+    {
+      "id": "regiao-4",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação regional — Port Gellhorn",
+      "fonte": "R06",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida/port-gellhorn",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "port-gellhorn"
+      ],
+      "nota": "Referência para seleção de arte regional. Conferir arquivo e autorização de uso."
+    },
+    {
+      "id": "regiao-5",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação regional — Ambrosia",
+      "fonte": "R07",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida/ambrosia",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "ambrosia"
+      ],
+      "nota": "Referência para seleção de arte regional. Conferir arquivo e autorização de uso."
+    },
+    {
+      "id": "regiao-6",
+      "tipo": "referencia-visual",
+      "titulo": "Apresentação regional — Mount Kalaga",
+      "fonte": "R08",
+      "url_pagina": "https://www.rockstargames.com/VI/only-in-leonida/kalaga",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "mount-kalaga"
+      ],
+      "nota": "Referência para seleção de arte regional. Conferir arquivo e autorização de uso."
+    },
+    {
+      "id": "mapa-oficial",
+      "tipo": "referencia-visual",
+      "titulo": "Mapa de Leonida",
+      "fonte": "R14",
+      "url_pagina": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "leonida",
+        "mapa-de-leonida"
+      ],
+      "nota": "O hub disponibiliza materiais oficiais. Créditos não substituem licença."
+    },
+    {
+      "id": "rooftop",
+      "tipo": "referencia-visual",
+      "titulo": "Jason and Lucia Rooftop",
+      "fonte": "R14",
+      "url_pagina": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "jason-duval",
+        "lucia-caminos"
+      ],
+      "nota": "O hub disponibiliza materiais oficiais. Créditos não substituem licença."
+    },
+    {
+      "id": "robbery",
+      "tipo": "referencia-visual",
+      "titulo": "Jason and Lucia Robbery",
+      "fonte": "R14",
+      "url_pagina": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "a-historia-de-jason-e-lucia"
+      ],
+      "nota": "O hub disponibiliza materiais oficiais. Créditos não substituem licença."
+    },
+    {
+      "id": "galeria",
+      "tipo": "referencia-visual",
+      "titulo": "The Launch Gallery",
+      "fonte": "R13",
+      "url_pagina": "https://www.rockstargames.com/VI/media/screenshots",
+      "url_arquivo": null,
+      "credito": "Rockstar Games",
+      "licenca_reutilizacao": "não verificada",
+      "autorizacao": "avaliar uso e obter autorização quando necessária",
+      "spoiler": 0,
+      "registros": [
+        "leonida"
+      ],
+      "nota": "O hub disponibiliza materiais oficiais. Créditos não substituem licença."
+    }
+  ],
+  "videos": [
+    {
+      "id": "trailer-1",
+      "titulo": "Grand Theft Auto VI Trailer 1",
+      "canal": "Rockstar Games",
+      "fonte": "Y01",
+      "publicado_em": "2023-12-04",
+      "duracao_oficial": "1:31",
+      "trecho": null,
+      "descricao": "Primeiro trailer oficial, referência da apresentação inicial do universo.",
+      "spoiler": 0,
+      "estado": "referencia-oficial",
+      "url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+      "incorporacao": null,
+      "direitos": "Titular do vídeo e demais titulares mantêm direitos. Verificar incorporação na plataforma.",
+      "timecodes_verificados": []
+    },
+    {
+      "id": "trailer-lancamento",
+      "titulo": "Grand Theft Auto VI Launch Trailer",
+      "canal": "Rockstar Games",
+      "fonte": "Y02",
+      "publicado_em": "2026-10-15",
+      "duracao_oficial": "1:29",
+      "trecho": null,
+      "descricao": "Trailer de lançamento. A Rockstar identifica a captura em PS5.",
+      "spoiler": 1,
+      "estado": "referencia-oficial",
+      "url": "https://www.youtube.com/watch?v=rz1B4B2yBZY",
+      "incorporacao": null,
+      "direitos": "Titular do vídeo e demais titulares mantêm direitos. Verificar incorporação na plataforma.",
+      "timecodes_verificados": []
+    },
+    {
+      "id": "malibu",
+      "titulo": "GTA 6 - Tommy Vercetti Shirt Unlock & Full Malibu Club Easter Egg Guide (All Kent Paul Calls)",
+      "canal": "GTA Series Videos",
+      "fonte": "Y04",
+      "publicado_em": null,
+      "duracao_oficial": null,
+      "trecho": null,
+      "descricao": "Guia comunitário da sequência do Malibu Club. A data diverge entre indexadores e precisa de conferência.",
+      "spoiler": 3,
+      "estado": "revisar-antes-de-publicar",
+      "url": "https://www.youtube.com/watch?v=PIfk0s6Qe8Y",
+      "incorporacao": null,
+      "direitos": "Titular do vídeo e demais titulares mantêm direitos. Verificar incorporação na plataforma.",
+      "timecodes_verificados": []
+    },
+    {
+      "id": "analise-df",
+      "titulo": "The Big Grand Theft Auto 6 Technology + Gameplay Discussion - A DF Direct Special",
+      "canal": "Digital Foundry",
+      "fonte": "Y05",
+      "publicado_em": "2026-11-19",
+      "duracao_oficial": null,
+      "trecho": null,
+      "descricao": "Discussão técnica sobre tecnologia e jogabilidade. Opiniões do canal não constituem anúncios da Rockstar.",
+      "spoiler": 1,
+      "estado": "referencia-especializada",
+      "url": "https://www.youtube.com/watch?v=hJfw1Dm0u84",
+      "incorporacao": null,
+      "direitos": "Titular do vídeo e demais titulares mantêm direitos. Verificar incorporação na plataforma.",
+      "timecodes_verificados": []
+    },
+    {
+      "id": "cao-no-jet-ski",
+      "titulo": "GTA 6 Easter Egg - Cool Dog on a Jet Ski",
+      "canal": "GTA Series Videos",
+      "fonte": "Y03",
+      "publicado_em": "2026-11-18",
+      "duracao_oficial": null,
+      "trecho": null,
+      "descricao": "Data indexada anterior ao lançamento. Origem não verificada. Manter fora de publicação.",
+      "spoiler": 3,
+      "estado": "quarentena",
+      "url": "https://www.youtube.com/watch?v=KPmMFfUvslg",
+      "incorporacao": null,
+      "direitos": "Titular do vídeo e demais titulares mantêm direitos. Verificar incorporação na plataforma.",
+      "timecodes_verificados": []
+    }
+  ]
+}

@@ -4,10 +4,10 @@ import territoriesArtwork from "../../../public/images/territories/territories-m
 import styles from "./LeonidaTerritoriesSection.module.css";
 
 const territories = [
-  { id: "wetlands", name: "Pântanos" },
-  { id: "ports", name: "Portos & Estradas" },
-  { id: "viceCity", name: "Vice City" },
-  { id: "keys", name: "Costa & Keys" },
+  { id: "wetlands", name: "Pântanos", href: "/locais/grassrivers" },
+  { id: "ports", name: "Portos & Estradas", href: "/locais/port-gellhorn" },
+  { id: "viceCity", name: "Vice City", href: "/locais/vice-city" },
+  { id: "keys", name: "Costa & Keys", href: "/locais/leonida-keys" },
 ] as const;
 
 export function LeonidaTerritoriesSection() {
@@ -34,7 +34,7 @@ export function LeonidaTerritoriesSection() {
           <ul className={styles.labels} aria-label="Regiões de Leonida" role="list">
             {territories.map((territory) => (
               <li className={`${styles.label} ${styles[territory.id]}`} key={territory.id}>
-                {territory.name}
+                <Link href={territory.href}>{territory.name}</Link>
               </li>
             ))}
           </ul>

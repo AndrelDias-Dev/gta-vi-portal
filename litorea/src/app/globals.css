@@ -12,8 +12,13 @@
   --l-heading-line: 1.07;
   --l-heading-spacing: -0.045em;
   --l-motion-feedback: 180ms;
+  --l-motion-reveal: 520ms;
+  --l-motion-scene: 1800ms;
   --l-motion-ambient: 5s;
   --l-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --l-ease-scene: cubic-bezier(0.2, 0.65, 0.25, 1);
+  --l-reading-width: 68ch;
+  --l-content-width: 110rem;
 }
 
 @theme inline {
@@ -28,9 +33,25 @@ body {
   font-family: var(--l-display);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 :where(a, button, summary, input, select, [tabindex]):focus-visible {
-  outline: 2px solid currentColor;
+  outline: 3px solid #ffd1e1;
   outline-offset: 4px;
+}
+
+::selection { background: #ff9fb7; color: #211324; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .editorial-title {

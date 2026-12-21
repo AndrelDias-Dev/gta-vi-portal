@@ -46,7 +46,7 @@
 
 .intro p, .content p { max-width: 60ch; color: #f2dfe8; line-height: 1.6; }
 
-.intro a, .content a {
+.intro a, .content a:not([class]) {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -63,7 +63,7 @@
   border-top: 1px solid #714a64;
 }
 
-.content h2 {
+.content > h2 {
   margin-bottom: 0.4rem;
   font-size: 1.35rem;
   font-weight: 800;
