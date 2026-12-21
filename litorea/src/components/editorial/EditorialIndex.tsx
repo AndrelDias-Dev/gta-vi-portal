@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { areas, entries, type Entry } from "@/data/portal";
+import styles from "./EditorialIndex.module.css";
+
+export type IndexFilters = { q?: string; estado?: string; spoiler?: string; tipo?: string; ordem?: string };
+export const categories = ["personagens", "locais", "missoes", "mecanicas", "atividades", "veiculos", "armas", "descobertas/bugs", "descobertas/misterios", "colecionaveis", "guias", "atualizacoes", "descobertas/cheats", "historias"] as const;
+const fold = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+export function safeTitle(entry: Entry) { return entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title; }
+export function safeSummary(entry: Entry) { return entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}. Abra a ficha para revelar o conteúdo.` : entry.summary; }
+export function filterEditorial(items: readonly Entry[], filters: IndexFilters) {
+  const words = fold(filters.q ?? "").trim().split(/\s+/).filter(Boolean);
+  const filtered = items.filter((item) => {
+    const corpus = [safeTitle(item), safeSummary(item), item.area, ...(item.spoiler ? [] : item.paragraphs), ...(item.spoiler ? [] : item.tags ?? [])].join(" ");
+    return (!filters.estado || item.editorialState === filters.estado || item.status === filters.estado) &&
+      (!filters.spoiler || String(item.spoiler?.level ?? 0) === filters.spoiler) &&
+      (!filters.tipo || item.area === filters.tipo || item.area.startsWith(`${filters.tipo}/`)) &&
+      words.every((word) => fold(corpus).includes(word));
+  });
+  return filtered.sort((a, b) => filters.ordem === "titulo" ? safeTitle(a).localeCompare(safeTitle(b), "pt-BR") : filters.ordem === "antigos" ? (a.date ?? "").localeCompare(b.date ?? "") : (b.date ?? "").localeCompare(a.date ?? "") || safeTitle(a).localeCompare(safeTitle(b), "pt-BR"));
+}
+
+export function EditorialIndex({ area, filters = {} }: { area?: string; filters?: IndexFilters }) {
+  const scope = area ? entries.filter((item) => item.area === area || item.area.startsWith(`${area}/`)) : entries;
+  const selected = filterEditorial(scope, filters);
+  const base = area ? `/${area}` : "/buscar";
+  return <section className={styles.index} aria-label="Acervo editorial">
+    <header className={styles.heading}><span className={styles.eyebrow}>ACERVO LITORÉA</span><h2>{area ? areas[area]?.title ?? "Registros" : "Explore o acervo"}</h2><p>{scope.length} {scope.length === 1 ? "registro publicado" : "registros publicados"} nesta seleção</p></header>
+    <form action={base} className={styles.filters} role="search">
+      <label>Buscar no acervo<input type="search" name="q" defaultValue={filters.q ?? ""} maxLength={128} placeholder="Título, tema ou conteúdo" /></label>
+      <label>Categoria<select name="tipo" defaultValue={filters.tipo ?? ""}><option value="">Todas</option>{categories.filter((item) => !area || item === area || item.startsWith(`${area}/`)).map((item) => <option key={item} value={item}>{areas[item]?.title ?? item}</option>)}</select></label>
+      <label>Confirmação<select name="estado" defaultValue={filters.estado ?? ""}><option value="">Todos os estados</option><option value="oficial">Oficial</option><option value="documentado">Documentado</option><option value="corrigido-segundo-rockstar">Correção comunicada</option><option value="relato-comunitario">Relato comunitário</option><option value="Editorial">Editorial</option><option value="Em investigação">Em investigação</option></select></label>
+      <label>Spoiler<select name="spoiler" defaultValue={filters.spoiler ?? ""}><option value="">Todos os níveis</option>{[0,1,2,3].map((level) => <option key={level} value={level}>{level === 0 ? "Sem spoiler" : `Nível ${level}`}</option>)}</select></label>
+      <label>Ordenação<select name="ordem" defaultValue={filters.ordem ?? "recentes"}><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="titulo">Título A–Z</option></select></label>
+      <button type="submit">Aplicar filtros</button>
+    </form>
+    <p className={styles.count} aria-live="polite">{selected.length} {selected.length === 1 ? "resultado" : "resultados"}</p>
+    <div className={styles.grid}>{selected.map((item) => <article className={styles.card} key={item.path}>
+      <span className={styles.meta}>{areas[item.area]?.title ?? item.area} <span aria-hidden="true">·</span> {item.editorialState ?? item.status} {item.spoiler && <span>· Spoiler {item.spoiler.level}</span>}</span>
+      <h3><Link href={item.path}>{safeTitle(item)}</Link></h3><p>{safeSummary(item)}</p><span className={styles.read}>Abrir ficha <span aria-hidden="true">→</span></span>
+    </article>)}</div>
+    {selected.length === 0 && <p>Nenhuma ficha corresponde aos filtros. Ajuste a busca ou escolha outra categoria.</p>}
+    {area && <nav className={styles.categories} aria-label="Outras categorias">{categories.filter((item) => item !== area).map((item) => <Link key={item} href={`/${item}`}>{areas[item]?.title ?? item}</Link>)}</nav>}
+  </section>;
+}

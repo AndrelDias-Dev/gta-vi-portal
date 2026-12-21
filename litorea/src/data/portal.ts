@@ -60,6 +60,7 @@ export type Entry = Copy & {
   sourceIds?: readonly string[];
   mediaIds?: readonly string[];
   editorialState?: string;
+  tags?: readonly string[];
   date?: string;
   paragraphs: readonly string[];
   sections?: readonly { title: string; paragraphs: readonly string[] }[];
@@ -112,20 +113,25 @@ const editorialAreas: Record<string, string> = {
   bug: "descobertas/bugs", descoberta: "descobertas/misterios", cheat: "descobertas/cheats",
   colecionavel: "colecionaveis", guia: "guias", noticia: "atualizacoes",
 };
-const editorialPaths = new Map(publishedRecords.map((record) => [record.id, `/${editorialAreas[record.tipo]}/${record.id}`]));
+const canonical = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const previous = entries.filter((entry) => Boolean(entry.source));
+const editorialPaths = new Map(publishedRecords.map((record) => {
+  const area = editorialAreas[record.tipo];
+  const match = previous.find((entry) => entry.area === area && canonical(entry.title) === canonical(record.titulo));
+  return [record.id, match?.path ?? `/${area}/${record.id}`] as const;
+}));
 const editorialEntries: Entry[] = publishedRecords.map((record) => ({
   path: editorialPaths.get(record.id)!, area: editorialAreas[record.tipo], title: record.titulo,
   summary: record.spoiler > 0 ? `Conteúdo com spoiler de nível ${record.spoiler}. Revele a ficha para ler.` : record.resumo,
   status: record.estado === "oficial" || record.estado === "corrigido-segundo-rockstar" ? "Oficial" : record.estado === "relato-comunitario" ? "Em investigação" : "Editorial",
-  editorialState: record.estado, date: record.publicado_em,
+  editorialState: record.estado, tags: record.tags, date: record.publicado_em,
   paragraphs: record.spoiler > 0 ? [] : record.corpo.split(/\n\s*\n/).filter(Boolean),
   spoiler: record.spoiler > 0 ? { level: record.spoiler as 1 | 2 | 3, text: `${record.resumo}\n\n${record.corpo}` } : undefined,
-  sourceIds: record.fontes,
-  mediaIds: record.midias,
+  sourceIds: record.fontes, mediaIds: record.midias,
   related: record.relacionados.flatMap((id) => editorialPaths.has(id) && recordById.has(id) ? [editorialPaths.get(id)!] : []),
 }));
-const existingPaths = new Set(entries.map((entry) => entry.path));
-entries = [...entries, ...editorialEntries.filter((entry) => !existingPaths.has(entry.path))];
+const editorialByPath = new Map(editorialEntries.map((entry) => [entry.path, entry]));
+entries = [...previous.map((entry) => editorialByPath.get(entry.path) ?? entry), ...editorialEntries.filter((entry) => !previous.some((old) => old.path === entry.path))];
 export { editorial, publicVisuals, publicVideos };
 
 export function getArea(key: string): Area | undefined {
@@ -149,11 +155,14 @@ export const areaValues = Object.entries(areas).map(([key, area]) => ({ path: `/
 export function searchPortal(query: string, kind: string) {
   const normalize = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
-  const records = entries.map(({ path, title, summary, area }) => ({ path, title, summary, area }));
-  const sections = areaValues.map(({ path, title, summary }) => ({ path, title, summary, area: path.slice(1) }));
-
+  const records = entries.map((entry) => ({
+    path: entry.path, title: entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title,
+    summary: entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}.` : entry.summary, area: entry.area,
+    searchText: entry.spoiler ? "" : `${entry.paragraphs.join(" ")} ${(entry.tags ?? []).join(" ")}`,
+  }));
+  const sections = areaValues.map(({ path, title, summary }) => ({ path, title, summary, area: path.slice(1), searchText: "" }));
   return [...records, ...sections].filter((record) =>
     (!kind || record.area === kind || record.area.startsWith(`${kind}/`)) &&
-    words.every((word) => normalize(`${record.title} ${record.summary} ${record.area}`).includes(word))
+    words.every((word) => normalize(`${record.title} ${record.summary} ${record.area} ${record.searchText}`).includes(word))
   );
 }

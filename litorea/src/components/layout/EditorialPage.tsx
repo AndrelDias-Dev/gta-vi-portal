@@ -19,6 +19,7 @@ export function EditorialPage({ title, intro, children, section, parent }: {
           <nav className={styles.breadcrumbs} aria-label="Caminho da página">
             <Link href="/">Início</Link>
             {parent && <><span aria-hidden="true">/</span><Link href={parent.href}>{parent.title}</Link></>}
+            <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
           </nav>
           <h1 className="editorial-title">{title}</h1>
           <p>{intro}</p>

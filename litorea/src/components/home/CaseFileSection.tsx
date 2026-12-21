@@ -36,12 +36,12 @@ export function CaseFileSection() {
 
       <div className={styles.layout} id="case-file-investigation">
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Case File <span>001</span></p>
+          <p className={styles.eyebrow}>Dossiês <span>editoriais</span></p>
           <h2 id="case-file-title" className={`editorial-title ${styles.title}`}>
-            O mistério<br /> do <span>farol</span>
+            Histórias<br /> sob <span>investigação</span>
           </h2>
           <p className={styles.description}>
-            Sinais, teorias e um local que pode esconder mais do que parece em Leonida.
+            Descobertas de Leonida acompanhadas com fontes e grau de confirmação.
           </p>
         </div>
 
@@ -54,18 +54,18 @@ export function CaseFileSection() {
             <div className={styles.scene}>
               <Image
                 src={lighthouseArtwork}
-                alt="Arte provisória de um farol na costa de Leonida, sob um céu rosa e violeta"
+                alt="Ilustração editorial de um farol em uma costa fictícia"
                 fill
                 sizes="(min-width: 1440px) 630px, (min-width: 768px) 45vw, 85vw"
               />
             </div>
-            <p className={styles.reference}>Registro visual provisório</p>
+            <p className={styles.reference}>Ilustração editorial</p>
             <figcaption className={styles.stamp}>Em investigação</figcaption>
           </figure>
           <div className={styles.note} aria-hidden="true">?</div>
         </div>
 
-        <Link className={styles.action} href="/descobertas/o-misterio-do-farol">Abrir investigação</Link>
+        <Link className={styles.action} href="/descobertas/misterios">Explorar descobertas</Link>
       </div>
     </section>
   );

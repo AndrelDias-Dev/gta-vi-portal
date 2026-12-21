@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { EditorialIndex, type IndexFilters } from "@/components/editorial/EditorialIndex";
 import { EditorialPage } from "@/components/layout/EditorialPage";
 import { bugCases } from "./cases";
 import styles from "./page.module.css";
 
-type BugPageProps = { searchParams: Promise<{ evidencia?: string | string[] }> };
+type BugPageProps = { searchParams: Promise<IndexFilters & { evidencia?: string | string[] }> };
 
 export async function generateMetadata({ searchParams }: BugPageProps): Promise<Metadata> {
   return {
@@ -28,6 +29,7 @@ export default async function BugsPage({ searchParams }: BugPageProps) {
       section="descobertas"
       parent={{ title: "Descobertas", href: "/descobertas" }}
     >
+        <EditorialIndex area="descobertas/bugs" filters={await searchParams} />
         <section aria-labelledby="latest-title">
           <h2 id="latest-title">Últimos registros</h2>
           {latestCases.length === 0 ? (

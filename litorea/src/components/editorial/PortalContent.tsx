@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import map from "../../../public/images/territories/territories-map-artwork.png";
 import charactersArtwork from "../../../public/images/characters/featured-characters-artwork.png";
+import { safeTitle, safeSummary } from "./EditorialIndex";
 import { areaValues, editorial, getPublicLink, listEntries, publicVisuals, publicVideos, sources, type Entry } from "@/data/portal";
 import styles from "./PortalContent.module.css";
 
@@ -38,7 +39,7 @@ export function CharacterIndex() {
 export function ContextLinks({ paths }: { paths: readonly string[] }) {
   const items = paths.flatMap((path) => {
     const target = getPublicLink(path);
-    return target ? [{ ...target, path }] : [];
+    return target ? [{ ...target, path, title: "spoiler" in target && target.spoiler ? safeTitle(target) : target.title, summary: "spoiler" in target && target.spoiler ? safeSummary(target) : target.summary }] : [];
   });
 
   return items.length > 0 && (
@@ -79,16 +80,18 @@ export function LeonidaMap() {
 
 export function EntryContent({ entry, revealed }: { entry: Entry; revealed: boolean }) {
   const source = entry.source && sources[entry.source];
-  const portrait = entry.path === "/personagens/lucia" ? "lucia" : entry.path === "/personagens/jason" ? "jason" : null;
+  const canShowDetails = !entry.spoiler || revealed;
+  const hasMedia = canShowDetails && Boolean(entry.mediaIds?.some((id) => publicVisuals.some((item) => item.id === id) || publicVideos.some((item) => item.id === id)));
+  const stateLabels: Record<string, string> = { oficial: "Oficial", documentado: "Documentado", "corrigido-segundo-rockstar": "Correção comunicada pela Rockstar", "relato-comunitario": "Relato comunitário" };
   return (
     <>
       <p className={styles.status} data-status={entry.status}>
         {entry.status}{entry.date && <> · <time dateTime={entry.date}>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(entry.date))}</time></>}
       </p>
-      {portrait && <figure className={styles.portrait} data-character={portrait}>
-        <Image src={charactersArtwork} alt={`Arte editorial de ${entry.title} em uma cena de Leonida ao pôr do sol.`} fill sizes="(max-width: 768px) 100vw, 70rem" />
-        <figcaption>Ilustração editorial do LITORÉA; não é uma captura oficial do jogo.</figcaption>
-      </figure>}
+      <nav className={styles.contents} aria-label="Nesta ficha"><span>NESTA FICHA</span><a href={entry.spoiler ? "#contexto-narrativo" : "#texto"}>Texto</a><a href="#fontes">Fontes</a>{(entry.area === "personagens" || hasMedia) && <a href="#midia">Mídia</a>}{canShowDetails && Boolean(entry.related?.length) && <a href="#relacoes">Conexões</a>}</nav>
+      <aside className={styles.facts} aria-label="Informações da ficha"><div><span>Categoria</span><strong>{entry.area}</strong></div><div><span>Confirmação</span><strong>{stateLabels[entry.editorialState ?? ""] ?? entry.status}</strong></div><div><span>Spoiler</span><strong>{entry.spoiler ? `Nível ${entry.spoiler.level}` : "Sem spoiler"}</strong></div>{entry.date && <div><span>Publicado em</span><strong>{entry.date}</strong></div>}</aside>
+      {entry.area === "personagens" && <div id="midia" className={styles.mediaReserve}><span>MÍDIA DO PERSONAGEM</span><p>Referências visuais creditadas aparecem abaixo. Imagens sem licença de republicação verificada permanecem no site de origem.</p></div>}
+      {!entry.spoiler && <><div id="texto" className={styles.sectionHeading}><span>01 / CONTEXTO</span><h2>{entry.area === "personagens" ? "Biografia e informações confirmadas" : "O que sabemos"}</h2></div>
       <div className={styles.article}>
         {entry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
@@ -96,6 +99,7 @@ export function EntryContent({ entry, revealed }: { entry: Entry; revealed: bool
         <h2>{section.title}</h2>
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </section>)}
+      </>}
       {entry.spoiler && (
         <section className={styles.spoiler} id="contexto-narrativo" aria-labelledby="spoiler-title">
           <h2 id="spoiler-title">Contexto narrativo</h2>
@@ -111,16 +115,16 @@ export function EntryContent({ entry, revealed }: { entry: Entry; revealed: bool
           )}
         </section>
       )}
-      {source && <section><h2>Fonte</h2><a href={source.href}>{source.name}</a></section>}
-      {entry.sourceIds && <section><h2>Fontes consultadas</h2><ul>{entry.sourceIds.map((id) => <li key={id}><a href={editorial.fontes[id].url}>{editorial.fontes[id].titulo}</a> · {editorial.fontes[id].tipo}</li>)}</ul></section>}
-      {entry.mediaIds && entry.mediaIds.length > 0 && <section><h2>Referências de mídia</h2><ul>{entry.mediaIds.flatMap((id) => {
+      {source && <section id="fontes"><h2>Fonte</h2><a href={source.href}>{source.name}</a></section>}
+      {entry.sourceIds && <section id="fontes"><h2>Fontes consultadas</h2><ul>{entry.sourceIds.map((id) => <li key={id}><a href={editorial.fontes[id].url}>{editorial.fontes[id].titulo}</a> · {editorial.fontes[id].tipo}</li>)}</ul></section>}
+      {(!entry.spoiler || revealed) && entry.mediaIds && entry.mediaIds.length > 0 && <section id={entry.area === "personagens" ? undefined : "midia"}><h2>Referências de mídia</h2><ul>{entry.mediaIds.flatMap((id) => {
         const visual = publicVisuals.find((item) => item.id === id);
         const video = publicVideos.find((item) => item.id === id);
         if (visual) return [<li key={id}><a href={visual.url_pagina}>{visual.titulo}</a> · {visual.credito}. Direitos de reprodução {visual.licenca_reutilizacao}.</li>];
         if (video) return [<li key={id}><a href={video.url}>{video.titulo}</a> · Assista na origem.</li>];
         return [];
       })}</ul></section>}
-      {entry.related && <ContextLinks paths={entry.related} />}
+      {(!entry.spoiler || revealed) && entry.related && <div id="relacoes"><ContextLinks paths={entry.related} /></div>}
     </>
   );
 }
