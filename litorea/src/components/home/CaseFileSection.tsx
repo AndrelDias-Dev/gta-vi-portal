@@ -45,7 +45,7 @@ export function CaseFileSection() {
           </p>
         </div>
 
-        <div className={styles.evidence}>
+        <Link className={styles.evidence} href="/descobertas/misterios" aria-label="Explorar dossiês de descobertas">
           <div className={styles.paper} aria-hidden="true" />
           <div className={styles.map} aria-hidden="true">
             <span>Leonida</span>
@@ -63,7 +63,7 @@ export function CaseFileSection() {
             <figcaption className={styles.stamp}>Em investigação</figcaption>
           </figure>
           <div className={styles.note} aria-hidden="true">?</div>
-        </div>
+        </Link>
 
         <Link className={styles.action} href="/descobertas/misterios">Explorar descobertas</Link>
       </div>

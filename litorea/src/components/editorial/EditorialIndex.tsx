@@ -1,4 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
+import charactersArt from "../../../public/images/characters/featured-characters-artwork.png";
+import territoryArt from "../../../public/images/territories/territories-map-artwork.png";
+import bugsArt from "../../../public/images/discoveries/bugs-cover.webp";
+import missionsArt from "../../../public/images/missions/main.webp";
 import { areas, entries, type Entry } from "@/data/portal";
 import styles from "./EditorialIndex.module.css";
 
@@ -9,6 +14,12 @@ export const categoryGroups = [
   { value: "jogo", label: "Jogar e explorar", areas: ["missoes", "mecanicas", "atividades", "veiculos", "armas", "colecionaveis"] },
   { value: "pesquisa", label: "Investigar e acompanhar", areas: ["descobertas/bugs", "descobertas/misterios", "descobertas/cheats", "guias", "atualizacoes"] },
 ] as const;
+const categoryArt = {
+  personagens: { image: charactersArt, alt: "Lucia e Jason em uma composição coletiva editorial.", caption: "Composição coletiva dos protagonistas; não representa retratos individuais." },
+  locais: { image: territoryArt, alt: "Mapa editorial ilustrativo de Leonida.", caption: "Mapa ilustrativo, sem posições exatas das fichas." },
+  missoes: { image: missionsArt, alt: "Cena editorial da seção de missões.", caption: "Arte editorial da seção de missões; não identifica uma missão específica." },
+  "descobertas/bugs": { image: bugsArt, alt: "Arte editorial da seção de bugs e glitches.", caption: "Arte da seção; consulte cada ficha para verificar evidências." },
+} as const;
 const fold = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 export function safeTitle(entry: Entry) { return entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title; }
 export function safeSummary(entry: Entry) { return entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}. Abra a ficha para revelar o conteúdo.` : entry.summary; }
@@ -39,8 +50,10 @@ export function EditorialIndex({ area, filters = {} }: { area?: string; filters?
   const scope = area ? entries.filter((item) => item.area === area || item.area.startsWith(`${area}/`)) : entries;
   const selected = filterEditorial(scope, filters);
   const base = area ? `/${area}` : "/buscar";
-  return <section className={styles.index} aria-label="Acervo editorial">
-    <header className={styles.heading}><span className={styles.eyebrow}>ACERVO LITORÉA</span><h2>{area ? areas[area]?.title ?? "Registros" : "Explore o acervo"}</h2><p>{scope.length} {scope.length === 1 ? "registro publicado" : "registros publicados"} nesta seleção</p></header>
+  const art = area && Object.hasOwn(categoryArt, area) ? categoryArt[area as keyof typeof categoryArt] : undefined;
+  return <section className={styles.index} data-area={area ? "category" : "all"} aria-label="Acervo editorial">
+    {art && <figure className={styles.categoryArt}><Image src={art.image} alt={art.alt} sizes="(max-width: 768px) 100vw, 76rem" /><figcaption>{art.caption}</figcaption></figure>}
+    <header className={styles.heading}><span className={styles.eyebrow}>ACERVO LITORÉA</span><h2>{area ? "Fichas publicadas" : "Explore o acervo"}</h2><p>{scope.length} {scope.length === 1 ? "registro publicado" : "registros publicados"} nesta seleção</p></header>
     <form action={base} className={styles.filters} role="search">
       <label>Buscar no acervo<input type="search" name="q" defaultValue={filters.q ?? ""} maxLength={128} placeholder="Título, tema ou conteúdo" /></label>
       <label>Categoria<select name="grupo" defaultValue={filters.grupo ?? ""}><option value="">Todas</option>{categoryGroups.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>

@@ -63,6 +63,14 @@ test("filtros e estados editoriais alteram os resultados", async () => {
   assert.equal(noSource.status, 404);
 });
 
+test("busca inclui relações públicas sem vazar identidades protegidas", async () => {
+  const related = await page("/buscar?q=Brian+Heder&tipo=personagens");
+  assert.match(related.html, /href="\/personagens\/jason"/);
+  assert.match(related.html, /href="\/personagens\/brian-heder"/);
+  const protectedResult = await page("/buscar?q=Wyman");
+  assert.doesNotMatch(protectedResult.html, /href="\/personagens\/wyman"/);
+});
+
 test("Acervo e Home encaminham às fichas essenciais", async () => {
   const archive = await page("/arquivo");
   assert.equal(archive.status, 200);

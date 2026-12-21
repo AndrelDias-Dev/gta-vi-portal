@@ -52,7 +52,7 @@ export default async function PortalRoute({ params, searchParams }: RouteProps) 
   const paramsValue = await searchParams;
   const revealed = paramsValue.revelar === "1";
   return (
-    <EditorialPage title={entry && !revealed ? safeTitle(entry) : record.title} intro={entry && !revealed ? safeSummary(entry) : entry?.editorialId && prioritySet.has(entry.editorialId) ? "Ficha editorial com contexto, fontes e relações documentadas." : record.summary} section={key.split("/")[0]} parent={parent && parentKey ? { title: parent.title, href: `/${parentKey}` } : undefined}>
+    <EditorialPage title={entry && !revealed ? safeTitle(entry) : record.title} intro={entry?.editorialId && prioritySet.has(entry.editorialId) ? "Uma leitura contextual com informações documentadas, relações e fontes para consulta." : entry && !revealed ? safeSummary(entry) : record.summary} section={key.split("/")[0]} parent={parent && parentKey ? { title: parent.title, href: `/${parentKey}` } : undefined}>
       {entry && (entry.editorialId && prioritySet.has(entry.editorialId) ? <EditorialArticle entry={entry} revealed={revealed} /> : <><p>{entry.editorialId ? "Em expansão · ficha editorial resumida" : "Registro do portal"}</p><EntryContent entry={entry} revealed={revealed} /></>)}
       {area && <>
         {area.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
