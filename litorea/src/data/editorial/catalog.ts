@@ -9,7 +9,7 @@ export type EditorialRecord = {
   publicado_em?: string;
   bug?: { plataformas: string[]; versao_afetada: string | null; versao_corretiva: string | null; data_nota: string | null; solucao_temporaria_confirmada: string | null; reproducao_independente: boolean };
 };
-export type EditorialSource = { id: string; titulo: string; url: string; tipo: string };
+export type EditorialSource = { id: string; titulo: string; url: string; tipo: string; consulta?: string };
 export type VisualReference = { id: string; titulo: string; fonte: string; url_pagina: string; url_arquivo: string | null; credito: string; licenca_reutilizacao: string; autorizacao: string; spoiler: number; registros: string[] };
 export type VideoReference = { id: string; titulo: string; canal: string; fonte: string; url: string; estado: string; spoiler: number; direitos: string };
 const states = new Set<EditorialState>(["oficial", "documentado", "corrigido-segundo-rockstar", "relato-comunitario", "pendente"]);

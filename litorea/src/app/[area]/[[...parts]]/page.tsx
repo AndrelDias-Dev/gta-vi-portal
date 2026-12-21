@@ -18,7 +18,7 @@ function getKey({ area, parts }: Awaited<RouteProps["params"]>) {
 
 export function generateStaticParams() {
   return [...areaValues, ...entries]
-    .filter(({ path }) => path !== "/descobertas/bugs" && path !== "/arquivo")
+    .filter(({ path }) => path !== "/descobertas/bugs" && path !== "/arquivo" && !path.startsWith("/descobertas/cheats"))
     .map(({ path }) => {
       const [, area, ...parts] = path.split("/");
       return { area, parts };

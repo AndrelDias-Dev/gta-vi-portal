@@ -94,14 +94,47 @@ test("fichas essenciais apresentam blocos específicos e fontes", async () => {
   }
 });
 
-test("ficha essencial com spoiler protege comando, fontes e relações", async () => {
+test("biblioteca de cheats separa registros e filtra sem simular confirmação", async () => {
+  const hidden = await page("/descobertas/cheats");
+  assert.equal(hidden.status, 200);
+  assert.match(hidden.html, /Dois registros/);
+  assert.match(hidden.html, /Nenhum código confirmado oficialmente/);
+  assert.doesNotMatch(hidden.html, /Código de dinheiro/);
+  const revealed = await page("/descobertas/cheats?revelar=1");
+  assert.match(revealed.html, /Código de dinheiro/);
+  assert.match(revealed.html, /Códigos e efeitos/);
+  const platform = await page("/descobertas/cheats?revelar=1&plataforma=PlayStation");
+  assert.match(platform.html, /registro encontrado/);
+  assert.doesNotMatch(platform.html, /href="\/descobertas\/cheats\/codigos-e-efeitos"/);
+  const effect = await page("/descobertas/cheats?revelar=1&efeito=progresso");
+  assert.match(effect.html, /href="\/descobertas\/cheats\/codigos-e-efeitos"/);
+  assert.doesNotMatch(effect.html, /href="\/descobertas\/cheats\/codigo-de-dinheiro"/);
+  const search = await page("/descobertas/cheats?revelar=1&q=dinheiro");
+  assert.match(search.html, /href="\/descobertas\/cheats\/codigo-de-dinheiro"/);
+  assert.doesNotMatch(search.html, /href="\/descobertas\/cheats\/codigos-e-efeitos"/);
+});
+
+test("cheat com spoiler protege comando e fontes até a revelação", async () => {
   const path = "/descobertas/cheats/codigo-de-dinheiro";
   const hidden = await page(path);
   assert.equal(hidden.status, 200);
-  assert.match(hidden.html, /O conteúdo desta ficha está protegido/);
-  assert.doesNotMatch(hidden.html, /SEQUÊNCIA DOCUMENTADA/);
-  assert.doesNotMatch(hidden.html, /Fontes consultadas/);
+  assert.match(hidden.html, /Comando e efeito protegidos/);
+  assert.doesNotMatch(hidden.html, /SEQUÊNCIA DIRECIONAL/);
+  assert.doesNotMatch(hidden.html, /Copiar transcrição/);
+  assert.doesNotMatch(hidden.html, /PowerPyx/);
   const revealed = await page(`${path}?revelar=1`);
-  assert.match(revealed.html, /SEQUÊNCIA DOCUMENTADA/);
-  assert.match(revealed.html, /Fontes consultadas/);
+  assert.match(revealed.html, /SEQUÊNCIA DIRECIONAL/);
+  assert.match(revealed.html, /Copiar transcrição/);
+  assert.match(revealed.html, /PlayStation/);
+  assert.match(revealed.html, /Xbox/);
+  assert.match(revealed.html, /Fontes, verificação e histórico/);
+  assert.match(revealed.html, /Sem mídia verificável/);
+});
+
+test("panorama sem comando mostra ausência e não oferece cópia", async () => {
+  const result = await page("/descobertas/cheats/codigos-e-efeitos?revelar=1");
+  assert.equal(result.status, 200);
+  assert.match(result.html, /NENHUMA SEQUÊNCIA CADASTRADA/);
+  assert.match(result.html, /Não há comando individual/);
+  assert.doesNotMatch(result.html, /Copiar transcrição/);
 });

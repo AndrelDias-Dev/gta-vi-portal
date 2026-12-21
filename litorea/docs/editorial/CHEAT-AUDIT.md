@@ -1,0 +1,10 @@
+# Auditoria interna dos registros de cheats
+
+Fontes: `BASE-EDITORIAL-LITOREA.json` e `BASE-EDITORIAL-LITOREA.md`. Os dois anexos apresentam os mesmos dois registros. Nenhum é confirmado pela Rockstar ou reproduzido localmente. `W02` é referência documental de um guia independente; `W03` acrescenta contexto de troféus.
+
+| Registro | Informação presente e campo estruturado | Fonte | Ausência registrada |
+| --- | --- | --- | --- |
+| `codigo-de-dinheiro` | Nome; efeito alegado de 250 mil; sequência direcional Cima, Direita, Baixo, Esquerda, Cima, Esquerda, Baixo, Direita; PlayStation e Xbox; telefone e botões de ombro; conclusão da história e desbloqueio; salvamento e conquistas desativados durante a sessão; revisão de 2026-12-19. Campos: `nome`, `efeito`, `descricao`, `tipoDeEntrada`, `comandosPorPlataforma`, `plataformas`, `comoAtivar`, `localDeAtivacao`, `requisitos`, `consequencias`, `afetaSalvamento`, `afetaConquistas`, `ultimaRevisao`. | W02 | Botões de ombro exatos, requisito individual, duração, desativação, versão, demonstração autorizada, teste independente e confirmação oficial. `duracao`, `comoDesativar`, `versao` são nulos. |
+| `codigos-e-efeitos` | Panorama de categorias; lista no menu de progresso após a história; desbloqueios individuais; salvamento e conquistas desativados durante a sessão; revisão de 2026-12-19. Campos: `nome`, `descricao`, `categoriaDeEfeito`, `localDeAtivacao`, `requisitos`, `consequencias`, `afetaSalvamento`, `afetaConquistas`, `ultimaRevisao`. | W02, W03 | Efeito individual, sequência, plataforma específica, duração, desativação, versão, demonstração autorizada, teste independente e confirmação oficial. `efeito`, `tipoDeEntrada`, `duracao`, `comoDesativar`, `versao` são nulos; listas de comandos e plataformas são vazias. |
+
+Os campos `estadoDeConfirmacao`, `fonteIds`, `midiaIds` e `relacionados` preservam os valores dos registros. A camada tipada valida essa correspondência durante o build. A sequência é uma transcrição textual do anexo, não uma comprovação de que funciona no jogo. A interface deve informar essa distinção antes de exibi-la.

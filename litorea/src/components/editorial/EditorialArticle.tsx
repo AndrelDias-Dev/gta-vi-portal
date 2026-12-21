@@ -32,16 +32,11 @@ function Relations({ entry }: { entry: Entry }) {
   return <section className={styles.relations} id="relacoes"><span className={styles.eyebrow}>CONTINUE EXPLORANDO</span><h2>Conexões documentadas</h2>{related.length ? <ul>{related.map((target) => <li key={target.path}><Link href={target.path}><small>{target.area.replaceAll("/", " / ")}</small><strong>{safeTitle(target)}</strong><span>{safeSummary(target)}</span></Link></li>)}</ul> : <p>Não há relações verificadas nesta base para esta ficha.</p>}</section>;
 }
 function SectionText({ record, title }: { record: EditorialRecord; title: string }) {
-  return <section className={styles.text} id={record.tipo === "cheat" ? "contexto" : "texto"}><span className={styles.eyebrow}>LEITURA / {typeNames[record.tipo]?.toUpperCase()}</span><h2>{title}</h2>{paragraphs(record).map((item, index) => <div className={styles.paragraph} key={index}><span>{String(index+1).padStart(2,"0")}</span><RichParagraph value={item} /></div>)}</section>;
+  return <section className={styles.text} id="texto"><span className={styles.eyebrow}>LEITURA / {typeNames[record.tipo]?.toUpperCase()}</span><h2>{title}</h2>{paragraphs(record).map((item, index) => <div className={styles.paragraph} key={index}><span>{String(index+1).padStart(2,"0")}</span><RichParagraph value={item} /></div>)}</section>;
 }
 function SpoilerGate({ record, revealed, children }: { record: EditorialRecord; revealed: boolean; children: React.ReactNode }) {
   if (record.spoiler === 0 || revealed) return <>{children}</>;
   return <section className={styles.gate} id="revelar"><span className={styles.eyebrow}>SPOILER SHIELD / NÍVEL {record.spoiler}</span><h2>O conteúdo desta ficha está protegido</h2><p>Nome, descrição, relações e referências específicas ficam ocultos até você decidir continuar.</p><form method="get" action="#texto"><button name="revelar" value="1">Revelar conteúdo</button></form></section>;
-}
-function CheatDetails({ record }: { record: EditorialRecord }) {
-  const text = record.corpo;
-  const sequence = text.match(/A sequência direcional publicada é ([^.]+)\./i)?.[1];
-  return <section className={styles.cheat} id="texto" aria-labelledby="cheat-heading"><span className={styles.eyebrow}>CONSULTA / CÓDIGO</span><h2 id="cheat-heading">Comando e condições</h2><div className={styles.command}><span>SEQUÊNCIA DOCUMENTADA</span><strong>{sequence ?? "Sequência indisponível nesta base"}</strong></div><p>{sequence ? "A sequência acima consta em um guia independente. Não houve verificação local nesta base." : "Esta ficha ainda não traz uma sequência comprovada para exibição."}</p><dl><div><dt>Plataforma</dt><dd>{text.includes("PlayStation e Xbox") ? "PlayStation e Xbox, segundo o guia" : "Não informada nesta ficha"}</dd></div><div><dt>Versão</dt><dd>{record.versao ?? "Não informada nesta ficha"}</dd></div><div><dt>Verificação</dt><dd>{stateNames[record.estado]}</dd></div></dl></section>;
 }
 function BugDetails({ record }: { record: EditorialRecord }) {
   const bug = record.bug;
@@ -65,7 +60,6 @@ export function EditorialArticle({ entry, revealed }: { entry: Entry; revealed: 
       <div className={styles.body}>
         <div className={styles.mainColumn}>
           {category === "bug" && <div id="situacao"><BugDetails record={record} /></div>}
-          {category === "cheat" && <CheatDetails record={record} />}
           <SectionText record={record} title={title} />
           {category === "personagem" && <section className={styles.confirmed}><span className={styles.eyebrow}>GRAU DE CONFIRMAÇÃO</span><h2>O que está confirmado</h2><p>{stateNames[record.estado]}. As informações acima estão atribuídas às fontes consultadas. As interpretações editoriais permanecem identificadas no texto.</p></section>}
           {category === "missao" || category === "narrativa" ? <p className={styles.note}>O resumo e os acontecimentos acima seguem o nível de spoiler escolhido nesta ficha.</p> : null}
