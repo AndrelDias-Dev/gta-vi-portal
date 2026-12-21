@@ -2,16 +2,23 @@ import Link from "next/link";
 import { areas, entries, type Entry } from "@/data/portal";
 import styles from "./EditorialIndex.module.css";
 
-export type IndexFilters = { q?: string; estado?: string; spoiler?: string; tipo?: string; ordem?: string };
+export type IndexFilters = { q?: string; grupo?: string; estado?: string; spoiler?: string; tipo?: string; ordem?: string };
 export const categories = ["personagens", "locais", "missoes", "mecanicas", "atividades", "veiculos", "armas", "descobertas/bugs", "descobertas/misterios", "colecionaveis", "guias", "atualizacoes", "descobertas/cheats", "historias"] as const;
+export const categoryGroups = [
+  { value: "mundo", label: "Pessoas e lugares", areas: ["personagens", "locais", "historias"] },
+  { value: "jogo", label: "Jogar e explorar", areas: ["missoes", "mecanicas", "atividades", "veiculos", "armas", "colecionaveis"] },
+  { value: "pesquisa", label: "Investigar e acompanhar", areas: ["descobertas/bugs", "descobertas/misterios", "descobertas/cheats", "guias", "atualizacoes"] },
+] as const;
 const fold = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 export function safeTitle(entry: Entry) { return entry.spoiler ? `Ficha protegida · ${areas[entry.area]?.title ?? entry.area}` : entry.title; }
 export function safeSummary(entry: Entry) { return entry.spoiler ? `Spoiler de nível ${entry.spoiler.level}. Abra a ficha para revelar o conteúdo.` : entry.summary; }
 export function filterEditorial(items: readonly Entry[], filters: IndexFilters) {
   const words = fold(filters.q ?? "").trim().split(/\s+/).filter(Boolean);
+  const group = categoryGroups.find((item) => item.value === filters.grupo);
   const filtered = items.filter((item) => {
     const corpus = [safeTitle(item), safeSummary(item), item.area, ...(item.spoiler ? [] : item.paragraphs), ...(item.spoiler ? [] : item.tags ?? [])].join(" ");
-    return (!filters.estado || item.editorialState === filters.estado || item.status === filters.estado) &&
+    return (!group || group.areas.some((area) => item.area === area || item.area.startsWith(`${area}/`))) &&
+      (!filters.estado || item.editorialState === filters.estado || item.status === filters.estado) &&
       (!filters.spoiler || String(item.spoiler?.level ?? 0) === filters.spoiler) &&
       (!filters.tipo || item.area === filters.tipo || item.area.startsWith(`${filters.tipo}/`)) &&
       words.every((word) => fold(corpus).includes(word));
@@ -27,7 +34,8 @@ export function EditorialIndex({ area, filters = {} }: { area?: string; filters?
     <header className={styles.heading}><span className={styles.eyebrow}>ACERVO LITORÉA</span><h2>{area ? areas[area]?.title ?? "Registros" : "Explore o acervo"}</h2><p>{scope.length} {scope.length === 1 ? "registro publicado" : "registros publicados"} nesta seleção</p></header>
     <form action={base} className={styles.filters} role="search">
       <label>Buscar no acervo<input type="search" name="q" defaultValue={filters.q ?? ""} maxLength={128} placeholder="Título, tema ou conteúdo" /></label>
-      <label>Categoria<select name="tipo" defaultValue={filters.tipo ?? ""}><option value="">Todas</option>{categories.filter((item) => !area || item === area || item.startsWith(`${area}/`)).map((item) => <option key={item} value={item}>{areas[item]?.title ?? item}</option>)}</select></label>
+      <label>Categoria<select name="grupo" defaultValue={filters.grupo ?? ""}><option value="">Todas</option>{categoryGroups.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+      <label>Tipo de conteúdo<select name="tipo" defaultValue={filters.tipo ?? ""}><option value="">Todos</option>{categories.filter((item) => !area || item === area || item.startsWith(`${area}/`)).map((item) => <option key={item} value={item}>{areas[item]?.title ?? item}</option>)}</select></label>
       <label>Confirmação<select name="estado" defaultValue={filters.estado ?? ""}><option value="">Todos os estados</option><option value="oficial">Oficial</option><option value="documentado">Documentado</option><option value="corrigido-segundo-rockstar">Correção comunicada</option><option value="relato-comunitario">Relato comunitário</option><option value="Editorial">Editorial</option><option value="Em investigação">Em investigação</option></select></label>
       <label>Spoiler<select name="spoiler" defaultValue={filters.spoiler ?? ""}><option value="">Todos os níveis</option>{[0,1,2,3].map((level) => <option key={level} value={level}>{level === 0 ? "Sem spoiler" : `Nível ${level}`}</option>)}</select></label>
       <label>Ordenação<select name="ordem" defaultValue={filters.ordem ?? "recentes"}><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="titulo">Título A–Z</option></select></label>

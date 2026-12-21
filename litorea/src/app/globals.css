@@ -28,6 +28,10 @@ body {
   font-family: var(--l-display);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 :where(a, button, summary, input, select, [tabindex]):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;

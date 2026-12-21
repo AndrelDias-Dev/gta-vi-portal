@@ -7,10 +7,11 @@ export type EditorialRecord = {
   tags: string[]; relacionados: string[]; nota_editorial: string;
   consultado_em: string; versao: string | null; midias: string[];
   publicado_em?: string;
+  bug?: { plataformas: string[]; versao_afetada: string | null; versao_corretiva: string | null; data_nota: string | null; solucao_temporaria_confirmada: string | null; reproducao_independente: boolean };
 };
 export type EditorialSource = { id: string; titulo: string; url: string; tipo: string };
 export type VisualReference = { id: string; titulo: string; fonte: string; url_pagina: string; url_arquivo: string | null; credito: string; licenca_reutilizacao: string; autorizacao: string; spoiler: number; registros: string[] };
-export type VideoReference = { id: string; titulo: string; fonte: string; url: string; estado: string; spoiler: number; direitos: string };
+export type VideoReference = { id: string; titulo: string; canal: string; fonte: string; url: string; estado: string; spoiler: number; direitos: string };
 const states = new Set<EditorialState>(["oficial", "documentado", "corrigido-segundo-rockstar", "relato-comunitario", "pendente"]);
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === "string");

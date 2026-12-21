@@ -60,6 +60,7 @@ export type Entry = Copy & {
   sourceIds?: readonly string[];
   mediaIds?: readonly string[];
   editorialState?: string;
+  editorialId?: string;
   tags?: readonly string[];
   date?: string;
   paragraphs: readonly string[];
@@ -124,7 +125,7 @@ const editorialEntries: Entry[] = publishedRecords.map((record) => ({
   path: editorialPaths.get(record.id)!, area: editorialAreas[record.tipo], title: record.titulo,
   summary: record.spoiler > 0 ? `Conteúdo com spoiler de nível ${record.spoiler}. Revele a ficha para ler.` : record.resumo,
   status: record.estado === "oficial" || record.estado === "corrigido-segundo-rockstar" ? "Oficial" : record.estado === "relato-comunitario" ? "Em investigação" : "Editorial",
-  editorialState: record.estado, tags: record.tags, date: record.publicado_em,
+  editorialState: record.estado, editorialId: record.id, tags: record.tags, date: record.publicado_em,
   paragraphs: record.spoiler > 0 ? [] : record.corpo.split(/\n\s*\n/).filter(Boolean),
   spoiler: record.spoiler > 0 ? { level: record.spoiler as 1 | 2 | 3, text: `${record.resumo}\n\n${record.corpo}` } : undefined,
   sourceIds: record.fontes, mediaIds: record.midias,

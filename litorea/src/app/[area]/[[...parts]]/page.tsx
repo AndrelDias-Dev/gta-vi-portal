@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Archive, ContextLinks, EntryContent, LeonidaMap } from "@/components/editorial/PortalContent";
+import { ContextLinks, EntryContent, LeonidaMap } from "@/components/editorial/PortalContent";
+import { prioritySet } from "@/data/editorial/priority";
+import { EditorialArticle } from "@/components/editorial/EditorialArticle";
 import { EditorialIndex, type IndexFilters, safeTitle, safeSummary } from "@/components/editorial/EditorialIndex";
 import { EditorialPage } from "@/components/layout/EditorialPage";
 import { areaValues, entries, getArea, getEntry, listEntries, sources } from "@/data/portal";
@@ -16,7 +18,7 @@ function getKey({ area, parts }: Awaited<RouteProps["params"]>) {
 
 export function generateStaticParams() {
   return [...areaValues, ...entries]
-    .filter(({ path }) => path !== "/descobertas/bugs")
+    .filter(({ path }) => path !== "/descobertas/bugs" && path !== "/arquivo")
     .map(({ path }) => {
       const [, area, ...parts] = path.split("/");
       return { area, parts };
@@ -50,14 +52,14 @@ export default async function PortalRoute({ params, searchParams }: RouteProps) 
   const paramsValue = await searchParams;
   const revealed = paramsValue.revelar === "1";
   return (
-    <EditorialPage title={entry && !revealed ? safeTitle(entry) : record.title} intro={entry && !revealed ? safeSummary(entry) : record.summary} section={key.split("/")[0]} parent={parent && parentKey ? { title: parent.title, href: `/${parentKey}` } : undefined}>
-      {entry && <EntryContent entry={entry} revealed={revealed} />}
+    <EditorialPage title={entry && !revealed ? safeTitle(entry) : record.title} intro={entry && !revealed ? safeSummary(entry) : entry?.editorialId && prioritySet.has(entry.editorialId) ? "Ficha editorial com contexto, fontes e relações documentadas." : record.summary} section={key.split("/")[0]} parent={parent && parentKey ? { title: parent.title, href: `/${parentKey}` } : undefined}>
+      {entry && (entry.editorialId && prioritySet.has(entry.editorialId) ? <EditorialArticle entry={entry} revealed={revealed} /> : <><p>{entry.editorialId ? "Em expansão · ficha editorial resumida" : "Registro do portal"}</p><EntryContent entry={entry} revealed={revealed} /></>)}
       {area && <>
         {area.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         {area.empty && <p>{area.empty}</p>}
         {key === "mapa" && <LeonidaMap />}
 
-        {key === "arquivo" && <Archive />}
+
         {items.length > 0 && <EditorialIndex area={key} filters={paramsValue} />}
         {area.links && <ContextLinks paths={area.links} />}
         {area.source && <a href={sources[area.source].href}>{sources[area.source].name}</a>}

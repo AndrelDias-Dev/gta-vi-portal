@@ -18,3 +18,11 @@
 .card:focus-within,.card:hover { border-color: #f2bbd0; }
 @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .2s ease, transform .2s ease; } .card:hover { transform: translateY(-3px); } }
 @media (max-width: 40rem) { .grid { grid-template-columns: 1fr; } }
+.heading { border: 0; border-left: 4px solid #ed9fbd; border-radius: 0; background: linear-gradient(90deg,#3c2640,#231c33); }
+.grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 2rem; }
+.card { min-height: 12rem; padding: 1.4rem .3rem; border: 0; border-bottom: 1px solid #78566d; border-radius: 0; background: transparent; }
+.card:first-child { grid-column: span 2; min-height: 18rem; margin-bottom: 1rem; padding: clamp(1.4rem,4vw,3rem); border: 0; border-left: 4px solid #eaa8c2; background: linear-gradient(110deg,#512b47,#2b223a); }
+.card:first-child h3 { max-width: 19ch; font-size: clamp(2rem,4vw,3.4rem); }
+.card:hover,.card:focus-within { border-color: #f2bbd0; background: #ffffff09; }
+.card:first-child:hover,.card:first-child:focus-within { background: linear-gradient(110deg,#653451,#332744); }
+@media (max-width: 40rem) { .grid { grid-template-columns: 1fr; } .card:first-child { grid-column: auto; } }

@@ -62,3 +62,46 @@ test("filtros e estados editoriais alteram os resultados", async () => {
   const noSource = await page("/descobertas/o-misterio-do-farol");
   assert.equal(noSource.status, 404);
 });
+
+test("Acervo e Home encaminham às fichas essenciais", async () => {
+  const archive = await page("/arquivo");
+  assert.equal(archive.status, 200);
+  assert.match(archive.html, /Leonida, em contexto/);
+  assert.match(archive.html, /Refinar consulta/);
+  assert.match(archive.html, /href="\/personagens\/jason"/);
+  assert.match(archive.html, /href="\/locais\/vice-city"/);
+  assert.match(archive.html, /href="\/guias\/edicoes-e-plataformas"/);
+  const home = await page("/");
+  assert.match(home.html, /Explorar todos os percursos do acervo/);
+  const group = await page("/buscar?grupo=mundo&tipo=personagens&estado=oficial&spoiler=0");
+  assert.equal(group.status, 200);
+  assert.match(group.html, /Pessoas e lugares/);
+  assert.match(group.html, /Jason Duval/);
+  assert.doesNotMatch(group.html, /href="\/locais\/vice-city"/);
+});
+
+test("fichas essenciais apresentam blocos específicos e fontes", async () => {
+  for (const [path, label] of [
+    ["/personagens/jason", "PERFIL BIOGRÁFICO"],
+    ["/locais/vice-city", "O território nas fontes"],
+    ["/descobertas/bugs/falha-de-salvamento-automatico", "FICHA DE OCORRÊNCIA"],
+    ["/guias/edicoes-e-plataformas", "Objetivo, requisitos e observações"],
+  ]) {
+    const result = await page(path);
+    assert.equal(result.status, 200, path);
+    assert.match(result.html, new RegExp(label), path);
+    assert.match(result.html, /Fontes consultadas/, path);
+  }
+});
+
+test("ficha essencial com spoiler protege comando, fontes e relações", async () => {
+  const path = "/descobertas/cheats/codigo-de-dinheiro";
+  const hidden = await page(path);
+  assert.equal(hidden.status, 200);
+  assert.match(hidden.html, /O conteúdo desta ficha está protegido/);
+  assert.doesNotMatch(hidden.html, /SEQUÊNCIA DOCUMENTADA/);
+  assert.doesNotMatch(hidden.html, /Fontes consultadas/);
+  const revealed = await page(`${path}?revelar=1`);
+  assert.match(revealed.html, /SEQUÊNCIA DOCUMENTADA/);
+  assert.match(revealed.html, /Fontes consultadas/);
+});

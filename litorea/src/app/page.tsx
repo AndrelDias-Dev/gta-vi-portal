@@ -5,7 +5,7 @@ import { HeroSection } from "../components/home/HeroSection";
 import { LeonidaNowSection } from "../components/home/LeonidaNowSection";
 import { LeonidaTerritoriesSection } from "../components/home/LeonidaTerritoriesSection";
 import { MissionsSection } from "../components/home/MissionsSection";
-import { EditorialGateway } from "../components/home/EditorialGateway";
+import { EditorialOverview } from "../components/editorial/EditorialOverview";
 import { Header } from "../components/layout/Header";
 import { HomeFooter } from "../components/layout/HomeFooter";
 import homeLayout from "../components/home/HomeLayout.module.css";
@@ -22,7 +22,7 @@ export default function Home() {
         <FeaturedCharactersSection />
         <LeonidaTerritoriesSection />
         <MissionsSection />
-        <EditorialGateway />
+        <EditorialOverview compact />
       </main>
       <HomeFooter />
     </div>
