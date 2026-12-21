@@ -55,9 +55,11 @@ export function ExploreUniverseSection() {
         <ul className={styles.areas} role="list">
           {universeAreas.map((area) => (
             <li className={`${styles.area} ${styles[area.key]}`} key={area.key}>
-              <h3 className={styles.category}><Link href={area.href}>{area.category}</Link></h3>
-              <p className={styles.headline}>{area.title}</p>
-              <p className={styles.context}>{area.description}</p>
+              <Link className={styles.areaLink} href={area.href}>
+                <span className={styles.category}>{area.category}</span>
+                <strong className={styles.headline}>{area.title}</strong>
+                <span className={styles.context}>{area.description}</span>
+              </Link>
             </li>
           ))}
         </ul>

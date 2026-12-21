@@ -18,6 +18,7 @@
   aspect-ratio: 4 / 3;
   position: relative;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .artwork img {
@@ -124,6 +125,8 @@
   background: #ffb08a;
 }
 
+.primary:is(:hover,:focus-visible), .secondary:is(:hover,:focus-visible) { transform: translateY(-2px); }
+
 .secondary {
   color: #fff2f8;
   background: linear-gradient(#221124, #221124) padding-box,
@@ -179,6 +182,22 @@
 .highlights li:nth-child(2) { --card-tone: #575071; }
 .highlights li:nth-child(3) { --card-tone: #8a494a; }
 .highlights li:nth-child(4) { --card-tone: #8a633e; }
+.highlights a { display: flex; width: 100%; min-height: 100%; align-items: end; color: inherit; text-decoration: none; }
+.highlights li { padding: 0; }
+.highlights a { padding: clamp(0.65rem, 1.7vw, 1.8rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .artwork img { animation: heroCamera var(--l-motion-scene) var(--l-ease-scene) both; }
+  .content > * { animation: heroCopy 720ms var(--l-ease-out) both; }
+  .content > :nth-child(2) { animation-delay: 180ms; }
+  .content > :nth-child(3) { animation-delay: 330ms; }
+  .content > :nth-child(4) { animation-delay: 460ms; }
+  .primary, .secondary { transition: transform var(--l-motion-feedback) var(--l-ease-out), background var(--l-motion-feedback) ease; }
+  .highlights a { transition: background var(--l-motion-feedback) ease; }
+  .highlights a:is(:hover,:focus-visible) { background: #ffffff1a; }
+  @keyframes heroCamera { from { opacity: .68; transform: scale(1.075) translate3d(1.2%, 0, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
+  @keyframes heroCopy { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
+}
 
 @media (min-width: 40rem) {
   .artwork {

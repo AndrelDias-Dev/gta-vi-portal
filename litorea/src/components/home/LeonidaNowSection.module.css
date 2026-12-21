@@ -75,7 +75,11 @@
   border: 1px solid #8c4e70;
   border-radius: clamp(0.75rem, 1.15vw, 1.25rem);
   background: linear-gradient(155deg, var(--panel-tone), #140e22 87%);
+  color: inherit;
+  text-decoration: none;
 }
+.story:is(:hover,:focus-visible) { border-color: #ffd1e1; background: linear-gradient(155deg, var(--panel-tone), #31213b 87%); }
+@media (prefers-reduced-motion: no-preference) { .story { transition: background var(--l-motion-feedback) ease, border-color var(--l-motion-feedback) ease; } }
 
 .featured {
   --panel-tone: #49304e;

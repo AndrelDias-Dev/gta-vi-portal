@@ -8,7 +8,7 @@ import lighthouseArtwork from "../../../public/images/case-file/lighthouse-evide
 import styles from "./CaseFileSection.module.css";
 
 export function CaseFileSection() {
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
 
   return (
     <section
