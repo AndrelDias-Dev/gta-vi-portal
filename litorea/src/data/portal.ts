@@ -129,7 +129,7 @@ const editorialEntries: Entry[] = publishedRecords.map((record) => ({
   paragraphs: record.spoiler > 0 ? [] : record.corpo.split(/\n\s*\n/).filter(Boolean),
   spoiler: record.spoiler > 0 ? { level: record.spoiler as 1 | 2 | 3, text: `${record.resumo}\n\n${record.corpo}` } : undefined,
   sourceIds: record.fontes, mediaIds: record.midias,
-  related: record.relacionados.flatMap((id) => editorialPaths.has(id) && recordById.has(id) ? [editorialPaths.get(id)!] : []),
+  related: [...new Set([...record.relacionados, ...record.tags.filter((tag) => recordById.has(tag))])].flatMap((id) => editorialPaths.has(id) && recordById.has(id) ? [editorialPaths.get(id)!] : []),
 }));
 const editorialByPath = new Map(editorialEntries.map((entry) => [entry.path, entry]));
 entries = [...previous.map((entry) => editorialByPath.get(entry.path) ?? entry), ...editorialEntries.filter((entry) => !previous.some((old) => old.path === entry.path))];
