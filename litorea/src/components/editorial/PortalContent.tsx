@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import map from "../../../public/images/territories/territories-map-artwork.png";
 import charactersArtwork from "../../../public/images/characters/featured-characters-artwork.png";
-import { areaValues, getPublicLink, listEntries, sources, type Entry } from "@/data/portal";
+import { areaValues, editorial, getPublicLink, listEntries, publicVisuals, publicVideos, sources, type Entry } from "@/data/portal";
 import styles from "./PortalContent.module.css";
 
 type Listing = { path: string; title: string; summary: string };
@@ -100,7 +100,7 @@ export function EntryContent({ entry, revealed }: { entry: Entry; revealed: bool
         <section className={styles.spoiler} id="contexto-narrativo" aria-labelledby="spoiler-title">
           <h2 id="spoiler-title">Contexto narrativo</h2>
           {revealed ? (
-            <><p>{entry.spoiler.text}</p><a href={`${entry.path}#contexto-narrativo`}>Ocultar contexto narrativo</a></>
+            <>{entry.spoiler.text.split(/\n\s*\n/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a href={`${entry.path}#contexto-narrativo`}>Ocultar contexto narrativo</a></>
           ) : (
             <>
               <p>Contém spoiler de nível {entry.spoiler.level}.</p>
@@ -112,6 +112,14 @@ export function EntryContent({ entry, revealed }: { entry: Entry; revealed: bool
         </section>
       )}
       {source && <section><h2>Fonte</h2><a href={source.href}>{source.name}</a></section>}
+      {entry.sourceIds && <section><h2>Fontes consultadas</h2><ul>{entry.sourceIds.map((id) => <li key={id}><a href={editorial.fontes[id].url}>{editorial.fontes[id].titulo}</a> · {editorial.fontes[id].tipo}</li>)}</ul></section>}
+      {entry.mediaIds && entry.mediaIds.length > 0 && <section><h2>Referências de mídia</h2><ul>{entry.mediaIds.flatMap((id) => {
+        const visual = publicVisuals.find((item) => item.id === id);
+        const video = publicVideos.find((item) => item.id === id);
+        if (visual) return [<li key={id}><a href={visual.url_pagina}>{visual.titulo}</a> · {visual.credito}. Direitos de reprodução {visual.licenca_reutilizacao}.</li>];
+        if (video) return [<li key={id}><a href={video.url}>{video.titulo}</a> · Assista na origem.</li>];
+        return [];
+      })}</ul></section>}
       {entry.related && <ContextLinks paths={entry.related} />}
     </>
   );

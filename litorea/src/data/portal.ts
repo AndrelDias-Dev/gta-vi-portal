@@ -1,3 +1,5 @@
+import { editorial, publishedRecords, recordById, publicVisuals, publicVideos } from "./editorial/catalog";
+
 export const sources = {
   game: { name: "Rockstar Games · Grand Theft Auto VI", href: "https://www.rockstargames.com/VI" },
   leonida: { name: "Rockstar Games · Only in Leonida", href: "https://www.rockstargames.com/VI/only-in-leonida" },
@@ -55,6 +57,9 @@ export type Entry = Copy & {
   area: string;
   status: "Oficial" | "Editorial" | "Em investigação";
   source?: keyof typeof sources;
+  sourceIds?: readonly string[];
+  mediaIds?: readonly string[];
+  editorialState?: string;
   date?: string;
   paragraphs: readonly string[];
   sections?: readonly { title: string; paragraphs: readonly string[] }[];
@@ -71,7 +76,7 @@ const places = [
   ["mount-kalaga", "Mount Kalaga", "Área montanhosa apresentada como destino de natureza e atividades ao ar livre."],
 ] as const;
 
-export const entries: readonly Entry[] = [
+export let entries: readonly Entry[] = [
   { path: "/personagens/lucia", area: "personagens", title: "Lucia Caminos", summary: "Uma das protagonistas de GTA VI, determinada a encontrar uma vida melhor em Leonida.", status: "Oficial", source: "game", paragraphs: ["Lucia está no centro da história apresentada pela Rockstar ao lado de Jason Duval. Sua trajetória conhecida combina uma origem familiar marcada pela luta, a passagem pelo sistema prisional de Leonida e a busca por uma oportunidade de mudar de vida."], sections: [
     { title: "O que se sabe sobre Lucia", paragraphs: ["A apresentação oficial conta que o pai ensinou Lucia a lutar desde criança. Mais tarde, ela foi presa na Leonida Penitentiary após um conflito relacionado à família. Esses episódios ajudam a entender sua determinação, mas não definem tudo o que acontecerá com ela durante o jogo.", "A ambição de uma vida melhor também se relaciona aos sonhos de sua mãe, desde o período em Liberty City. A Rockstar apresenta essa aspiração como parte da motivação de Lucia, sem oferecer uma biografia completa de sua infância."] },
     { title: "Lucia e Jason", paragraphs: ["A relação entre os dois protagonistas é o eixo da premissa pública. A apresentação sugere que Jason pode ser uma saída para a situação de Lucia, enquanto os acontecimentos em Leonida colocam essa parceria à prova.", "O material oficial permite reconhecer a importância desse vínculo, mas não sustenta conclusões sobre o destino final dos personagens. O portal mantém essas revelações fora deste resumo."] },
@@ -100,6 +105,28 @@ export const entries: readonly Entry[] = [
   { path: "/trailers/lancamento", area: "trailers", title: "Trailer de lançamento", summary: "Vídeo promocional publicado pela Rockstar Games.", status: "Oficial", source: "trailer", paragraphs: ["Assista ao trailer no canal de origem."], related: ["/midia", "/historias/premissa"] },
   { path: "/mecanicas/modo-historia", area: "mecanicas", title: "Modo história", summary: "Ponto de partida para consultar a campanha de GTA VI.", status: "Oficial", source: "game", paragraphs: ["A campanha acompanha Lucia e Jason em Leonida. Os guias por missão serão publicados conforme a revisão editorial."], related: ["/historias", "/missoes"] },
 ];
+
+const editorialAreas: Record<string, string> = {
+  personagem: "personagens", narrativa: "historias", regiao: "locais", missao: "missoes",
+  mecanica: "mecanicas", veiculo: "veiculos", equipamento: "armas", atividade: "atividades",
+  bug: "descobertas/bugs", descoberta: "descobertas/misterios", cheat: "descobertas/cheats",
+  colecionavel: "colecionaveis", guia: "guias", noticia: "atualizacoes",
+};
+const editorialPaths = new Map(publishedRecords.map((record) => [record.id, `/${editorialAreas[record.tipo]}/${record.id}`]));
+const editorialEntries: Entry[] = publishedRecords.map((record) => ({
+  path: editorialPaths.get(record.id)!, area: editorialAreas[record.tipo], title: record.titulo,
+  summary: record.spoiler > 0 ? `Conteúdo com spoiler de nível ${record.spoiler}. Revele a ficha para ler.` : record.resumo,
+  status: record.estado === "oficial" || record.estado === "corrigido-segundo-rockstar" ? "Oficial" : record.estado === "relato-comunitario" ? "Em investigação" : "Editorial",
+  editorialState: record.estado, date: record.publicado_em,
+  paragraphs: record.spoiler > 0 ? [] : record.corpo.split(/\n\s*\n/).filter(Boolean),
+  spoiler: record.spoiler > 0 ? { level: record.spoiler as 1 | 2 | 3, text: `${record.resumo}\n\n${record.corpo}` } : undefined,
+  sourceIds: record.fontes,
+  mediaIds: record.midias,
+  related: record.relacionados.flatMap((id) => editorialPaths.has(id) && recordById.has(id) ? [editorialPaths.get(id)!] : []),
+}));
+const existingPaths = new Set(entries.map((entry) => entry.path));
+entries = [...entries, ...editorialEntries.filter((entry) => !existingPaths.has(entry.path))];
+export { editorial, publicVisuals, publicVideos };
 
 export function getArea(key: string): Area | undefined {
   return Object.hasOwn(areas, key) ? areas[key] : undefined;
